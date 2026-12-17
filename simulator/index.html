@@ -91,11 +91,11 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600;display:flex;justify-content:s
 <div class="k"><small>Average handle time</small><div id="kAht">–</div><em>minutes</em></div>
 <div class="k"><small>Sent to a person</small><div id="kHand">0</div><em>when KINLU was unsure</em></div>
 </div>
-<div class="card orc"><h2><span><span class="mai">AI</span> Master agent <small id="oState">routing calls</small></span><small id="oQ">0 calls waiting</small></h2>
+<div class="card orc"><h2><span><span class="mai">AI</span> <span id="oName">KINLU routing</span> <small id="oState">routing calls</small></span><small id="oQ">0 calls waiting</small></h2>
 <div class="orow"><div class="oq" id="oDots"></div><ul class="olog" id="oLog"><li>Waiting for the first call.</li></ul></div></div>
 <div class="floor">
 <div style="display:flex;flex-direction:column;gap:16px">
-<div class="card"><h2>Agents on calls <small>6 AI voice agents · 2 people · click a seat to listen in</small></h2><div class="seats" id="seats"></div></div>
+<div class="card"><h2>Agents on calls <small style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><span id="sSub">8 agents, each with KINLU as copilot · click a seat to listen in</span><select id="amode" aria-label="Who takes calls" style="min-height:32px;font-size:12px"><option value="cp">People + KINLU copilot</option><option value="ai">AI voice agents (future)</option></select></small></h2><div class="seats" id="seats"></div></div>
 <div class="card"><h2>KINLU Voice model, live <small id="vN">0 utterances</small></h2>
 <div class="vk"><div><small>Word accuracy</small><b id="vW">–</b></div><div><small>Intent accuracy</small><b id="vI">–</b></div><div><small>Reply latency</small><b id="vL">–</b></div><div><small>Language detected</small><b id="vLang">–</b></div></div>
 <div class="spark" id="vSpark"></div><div class="bx"><span>last 40 utterances</span><span>now</span></div>
@@ -202,6 +202,7 @@ td button{min-height:32px;padding:0 10px;font-size:12px}
 .cg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
 .esc li,.apr li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.esc li:first-child,.apr li:first-child{border-top:0}.esc ul,.apr ul{list-style:none;margin:0;padding:0}
 .esc .acts,.apr .acts{display:flex;gap:6px}.esc button,.apr button{min-height:32px;font-size:12px;padding:0 10px}
+#cmdBody.cp .aionly{display:none!important}
 .kill{background:var(--r)!important;border-color:var(--r)!important;color:#fff!important}
 .tg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.tg:first-of-type{border-top:0}
 .sw{position:relative;width:44px;height:24px;flex:none}.sw input{opacity:0;width:100%;height:100%;margin:0;cursor:pointer;position:absolute}.sw span{position:absolute;inset:0;border-radius:12px;background:var(--line);pointer-events:none;transition:.2s}.sw span::after{content:"";position:absolute;width:18px;height:18px;top:3px;left:3px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+span{background:var(--v)}.sw input:checked+span::after{left:23px}
@@ -214,22 +215,23 @@ td button{min-height:32px;padding:0 10px;font-size:12px}
 <h1>Command centre</h1><p>Restricted to contact-centre leadership. Choose your role to continue.</p>
 <div class="roles"><button data-r="Floor supervisor">Floor supervisor<small>calls, escalations, AI agents</small></button><button data-r="Head of contact centre">Head of contact centre<small>everything, plus value</small></button><button data-r="Compliance officer">Compliance officer<small>approvals, disclosures, audit</small></button></div>
 <p style="font-size:12px">Demo access. In a bank, this uses the bank's own single sign-on and access rules, and every sign-in is recorded in the audit log.</p></div>
-<div id="cmdBody" hidden>
-<div class="cmdbar"><span class="restr">RESTRICTED</span><span class="who" id="cmdWho"></span><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="kill" id="kill">Pause all AI agents</button><button id="signout">Sign out</button></span></div>
+<div id="cmdBody" class="cp" hidden>
+<div class="cmdbar"><span class="restr">RESTRICTED</span><span class="who" id="cmdWho"></span><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="kill aionly" id="kill">Pause all AI agents</button><button id="signout">Sign out</button></span></div>
 <div class="kpis">
 <div class="k"><small>Calls waiting</small><div id="cWait">0</div><em id="cLong">longest wait –</em></div>
 <div class="k"><small>Answered within 20 seconds</small><div id="cSl">–</div><em>target 80%</em></div>
-<div class="k"><small>AI agents active</small><div id="cAi">6</div><em id="cAiS">of 6</em></div>
+<div class="k"><small id="cAiL">AI agents active</small><div id="cAi">6</div><em id="cAiS">of 6</em></div>
 <div class="k"><small>Needs a decision</small><div id="cDec">0</div><em>escalations and approvals</em></div>
 </div>
 <div class="cg">
 <div style="display:flex;flex-direction:column;gap:16px">
+<div class="card esc" data-role="Floor supervisor,Head of contact centre"><h2>Local spikes <small>calls by customer area</small></h2><div id="spkC"></div></div>
 <div class="card esc" data-role="Floor supervisor,Head of contact centre"><h2>Escalations right now <small>calls that may need a person</small></h2><ul id="escL"></ul></div>
-<div class="card apr" data-role="Floor supervisor,Head of contact centre,Compliance officer"><h2>Approvals <small>AI actions above its limits</small></h2><ul id="aprL"></ul></div>
+<div class="card apr aionly" data-role="Floor supervisor,Head of contact centre,Compliance officer"><h2>Approvals <small>AI actions above its limits</small></h2><ul id="aprL"></ul></div>
 <div class="card" data-role="Floor supervisor,Head of contact centre"><h2>Floor map <small>live status of every seat</small></h2><div class="mapg" id="mapG"></div></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:16px">
-<div class="card" data-role="Floor supervisor,Head of contact centre"><h2>AI agent controls</h2>
+<div class="card aionly" data-role="Floor supervisor,Head of contact centre"><h2>AI agent controls</h2>
 <div class="tg"><span>AI agents on duty</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="aiCap" min="0" max="6" step="1" value="6" style="accent-color:var(--v)"><b id="aiCapV">6</b></span></div>
 <div class="tg"><span>Send high-risk calls to people first</span><label class="sw"><input type="checkbox" id="hiH" checked aria-label="Send high-risk calls to people first"><span></span></label></div>
 <div class="tg"><span>Let AI waive fees up to PKR 500 without approval</span><label class="sw"><input type="checkbox" id="feeOk" checked aria-label="Let AI waive small fees"><span></span></label></div>
@@ -249,7 +251,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const AG=["KINLU agent 1","KINLU agent 2","KINLU agent 3","KINLU agent 4","KINLU agent 5","KINLU agent 6","Ayesha","Bilal"],ISAI=i=>i<6;
+const AG=["KINLU agent 1","KINLU agent 2","KINLU agent 3","KINLU agent 4","KINLU agent 5","KINLU agent 6","Ayesha","Bilal"],HUM=["Ayesha","Bilal","Sana","Hamza","Mehwish","Omar","Hira","Kashif"],ISAI=i=>seats[i].ai;let amode='cp';
 const LANGS=[["Urdu + English",60,.91],["Urdu-heavy",18,.9],["English-heavy",10,.94],["Punjabi",7,.86],["Saraiki",5,.84]];
 const inq=[],olog=[],vh=[],vlang={};let vN=0,vSum=0,iSum=0,latSum=0;
 function plang(){let r=Math.random()*100;for(const l of LANGS){if((r-=l[1])<0)return l;}return LANGS[0];}
@@ -287,12 +289,12 @@ function offer(c,p){if(p.L>=.6)return['Retention call this week','Relationship m
 let cSort='leave',cSel=null;const RX={leave:/calls|complaint|down|fee/,close:/calls|complaint|down|fee/,card:/card|fee|complaint|calls/,up:/up|active|loan|salary/};
 let role=null,aiOn=true,aiCap=6,hiH=true,feeOk=true,thr=.75,routed=0,fast=0;const apr=[],lead=[];
 let scn='normal',paused=false,tick=0,calls=0,comp=0,cb=0,hand=0,disOk=0,disN=0,aht=[],stored=0,selSeat=0,resolved=0,tta=[];
-const seats=AG.map((a,i)=>({a,ai:ISAI(i),call:null}));const queue=[],audit=[],hours=[8,10,9,12,11,10,13,9,0].map(x=>x);
+const seats=HUM.map(a=>({a,ai:false,call:null}));const queue=[],audit=[],hours=[8,10,9,12,11,10,13,9,0].map(x=>x);
 const reasons={};const agentQa=AG.map(()=>({ok:0,n:0}));
 function pickScript(){const m=MIX[scn],pool=[];for(const k in m)for(let i=0;i<m[k];i++)pool.push(k);return pick(pool);}
 function cust(){return'#'+(40000+Math.floor(Math.random()*9999));}
 function log(t){const d=new Date();audit.unshift(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+t);if(audit.length>60)audit.pop();}
-function startCall(s,i,q){const k=q.k,sc=S[k],cu=q.cu;s.call={k,sc,cu,id:cu.id,lang:q.lang,mode:s.ai?'ai':'human',flag:false,line:0,sec:0,done:false,shown:0};calls++;stored++;log(`${s.a} took a call from customer ${s.call.id} (${sc.intent})`);}
+function startCall(s,i,q){const k=q.k,sc=S[k],cu=q.cu;s.call={k,sc,cu,id:cu.id,lang:q.lang,loc:q.loc,mode:s.ai?'ai':'human',flag:false,line:0,sec:0,done:false,shown:0};calls++;stored++;log(`${s.a} took a call from customer ${s.call.id} (${sc.intent})`);}
 function olg(t){olog.unshift(t);if(olog.length>6)olog.pop();}
 function endCall(s,i){const c=s.call,sc=c.sc,j=()=>Math.min(.97,Math.max(.03,(Math.random()-.5)*.12));const P=sc.risk.map(r=>Math.min(.97,Math.max(.03,r+j())));c.P=P;c.done=true;
 aht.push(c.sec/60);disN++;agentQa[i].n++;const said=Math.random()<.9;if(said){disOk++;agentQa[i].ok++;}
@@ -303,32 +305,46 @@ if(o==0)comp++;queue.unshift({id:c.id,ag:s.a,risk:names[o],p:mx,why:sc.why,act:a
 log(`Alert: ${names[o]} risk ${Math.round(mx*100)}% for ${c.id} (${sc.why})`);}
 else log(`Call ${c.id} closed, no action needed`);
 const cu=c.cu;cu.calls=Math.min(6,cu.calls+1);if(P[0]>.6)cu.comp=1;if(k0=c.k,k0=='fee')cu.fee=true;if(c.k=='atm'||c.k=='fee')cu.trend-=6;cu.hist.unshift({k:c.k,t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),it:sc.intent});
-s.call.endAt=tick;}
+s.call.endAt=tick;sendSig({type:'call',id:c.id,intent:sc.intent,loc:{c:c.loc.c.n,a:c.loc.a},P,say:sc.lines.find(l=>l[0]=='c')[1]});}
 let k0;
 function vutt(c,l){if(l[0]!='c')return;if(!c.net){c.net=Math.random()<.75?'Mobile':'Landline';c.sw=1+Math.floor(Math.random()*4);swN+=c.sw;swC++;}const conf=Math.min(.99,Math.max(.7,c.lang[2]+(c.net=='Mobile'?-.015:.015)+(Math.random()-.5)*.08)),lat=240+Math.floor(Math.random()*220);
 (c.meta=c.meta||[]).push({conf,lat});vN++;vSum+=conf;iSum+=Math.min(.99,.9+Math.random()*.08);latSum+=lat;vh.push(conf);if(vh.length>40)vh.shift();
 const L=vlang[c.lang[0]]=vlang[c.lang[0]]||{s:0,n:0};L.s+=conf;L.n++;vnet[c.net].s+=conf;vnet[c.net].n++;}
-function step(){if(paused)return;tick++;
-if(Math.random()<(scn=='normal'?.5:.85)){const k=pickScript();const busy=new Set(seats.filter(x=>x.call).map(x=>x.call.cu).concat(inq.map(x=>x.cu)));const av=custs.filter(x=>!busy.has(x));if(av.length)inq.push({k,cu:pick(av),lang:plang(),hi:Math.max(...S[k].risk)>.75,t0:tick});}
+const CITY=[['Karachi',30,['Gulshan-e-Iqbal','DHA','Clifton','Gulistan-e-Johar','North Nazimabad','Saddar','Korangi','PECHS','Malir','FB Area']],['Lahore',22,['DHA','Gulberg','Johar Town','Model Town','Bahria Town','Iqbal Town','Cantt','Wapda Town']],['Islamabad–Pindi',13,['F-sectors','G-sectors','E-11','Bahria Town','DHA','Saddar, Pindi','Satellite Town','I-8']],['Faisalabad',8,['Peoples Colony','Madina Town','D Ground','Gulberg','Jinnah Colony']],['Peshawar',6,['Hayatabad','University Town','Saddar','Gulbahar','Cantt']],['Multan',5,['Cantt','Gulgasht','Bosan Road','New Multan','Shah Rukn-e-Alam']],['Hyderabad',4,['Latifabad','Qasimabad','Saddar','Hirabad']],['Quetta',3,['Jinnah Town','Satellite Town','Samungli Road','Cantt']],['Sialkot',3,['Cantt','Paris Road','Ugoki']],['Gujranwala',3,['Satellite Town','Model Town','DC Road']],['Sukkur',2,['Military Road','Barrage Colony','New Sukkur']],['Abbottabad',1,['Mandian','Jinnah Abad','Cantt']]].map(([n,s,ar])=>({n,s,ar}));
+function wp(a,f){let t=0;a.forEach((x,i)=>t+=f(x,i));let r=Math.random()*t;for(let i=0;i<a.length;i++){r-=f(a[i],i);if(r<=0)return a[i];}return a[a.length-1];}
+let sp=null,spNext=25,spN=0,spFix=0;
+function ploc(){if(sp&&sp.b>.3&&Math.random()<sp.b/(sp.b+4))return{c:sp.c,a:sp.a,k:sp.k};const c=wp(CITY,x=>x.s);return{c,a:wp(c.ar,(x,i)=>1/(1+.18*i)),k:null};}
+function spStart(c,a,k){sp={c,a,k,reason:S[k].intent,b:0,st:'rising',t0:tick,ser:[],base:3+Math.floor(Math.random()*3)};}
+function spStep(){if(!sp&&tick>=spNext){const c=wp(CITY,x=>x.s+4);spStart(c,c.ar[Math.floor(Math.random()*Math.min(5,c.ar.length))],pick(['atm','app','trf','card','fee']));}
+if(!sp)return;
+if(sp.st=='rising'||sp.st=='open'){sp.b=Math.min(4.5,sp.b+.2);if(sp.st=='rising'&&sp.b>=1.2){sp.st='open';sp.tOpen=tick;spN++;olg(`<b>Local spike</b>: ${esc(sp.a)}, ${esc(sp.c.n)} · ${esc(sp.reason)}, ${(1+sp.b).toFixed(1)}× normal · sent to the Command centre`);log(`KINLU detected a local spike: ${sp.a}, ${sp.c.n} (${sp.reason})`);}
+if(sp.st=='open'&&tick-sp.tOpen>90){sp.st='faded';sp.tEnd=tick;log('Local spike in '+sp.a+', '+sp.c.n+' eased without action');}}
+else if(sp.st=='assigned'){sp.b=Math.max(0,sp.b-.3);if(sp.b<=0){sp.st='fixed';sp.tEnd=tick;spFix++;log(`Local spike fixed: ${sp.a}, ${sp.c.n} back to normal`);olg(`<b>${esc(sp.a)}, ${esc(sp.c.n)}</b>: calls back to normal after branch operations fixed the issue`);}}
+else if(sp.st=='faded')sp.b=Math.max(0,sp.b-.1);
+sp.ser.push(Math.round(sp.base*(1+sp.b)+Math.random()*2));if(sp.ser.length>40)sp.ser.shift();
+if((sp.st=='fixed'||sp.st=='faded')&&sp.b<=0&&tick-sp.tEnd>25){sp=null;spNext=tick+35+Math.floor(Math.random()*25);}}
+function sendSig(m){const f=$('sigf');if(f&&f.getAttribute('src')&&f.contentWindow)try{f.contentWindow.postMessage(Object.assign({kinlu:1},m),'*')}catch(e){}}
+function step(){if(paused)return;tick++;spStep();
+if(Math.random()<(scn=='normal'?.5:.85)){const L=ploc(),k=L.k||pickScript();const busy=new Set(seats.filter(x=>x.call).map(x=>x.call.cu).concat(inq.map(x=>x.cu)));const av=custs.filter(x=>!busy.has(x));if(av.length)inq.push({k,cu:pick(av),lang:plang(),loc:L,hi:Math.max(...S[k].risk)>.75,t0:tick});}
 for(let n=0;n<2&&inq.length;n++){const q=inq[0],free=seats.map((s,i)=>i).filter(i=>!seats[i].call);if(!free.length)break;
 let pickI,why;const hf=free.filter(i=>!ISAI(i)),af=free.filter(i=>ISAI(i)&&aiOn&&i<aiCap);
-routed++;if(tick-q.t0<=2)fast++;if(q.hi&&hiH&&hf.length){pickI=hf[0];why='high risk on intake, routed to a person';}else if(af.length){pickI=af[Math.floor(Math.random()*af.length)];why=q.hi?'high risk, no person free: AI agent with copilot standby':'routine '+S[q.k].intent.toLowerCase()+', '+q.lang[0];}else if(hf.length){pickI=hf[0];why=aiOn?'all AI agents busy':'AI agents paused by supervisor';}else{routed--;if(tick-q.t0<=2)fast--;break;}
+routed++;if(tick-q.t0<=2)fast++;if(q.hi&&hiH&&hf.length&&amode=='ai'){pickI=hf[0];why='high risk on intake, routed to a person';}else if(af.length){pickI=af[Math.floor(Math.random()*af.length)];why=q.hi?'high risk, no person free: AI agent with copilot standby':'routine '+S[q.k].intent.toLowerCase()+', '+q.lang[0];}else if(hf.length){pickI=hf[Math.floor(Math.random()*hf.length)];why=amode=='cp'?(q.hi?'high risk: KINLU briefs the agent before pickup':'next free agent · '+q.lang[0]):aiOn?'all AI agents busy':'AI agents paused by supervisor';}else{routed--;if(tick-q.t0<=2)fast--;break;}
 inq.shift();startCall(seats[pickI],pickI,q);olg(`<b>${esc(q.cu.id)}</b> → ${esc(seats[pickI].a)} · ${esc(why)}`);log('Master agent routed '+q.cu.id+' to '+seats[pickI].a);}
 seats.forEach((s,i)=>{if(!s.call)return;const c=s.call;if(c.done){if(tick-c.endAt>2){s.call=null;}return;}
 if(s.ai&&c.mode=='ai'&&!c.asked&&(c.k=='fee'||c.k=='atm')&&c.line>=2){c.asked=true;const amt=c.k=='fee'?300+Math.floor(Math.random()*6)*100:20000;if(feeOk&&amt<=500){log(s.a+' waived PKR '+amt+' for '+c.id+' within its limit');}else{apr.unshift({id:c.id,a:s.a,what:c.k=='fee'?'Waive PKR '+amt+' account fee':'Provisional credit of PKR 20,000 while ATM dispute is checked',st:'open'});}}
-c.sec+=7+Math.floor(Math.random()*8);if(tick%2==0&&c.line<c.sc.lines.length){vutt(c,c.sc.lines[c.line]);c.line++;if(c.mode=='ai'&&!c.flag&&c.line>=3&&Math.max(...c.sc.risk)>thr){c.flag=true;olg(`<b>${esc(c.id)}</b> on ${esc(s.a)}: risk rising, recommends a person take over`);}}else if(c.line>=c.sc.lines.length)endCall(s,i);});
+c.sec+=7+Math.floor(Math.random()*8);if(tick%2==0&&c.line<c.sc.lines.length){vutt(c,c.sc.lines[c.line]);c.line++;if(c.mode!='copilot'&&!c.flag&&c.line>=3&&Math.max(...c.sc.risk)>thr){c.flag=true;olg(c.mode=='ai'?`<b>${esc(c.id)}</b> on ${esc(s.a)}: risk rising, recommends a person take over`:`<b>${esc(c.id)}</b> with ${esc(s.a)}: risk rising, KINLU suggests a supervisor joins`);}}else if(c.line>=c.sc.lines.length)endCall(s,i);});
 if(tick%40==0){hours.shift();hours.push(0);}
 render();}
 function seatHTML(s,i){const c=s.call,rc=css('--r'),vc=css('--v2');if(!c)return`<button class="seat${i==selSeat?' sel':''}" data-i="${i}"><div class="a"><span style="color:var(--ink);font-weight:600"><span class="ty${s.ai?'':' hu'}">${s.ai?'AI':'PERSON'}</span>${esc(s.a)}</span><span>available</span></div><div class="c">Waiting for next call</div><div class="rb"><i style="width:0"></i></div><div class="s"><span>–</span><span></span></div></button>`;
 const prog=c.done?Math.max(...c.P):Math.min(.95,Math.max(...c.sc.risk)*c.line/c.sc.lines.length),m=Math.floor(c.sec/60),sec=String(c.sec%60).padStart(2,'0');
 const tone=c.sc.tags.some(t=>t[1]=='w')&&c.line>1?['var(--r)','tense']:['var(--t)','calm'];
 const ty=c.mode=='copilot'?'<span class="ty cp">YOU</span>':s.ai?'<span class="ty">AI</span>':'<span class="ty hu">PERSON</span>';
-return`<button class="seat${i==selSeat?' sel':''}${c.flag&&c.mode=='ai'&&!c.done?' flag':''}" data-i="${i}"><div class="a"><span style="color:var(--ink);font-weight:600">${ty}${esc(s.a)}</span><span>${c.done?'wrap-up':m+':'+sec}</span></div><div class="c">${esc(c.id)} · ${esc(c.sc.intent)}</div><div class="rb"><i style="width:${Math.round(prog*100)}%;background:${prog>.55?rc:vc}"></i></div><div class="s"><span><span class="dot" style="background:${tone[0]}"></span>${tone[1]}</span><span>risk ${Math.round(prog*100)}%</span></div></button>`;}
+return`<button class="seat${i==selSeat?' sel':''}${c.flag&&c.mode!='copilot'&&!c.done?' flag':''}" data-i="${i}"><div class="a"><span style="color:var(--ink);font-weight:600">${ty}${esc(s.a)}</span><span>${c.done?'wrap-up':m+':'+sec}</span></div><div class="c">${esc(c.id)} · ${esc(c.sc.intent)}</div><div class="rb"><i style="width:${Math.round(prog*100)}%;background:${prog>.55?rc:vc}"></i></div><div class="s"><span><span class="dot" style="background:${tone[0]}"></span>${tone[1]}</span><span>risk ${Math.round(prog*100)}%</span></div></button>`;}
 let lastSel=-1,lastLine=-1,lastId='',lastCtl='';
 let userPicked=false;function renderLive(){if(!userPicked&&!seats[selSeat].call){const b=seats.findIndex(x=>x.call&&!x.call.done);if(b>=0)selSeat=b;}const s=seats[selSeat],c=s.call;
 if(!c){$('ctl').innerHTML='';lastCtl='';$('lTitle').textContent=s.a+' · available';$('lMeta').textContent='';if(lastId!==''){$('tx').innerHTML='';$('tags').innerHTML='';$('lpred').innerHTML='';$('assist').innerHTML='<b>Agent assist</b>Waiting for the next call.';lastId='';}return;}
 $('lTitle').textContent=s.a+' with '+c.cu.name+' '+c.id;
-const ch=c.done?'<span>Call ended</span>':s.ai?(c.mode=='ai'?`<button class="take" data-act="take">Take over this call</button><span>${c.flag?'<b class="bad">Master agent recommends a person</b>':'AI voice agent handling the call'}</span>`:`<button class="back" data-act="back">Hand back to AI</button><span>You are speaking; KINLU is your copilot</span>`):'<span>Person handling the call · KINLU as copilot</span>';if(ch!==lastCtl){$('ctl').innerHTML=ch;lastCtl=ch;}$('lMeta').textContent=c.sc.intent;
+const ch=c.done?'<span>Call ended</span>':s.ai?(c.mode=='ai'?`<button class="take" data-act="take">Take over this call</button><span>${c.flag?'<b class="bad">Master agent recommends a person</b>':'AI voice agent handling the call'}</span>`:`<button class="back" data-act="back">Hand back to AI</button><span>You are speaking; KINLU is your copilot</span>`):'<span>Person handling the call · KINLU as copilot</span>';if(ch!==lastCtl){$('ctl').innerHTML=ch;lastCtl=ch;}$('lMeta').textContent=c.sc.intent+(c.loc?' · '+c.loc.a+', '+c.loc.c.n:'');
 if(c.id!==lastId){$('tx').innerHTML='';$('tags').innerHTML='';$('lpred').innerHTML='';lastLine=0;lastId=c.id;}
 for(;lastLine<c.line;lastLine++){const[w,t]=c.sc.lines[lastLine];const d=document.createElement('div');d.className='ln '+(w=='c'?'cu':'ag');const who=w=='c'?'Customer':(c.mode=='copilot'&&lastLine>=c.takeAt?'You (copilot suggested)':s.ai?esc(s.a)+' · AI voice':esc(s.a));
 const mi=w=='c'?(c.meta||[])[Math.floor(lastLine/2)]:null;const tt=tmode=='ur'?UR[c.k][lastLine]:tmode=='en'?EN[c.k][lastLine]:t;d.innerHTML=`<small>${who}</small><span class="t"${tmode=='ur'?' lang="ur"':''}>${esc(tt)}</span>`+(mi?`<span class="m">${esc(c.lang[0])} · ${esc(c.net||'')} caller · ${Math.round(mi.conf*100)}% confident · heard in ${mi.lat} ms</span>`:'');$('tx').append(d);$('tx').scrollTop=1e6;
@@ -341,7 +357,7 @@ const tt=tta.slice().sort((a,b)=>a-b);$('qTta').textContent=tt.length?tt[Math.fl
 $('qBody').innerHTML=queue.length?queue.slice(0,12).map((q,i)=>`<tr style="opacity:${q.st=='open'?1:.45}"><td><b>${esc(q.id)}</b><br><small style="color:var(--mute)">agent ${esc(q.ag)}</small></td><td><span class="pill ${q.p>=.7?'hi':'md'}">${esc(q.risk)} ${Math.round(q.p*100)}%</span></td><td>${esc(q.why)}</td><td>${esc(q.act)}</td><td>${q.st=='open'?`<button data-q="${i}">Done</button>`:'<span class="ok">done</span>'}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--mute)">No alerts yet. They appear as calls end.</td></tr>';
 const mx=Math.max(...hours,1);$('hBars').innerHTML=hours.map((h,i)=>`<div class="${i==hours.length-1?'now':''}" style="height:${Math.max(4,h/mx*100)}%" title="${h} flagged"></div>`).join('');
 const rs=Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,5),rm=Math.max(1,...rs.map(r=>r[1]));$('reasons').innerHTML=rs.length?rs.map(([n,v])=>`<div class="hb"><span>${esc(n)}</span><div><i style="width:${v/rm*100}%"></i></div>${v}</div>`).join(''):'<div style="color:var(--mute);font-size:13px">No alerts yet.</div>';
-$('agQa').innerHTML=AG.map((a,i)=>{const q=agentQa[i],p=q.n?Math.round(q.ok/q.n*100):null;return`<div class="hb"><span>${esc(a)}</span><div><i style="width:${p??0}%;background:${p!==null&&p<85?css('--y'):css('--t')}"></i></div>${p===null?'–':p+'%'}</div>`;}).join('');}
+$('agQa').innerHTML=seats.map(({a},i)=>{const q=agentQa[i],p=q.n?Math.round(q.ok/q.n*100):null;return`<div class="hb"><span>${esc(a)}</span><div><i style="width:${p??0}%;background:${p!==null&&p<85?css('--y'):css('--t')}"></i></div>${p===null?'–':p+'%'}</div>`;}).join('');}
 function renderProof(){$('cpu').textContent=Math.round(28+Math.random()*10+(scn=='normal'?0:22))+'%';$('stored').textContent=stored.toLocaleString();$('audit').innerHTML=audit.slice(0,25).map(a=>`<li>${esc(a)}</li>`).join('');}
 function renderCust(){const all=custs.map(c=>({c,p:prop(c)}));const key={leave:'L',close:'C',card:'K',up:'U'}[cSort];
 const lv=all.filter(x=>x.p.L>=.6);$('cLeave').textContent=lv.length;$('cDep').textContent='PKR '+(lv.reduce((a,x)=>a+x.c.bal,0)/1e6).toFixed(1)+'m';$('cCard').textContent=all.filter(x=>x.p.K>=.6).length;$('cUp').textContent=all.filter(x=>x.p.U>=.6).length;
@@ -361,14 +377,17 @@ $('cTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-s]
 function lg(t){lead.unshift(new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+(role||'')+': '+t);log((role||'Leader')+': '+t);}
 const hc={},$$=id=>({set innerHTML(h){if(hc[id]!==h){hc[id]=h;$(id).innerHTML=h;}}});
 function renderCmd(){if(!role)return;const open=apr.filter(a=>a.st=='open');
-const esc=seats.map((s,i)=>({s,i})).filter(({s})=>s.call&&!s.call.done&&s.call.mode=='ai'&&(s.call.flag||/regulator|Angry/.test(s.call.sc.tags.map(t=>t[0]).join())));
+const esc=seats.map((s,i)=>({s,i})).filter(({s})=>s.call&&!s.call.done&&s.call.mode!='copilot'&&(s.call.flag||/regulator|Angry/.test(s.call.sc.tags.map(t=>t[0]).join())));
 $('cWait').textContent=inq.length;$('cLong').textContent='longest wait '+(inq.length?Math.round((tick-inq[0].t0)*8)+' s':'–');$('cSl').textContent=routed?Math.round(fast/routed*100)+'%':'–';
-const act=aiOn?aiCap:0;$('cAi').textContent=act;$('cAiS').textContent=aiOn?'of 6':'paused';$('cDec').textContent=esc.length+open.length;
-$$('escL').innerHTML=esc.length?esc.map(({s,i})=>`<li><span><b>${esc_(s.call.id)}</b> on ${esc_(s.a)} · ${esc_(s.call.sc.intent)}<br><small style="color:var(--mute)">${esc_(s.call.sc.why)}</small></span><span class="acts"><button data-e="take" data-i="${i}">Take over</button><button data-e="whisper" data-i="${i}">Whisper</button><button data-e="move" data-i="${i}">Move to a person</button></span></li>`).join(''):'<li style="color:var(--mute)">Nothing needs a person right now.</li>';
+const act=aiOn?aiCap:0;if(amode=='cp'){$('cAiL').textContent='Agents on shift';$('cAi').textContent=seats.length;$('cAiS').textContent='all with KINLU copilot';}else{$('cAiL').textContent='AI agents active';$('cAi').textContent=act;$('cAiS').textContent=aiOn?'of 6':'paused';}$('cDec').textContent=esc.length+open.length+(sp&&sp.st=='open'?1:0);
+let sh;if(!sp||sp.st=='rising')sh=`<p style="font-size:13px;color:var(--mute);margin:0">${sp?'Watching: calls from '+esc_(sp.a)+', '+esc_(sp.c.n)+' are rising.':"No local spikes. KINLU compares every area's calls with its normal level."}</p>`;
+else{const mx=Math.max(...sp.ser,1);sh=`<div style="font-size:14px"><b>${esc_(sp.a)}, ${esc_(sp.c.n)}</b> · ${esc_(sp.reason)}</div><div style="font-size:13px;color:var(--mute)">${(1+sp.b).toFixed(1)}× the normal call level for this area</div><div class="spark" style="margin-bottom:10px">${sp.ser.map(v=>`<i style="height:${Math.round(v/mx*100)}%"></i>`).join('')}</div>`+(sp.st=='open'?`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="bad" style="font-size:13px">Open for ${Math.round((tick-sp.tOpen)*.5)} min</span><button data-sp="1">Assign to branch operations</button></div>`:sp.st=='assigned'?`<div class="ok" style="font-size:13px">Assigned to branch operations by ${esc_(sp.by)} · calls falling</div>`:sp.st=='fixed'?`<div class="ok" style="font-size:13px">Fixed ${Math.max(1,Math.round((sp.tEnd-sp.tAs)*.5))} min after assignment · calls back to normal</div>`:`<div style="font-size:13px;color:var(--mute)">Eased on its own; no action was taken</div>`);}
+$$('spkC').innerHTML=sh+`<div style="font-size:12px;color:var(--mute);margin-top:8px">Today: ${spN} spike${spN==1?'':'s'} caught · ${spFix} fixed after assignment</div>`;
+$$('escL').innerHTML=esc.length?esc.map(({s,i})=>`<li><span><b>${esc_(s.call.id)}</b> on ${esc_(s.a)} · ${esc_(s.call.sc.intent)}<br><small style="color:var(--mute)">${esc_(s.call.sc.why)}</small></span><span class="acts">${s.ai?`<button data-e="take" data-i="${i}">Take over</button><button data-e="whisper" data-i="${i}">Whisper</button><button data-e="move" data-i="${i}">Move to a person</button>`:`<button data-e="whisper" data-i="${i}">Whisper</button><button data-e="join" data-i="${i}">Join call</button>`}</span></li>`).join(''):'<li style="color:var(--mute)">Nothing needs a person right now.</li>';
 $$('aprL').innerHTML=apr.length?apr.slice(0,6).map((a,j)=>`<li style="opacity:${a.st=='open'?1:.5}"><span><b>${esc_(a.what)}</b><br><small style="color:var(--mute)">${esc_(a.id)} · requested by ${esc_(a.a)}</small></span>${a.st=='open'?`<span class="acts"><button data-a="ok" data-j="${j}">Approve</button><button data-a="no" data-j="${j}">Decline</button></span>`:`<span class="${a.st=='approved'?'ok':'bad'}">${a.st}</span>`}</li>`).join(''):'<li style="color:var(--mute)">No requests yet.</li>';
 $$('mapG').innerHTML=seats.map((s,i)=>{const c=s.call,off=s.ai&&(!aiOn||i>=aiCap)&&!c;const r=c&&!c.done?Math.max(...c.sc.risk)*c.line/c.sc.lines.length:0;return`<div class="${off?'off':c&&c.flag&&c.mode=='ai'?'r':r>.55?'y':''}"><b>${esc_(s.a.replace('KINLU agent','AI'))}</b>${off?'off duty':c?(c.done?'wrap-up':esc_(c.sc.intent)):'free'}</div>`;}).join('');
 $$('cmpW').innerHTML=`<div class="tg"><span>Disclosures said on checked calls</span><b>${disN?Math.round(disOk/disN*100)+'%':'–'}</b></div><div class="tg"><span>Calls taken over by people</span><b>${lead.filter(x=>/took over/.test(x)).length}</b></div><div class="tg"><span>AI requests declined</span><b>${apr.filter(a=>a.st=='declined').length}</b></div><div class="tg"><span>Data sent outside the bank</span><b class="ok">0 bytes</b></div>`;
-$$('valT').innerHTML=`Complaints predicted today: <b style="color:var(--ink)">${comp}</b>. Callbacks completed: <b style="color:var(--ink)">${cb}</b>. Customers flagged as likely to leave: <b style="color:var(--ink)">${custs.filter(c=>prop(c).L>=.6).length}</b>.`;
+$$('valT').innerHTML=`Complaints predicted today: <b style="color:var(--ink)">${comp}</b>. Callbacks completed: <b style="color:var(--ink)">${cb}</b>. Customers flagged as likely to leave: <b style="color:var(--ink)">${custs.filter(c=>prop(c).L>=.6).length}</b>. Local spikes caught: <b style="color:var(--ink)">${spN}</b>, fixed: <b style="color:var(--ink)">${spFix}</b>.`;
 $$('cAud').innerHTML=lead.slice(0,8).map(t=>`<li style="padding:5px 0;border-top:1px solid var(--line)">${esc_(t)}</li>`).join('')||'<li>No leadership actions yet.</li>';}
 const esc_=esc;
 function render(){const live=seats.filter(s=>s.call&&!s.call.done).length;$('kCalls').textContent=calls;$('kLive').textContent=live+' live now';$('kComp').textContent=comp;$('kCb').textContent=cb;$('kDis').textContent=disN?Math.round(disOk/disN*100)+'%':'–';$('kAht').textContent=aht.length?(aht.reduce((a,b)=>a+b,0)/aht.length).toFixed(1):'–';$('kHand').textContent=hand;
@@ -379,7 +398,7 @@ if(vN){$('vN').textContent=vN+' utterances';$('vW').textContent=(vSum/vN*100).to
 const top=Object.entries(vlang).sort((a,b)=>b[1].n-a[1].n)[0];$('vLang').textContent=top?top[0]:'–';
 $('vSpark').innerHTML=vh.map(v=>`<i class="${v<.88?'lo':''}" style="height:${Math.round((v-.6)/.4*100)}%"></i>`).join('');
 $('vLangs').innerHTML=LANGS.map(([n])=>{const L=vlang[n];const p=L?L.s/L.n*100:0;return`<div class="hb" style="grid-template-columns:120px minmax(0,1fr) 48px"><span>${esc(n)}</span><div><i style="width:${p}%;background:${p&&p<87?css('--y'):css('--v2')}"></i></div>${L?p.toFixed(0)+'%':'–'}</div>`;}).join('')+`<div style="margin-top:10px;font-size:12px;color:var(--mute)">Phone-quality audio (8 kHz), by caller's line</div>`+Object.entries(vnet).map(([n,L])=>{const p=L.n?L.s/L.n*100:0;return`<div class="hb" style="grid-template-columns:120px minmax(0,1fr) 48px"><span>${n} callers</span><div><i style="width:${p}%;background:${css('--t')}"></i></div>${L.n?p.toFixed(0)+'%':'–'}</div>`;}).join('')+`<div style="margin-top:8px;font-size:13px;color:var(--mute)">Callers switched between Urdu and English about <b style="color:var(--ink)">${swC?(swN/swC).toFixed(1):'–'}</b> times per call.</div>`;}renderLive();if(view=='queue')renderQueue();if(view=='proof')renderProof();if(view=='cmd')renderCmd();if(view=='customers'&&tick%3==0)renderCust();
-$('clock').textContent='Live · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+sendSig({type:'state',calls,flagged:queue.length,sp:sp&&{c:sp.c.n,a:sp.a,reason:sp.reason,ratio:1+sp.b,st:sp.st}});$('clock').textContent='Live · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
 $('seats').addEventListener('click',e=>{const b=e.target.closest('.seat');if(!b)return;selSeat=+b.dataset.i;userPicked=true;lastId='-';renderLive();render();});
 $('qBody').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=queue[+b.dataset.q];if(!q||q.st!='open')return;q.st='done';resolved++;cb++;tta.push((tick-q.t)*.4);log(`Supervisor completed "${q.act}" for ${q.id}`);renderQueue();render();});
 $('ctl').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const s=seats[selSeat],c=s.call;if(!c||c.done)return;
@@ -400,11 +419,15 @@ $('thr').addEventListener('input',e=>{thr=+e.target.value/100;$('thrV').textCont
 $('escL').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const i=+b.dataset.i,s=seats[i],c=s.call;if(!c||c.done)return;
 if(b.dataset.e=='take'){c.mode='copilot';c.takeAt=c.line;selSeat=i;userPicked=true;lg('took over '+c.id+' from '+s.a);location.hash='#floor';}
 else if(b.dataset.e=='whisper'){lg('whispered guidance to '+s.a+' on '+c.id);c.flag=false;}
+else if(b.dataset.e=='join'){lg('joined '+c.id+' with '+s.a);c.flag=false;selSeat=i;userPicked=true;location.hash='#floor';}
 else{const h=seats.findIndex((x,j)=>!ISAI(j)&&!x.call);if(h<0){lg('tried to move '+c.id+' but no person is free');}else{seats[h].call=c;c.mode='human';s.call=null;lg('moved '+c.id+' from '+s.a+' to '+seats[h].a);}}renderCmd();render();});
 $('aprL').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=apr[+b.dataset.j];if(!a||a.st!='open')return;a.st=b.dataset.a=='ok'?'approved':'declined';lg(a.st+': '+a.what+' for '+a.id);renderCmd();});
 $('tm').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;tmode=b.dataset.m;[...$('tm').children].forEach(x=>x.classList.toggle('on',x===b));lastId='-';renderLive();});
+$('spkC').addEventListener('pointerdown',e=>{if(!e.target.closest('[data-sp]')||!sp||sp.st!='open')return;sp.st='assigned';sp.by=role;sp.tAs=tick;lg('assigned the spike in '+sp.a+', '+sp.c.n+' to branch operations');olg(`<b>${esc(sp.a)}, ${esc(sp.c.n)}</b>: assigned to branch operations`);renderCmd();});
+$('amode').addEventListener('change',e=>{amode=e.target.value;const nm=amode=='cp'?HUM:AG;seats.forEach((s,i)=>{s.a=nm[i];s.ai=amode=='ai'&&i<6;if(s.call&&!s.call.done&&!s.ai&&s.call.mode=='ai')s.call.mode='human';});
+$('sSub').textContent=amode=='cp'?'8 agents, each with KINLU as copilot · click a seat to listen in':'6 AI voice agents · 2 people · click a seat to listen in';$('oName').textContent=amode=='cp'?'KINLU routing':'Master agent';$('cmdBody').classList.toggle('cp',amode=='cp');lastId='-';lastCtl='';log(amode=='cp'?'Mode: people take calls with KINLU as copilot':'Mode: AI voice agents (future roadmap)');render();if(role)renderCmd();});
 $('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';});
-$('scn').addEventListener('change',e=>{scn=e.target.value;log('Scenario changed: '+e.target.selectedOptions[0].text);});
+$('scn').addEventListener('change',e=>{scn=e.target.value;if(scn=='atm')spStart(CITY[0],'Gulistan-e-Johar','atm');log('Scenario changed: '+e.target.selectedOptions[0].text);});
 const bench=[["Baseline open model",41],["Open model, multilingual",33],["Urdu-specialist service",26],["KINLU Voice",21]];
 $('bench').innerHTML=bench.map(([n,w])=>`<div class="hb" style="grid-template-columns:170px minmax(0,1fr) 40px"><span>${esc(n)}</span><div><i style="width:${w*2}%;background:${n=='KINLU Voice'?css('--v'):css('--mute')}"></i></div>${w}%</div>`).join('');
 const fair=[["English-heavy callers",91],["Mixed Urdu and English",89],["Urdu-heavy callers",88],["Punjabi speakers",87],["Saraiki speakers",85],["Women callers",89],["Men callers",90]];const top=Math.max(...fair.map(f=>f[1]));
