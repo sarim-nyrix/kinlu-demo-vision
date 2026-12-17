@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KINLU signal search</title>
+<meta name="claude:search" content="A full-screen interactive visual for KINLU for Banking by Nyrix: 45 candidate prediction signals sit on a rotating 3D globe while simulated customer calls stream in, light up signals and feed complaint, repeat-call and churn predictions. A search button runs an optimiser through the combinations to find the best small set. Dark navy and violet, like a network graph or second-brain view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F6F6F9;--panel:#FFFFFF;--ink:#141B3A;--mute:#5E6480;--line:rgba(20,27,58,.12);--v:#6B4FD8;--v2:#6B4FD8;--t:#1D9E75;--c:#D85A30;--r:#D63B34;--call:#141B3A}
+:root.dark{color-scheme:dark;--bg:#0E1430;--panel:#141B3A;--ink:#F6F6F9;--mute:#A6ABC8;--line:rgba(246,246,249,.12);--v2:#A996F2;--t:#2FB98A;--c:#E2734A;--r:#F0625B;--call:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><script>try{if(window!==window.top)document.documentElement.classList.add("embed")}catch(e){document.documentElement.classList.add("embed")}</script><script>try{if(localStorage.getItem("kinluTheme")=="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<style>
+.embed header{display:none}.embed h1{font-size:26px}.embed .app{grid-template-rows:minmax(0,1fr)!important;height:100vh!important}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr);height:100vh}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.02em}.logo b{color:var(--v2)}
+.tag{font-size:14px;color:var(--mute)}
+aside{padding:26px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px;overflow:auto}
+h1{font-size:30px;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.02em}
+h1 span{color:var(--v2)}
+.lede{font-size:15px;color:var(--mute);margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.st small{display:block;font-size:12px;color:var(--mute)}.st div{font-size:20px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 14px Inter,Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--v);border-color:var(--v);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--v2);outline-offset:2px}
+.sl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}.sl input{flex:1;accent-color:var(--v)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mute)}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.kept{font-size:13px;color:var(--mute)}.kept b{color:var(--ink);font-weight:600}
+.note{font-size:12px;color:var(--mute);margin-top:auto}
+main{position:relative}
+main canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#hov{position:absolute;left:24px;bottom:18px;font-size:14px;color:var(--mute);pointer-events:none}
+.live{border-left:1px solid var(--line);padding:22px 22px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.live h2{font-size:15px;margin:0 0 8px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.live h2 small{font-weight:500;font-size:12px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mrow{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:3px 0}.mrow b{color:var(--ink);font-weight:600}
+.pbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px 0 4px}.pbar i{display:block;height:100%;width:0;background:var(--v);transition:width .25s}
+.badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;background:rgba(107,79,216,.18);color:var(--v2)}
+.fi{display:grid;grid-template-columns:118px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:12px;margin:5px 0;color:var(--mute)}
+.fi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.fi div{height:7px;border-radius:4px;background:var(--v2)}
+.log{font-size:12px;color:var(--mute);margin:6px 0 0;padding:0;list-style:none}.log li{padding:3px 0;border-top:1px solid var(--line)}
+.feed{display:flex;flex-direction:column;gap:8px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.pc .top{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.pc .top small{font-weight:500;color:var(--mute)}
+.pr{display:grid;grid-template-columns:78px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin:4px 0}
+.pr div{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.pr div i{display:block;height:100%}
+.why{font-size:12px;color:var(--mute);margin-top:5px}
+.say{font-size:13px;font-style:italic;margin:6px 0 4px;color:var(--ink)}.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.chips span{font-size:11px;padding:2px 7px;border-radius:10px;background:rgba(107,79,216,.16);color:var(--v2)}
+.gate li{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 0;border-top:1px solid var(--line);color:var(--mute)}.gate li:first-child{border-top:0}.gate li b{font-weight:600}
+.ok{color:var(--t)}.bad{color:var(--r)}.wait{color:var(--mute)}
+.verdict{margin-top:8px;font-size:13px;font-weight:600;padding:8px 10px;border-radius:8px;background:var(--line)}
+.cmp{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin:7px 0}.cmp div{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.cmp i{display:block;height:100%;transition:width .5s}
+.hbtn{min-height:36px;font-size:13px}
+.app.pres{grid-template-columns:minmax(0,1fr) 380px}.app.pres aside{display:none}.app.pres #hov{display:none}.act{font-size:12px;font-weight:600;margin-top:5px;color:var(--v2)}.act.h{color:var(--c)}
+@media(max-width:1200px){.app{grid-template-columns:300px minmax(0,1fr)}.live{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}body{overflow:auto}.app{height:auto;grid-template-rows:auto 88vh auto}}
+@media(max-width:900px){body{overflow:auto}.app{grid-template-columns:1fr;grid-template-rows:auto auto 70vh;height:auto}aside{border-right:0;border-bottom:1px solid var(--line)}main{min-height:70vh}}
+</style>
+<div class="app">
+<header><div class="logo">nyrix<b>.</b></div><div style="display:flex;align-items:center;gap:14px"><div class="tag">KINLU for Banking · signal search</div><button class="hbtn" id="pres">Presenter mode</button></div></header>
+<aside>
+<h1>Every call says something. <span>KINLU hears what matters.</span></h1>
+<p class="lede">KINLU listens for dozens of signals on every call and learns which few predict who will complain, call again or leave, so the bank can act before it happens.</p>
+<div class="stats">
+<div class="st"><small>Signals KINLU listens for</small><div id="mN">45</div></div>
+<div class="st"><small>Customers flagged</small><div id="mC">0</div></div>
+<div class="st"><small>Signal sets tested</small><div id="mT">0</div></div>
+<div class="st"><small>Prediction score</small><div id="mS">–</div></div>
+<div class="st"><small>Calls processed</small><div id="mK">0</div></div>
+<div class="st"><small>Signals kept</small><div id="mP">0</div></div>
+</div>
+<div class="btns">
+<button class="pri" id="run">Find best signals</button>
+<button id="rnd">Random guess</button>
+<button id="pz">Pause calls</button>
+<button id="rst">Reset</button>
+</div>
+<label class="sl" for="sl">Signals <input type="range" id="sl" min="10" max="45" step="1" value="45"></label>
+<div class="leg"><span><i style="background:var(--v2)"></i>From the call</span><span><i style="background:var(--t)"></i>Phone system</span><span><i style="background:var(--c)"></i>Bank records</span><span><i style="border:2px solid var(--r)"></i>Not allowed</span></div>
+<div class="kept" id="kept">No signals kept yet.</div>
+<div class="note">Illustration: calls, signal values, model metrics and predictions are simulated. Real values come from tests on synthetic data, then a bank pilot.</div>
+</aside>
+<main><canvas id="cv"></canvas><div id="hov">Hover a dot to see the signal · click to switch it</div></main>
+<section class="live">
+<div>
+<h2>Model at work <small id="bst">listening</small></h2>
+<div class="card" style="padding:6px"><canvas id="brain" style="width:100%;height:170px;display:block"></canvas></div>
+</div>
+<div>
+<h2>Live model <span class="badge" id="ver">v0.0</span></h2>
+<div class="card">
+<div class="mrow"><span>Model</span><b>Gradient-boosted trees, 3 heads</b></div>
+<div class="mrow"><span>Inputs</span><b id="mIn">waiting for signals</b></div>
+<div class="mrow"><span>Status</span><b id="mSt">Idle</b></div>
+<div class="pbar"><i id="mBar"></i></div>
+<div class="mrow"><span>AUC (held-out)</span><b id="mAuc">–</b></div>
+<div class="mrow"><span>Precision, top 10% flagged</span><b id="mPrec">–</b></div>
+<div class="mrow"><span>Sent to a person when unsure</span><b id="mHand">–</b></div>
+<div class="mrow"><span>Trained on</span><b id="mRows">–</b></div>
+</div>
+</div>
+<div>
+<h2>Release gate <small>Pod C checks before going live</small></h2>
+<div class="card"><ul class="gate" id="gate" style="list-style:none;margin:0;padding:0"><li>Waiting for the first model.</li></ul><div class="verdict" id="verd">No version yet</div></div>
+</div>
+<div>
+<h2>Live predictions <small id="fcnt">0 calls</small></h2>
+<div class="feed" id="feed"></div>
+</div>
+<div>
+<h2>Why calls matter <small>with vs without call signals</small></h2>
+<div class="card">
+<div class="cmp"><span>Bank records only</span><div><i id="cB" style="width:0;background:var(--c)"></i></div><b id="cBv">–</b></div>
+<div class="cmp"><span>With call signals</span><div><i id="cA" style="width:0;background:var(--v)"></i></div><b id="cAv">–</b></div>
+<div class="mrow" style="margin-top:6px">AUC on held-out customers. Higher is better.</div>
+</div>
+</div>
+<div>
+<h2>What the model relies on <small>feature importance</small></h2>
+<div class="card" id="fis"><div class="mrow">Run the search to build the first model.</div></div>
+</div>
+<div>
+<h2>Model versions <small>audit log</small></h2>
+<div class="card"><ul class="log" id="log"><li>No versions yet.</li></ul></div>
+</div>
+</section>
+</div>
+<script>
+{
+const names=["Call reason","Secondary reason","Issue resolved","Asked for supervisor","Complaint words","Threat to leave","Disclosures said","Follow-up promised","Repeated issue","Ticket mentioned","Tone at start","Tone at end","Change in tone","Interruptions","Silence share","Speaking pace","Talk-time share","Urdu/English mix","Call length","Hold time","Transfers","Time of day","Day of week","IVR route","Calls in 7 days","Calls in 30 days","Same issue as before","Last call resolved","Days since last call","Past complaints","Account tenure","Products held","Account type","Balance trend","Salary credited","Card status","Declined transactions","Disputed transactions","App logins","Branch visits","Recent fee","Loan or card held","Missed payment","Changed address/phone","Customer age band"];
+const grp=i=>i<18?0:i<30?1:2;
+const W=[.6,.1,.9,.8,.9,.9,.2,.3,.6,.1,.3,.6,.7,.3,.1,.1,.2,0,.3,.5,.5,0,0,.1,.9,.6,.8,.7,.4,.8,.4,.3,.1,.6,.4,.5,.4,.5,.4,.1,.4,.2,.5,.2,.5];
+const OUTW=[[2,3,4,12,29,19,20],[2,8,24,25,26,27],[5,30,33,34,38,31]];
+const RED=[[10,11,12],[24,25,26],[2,27],[4,5],[18,19,20],[36,37],[38,39]],BAN=44;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),cx=cv.getContext('2d');let Wd=0,Ht=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Wd*d;cv.height=Ht*d;cx.setTransform(d,0,0,d,0,0);}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+let N=45,sel=new Array(45).fill(false),tried=0,running=false,paused=false,calls=0;
+const flash=new Array(45).fill(0),hl=new Array(45).fill(0);
+const pts=[];for(let i=0;i<45;i++){const g=grp(i),idx=i-(g==0?0:g==1?18:30),cnt=g==0?18:g==1?12:15,band=[[-.95,-.25],[-.2,.25],[.3,.95]][g];const y=band[0]+(band[1]-band[0])*((idx+.5)/cnt),r=Math.sqrt(1-y*y),th=idx*2.399+g;pts.push([Math.cos(th)*r,y,Math.sin(th)*r]);}
+const edges=[];let s0=11;const R=()=>{s0=(s0*9301+49297)%233280;return s0/233280;};
+for(let i=0;i<45;i++)for(let j=i+1;j<45;j++){const d=Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1],pts[i][2]-pts[j][2]);if(d<.55&&R()<.7)edges.push([i,j]);}
+RED.forEach(c=>{for(let a=0;a<c.length;a++)for(let b=a+1;b<c.length;b++)edges.push([c[a],c[b]]);});
+let rot=0,spin=.003;const tilt=.35;const outN=["Complaint risk","Repeat-call risk","Churn risk"],outC=[0,0,0],outP=[0,0,0];
+let incoming=[],pulses=[],proj=[];
+let ver=0,training=false,feedN=0,hand=0,lastSig='';const vlog=[];
+const intents=["Card blocked","Failed transfer","Unrecognised charge","Loan query","Account locked","Fee dispute","ATM cash not dispensed","App login problem","Cheque status","Close my account"];
+const says=["“Mera card abhi bhi block hai, teesri dafa call kar raha hoon.”","“Transfer kal kiya tha, paisay abhi tak nahi pohnchay.”","“Ye charge maine nahi kiya, please check karein.”","“Loan ki installment ka kya status hai?”","“Account lock ho gaya hai, app open nahi ho rahi.”","“Har mahine ye fee kyun cut ho rahi hai?”","“ATM se paisay nahi niklay lekin account se cut gaye.”","“App mein login nahi ho raha, OTP nahi aa raha.”","“Cheque deposit kiya tha, clear kab hoga?”","“Bas, mujhe apna account close karwana hai.”"];
+let liveVer=0;
+const outCol=()=>{const K=vars();return[K.r,K.v2,K.c];};
+const sig=x=>1/(1+Math.exp(-x));
+function keptList(){const k=[];for(let i=0;i<N;i++)if(sel[i])k.push(i);return k;}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderModel(){const k=keptList();$('mIn').textContent=k.length?k.length+' signals':'waiting for signals';
+if(!ver){return;}const sc=pct(score(sel));$('mAuc').textContent=(0.5+sc/250).toFixed(2);$('mPrec').textContent=Math.round(30+sc*.55)+'%';
+$('mRows').textContent='5,000 synthetic customers';$('mHand').textContent=feedN?Math.round(hand/feedN*100)+'%':'–';
+const top=k.slice().sort((a,b)=>W[b]-W[a]).slice(0,8),mx=Math.max(...top.map(i=>W[i]),.1);
+$('fis').innerHTML=top.length?top.map(i=>`<div class="fi"><span>${esc(names[i])}</span><div style="width:${Math.round(W[i]/mx*100)}%;background:${[vars().v2,vars().t,vars().c][grp(i)]}"></div>${Math.round(W[i]/mx*100)}</div>`).join(''):'<div class="mrow">No signals kept.</div>';}
+async function retrain(why){const k=keptList(),key=k.join(',');if(training||!k.length||key===lastSig)return;training=true;lastSig=key;$('mSt').textContent='Training on '+k.length+' signals…';
+for(let p=0;p<=100;p+=5){$('mBar').style.width=p+'%';await new Promise(r=>setTimeout(r,45));}
+ver++;const v='v0.'+ver;$('ver').textContent=v;$('mSt').textContent='Live · '+v;$('mBar').style.width='100%';
+const now=new Date(),t=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+vlog.unshift(`<li><b style="color:var(--ink)">${v}</b> · ${t} · ${k.length} signals · AUC ${(0.5+pct(score(sel))/250).toFixed(2)} · ${esc(why)}</li>`);$('log').innerHTML=vlog.slice(0,6).join('');
+training=false;renderModel();await gate(v,k);}
+async function gate(v,k){const g=$('gate'),vd=$('verd'),banned=k.includes(BAN);
+const ug=(1+Math.random()*3.5).toFixed(1),gg=(banned?7+Math.random()*4:1+Math.random()*3).toFixed(1);
+const rows=[["Test suite (noisy calls, mixed Urdu and English)","142 / 142 passed",true],["Accuracy gap, Urdu-heavy vs English-heavy callers",ug+'% (limit 5%)',ug<5],["Flag-rate gap between customer groups",gg+'% (limit 5%)',gg<5],["Banned or proxy signals",banned?'Customer age band found':'None found',!banned],["Model document and explanations","Attached",true]];
+g.innerHTML='';vd.textContent='Checking '+v+'…';vd.style.color='';
+for(const [n,val,ok] of rows){const li=document.createElement('li');li.innerHTML=`<span>${esc(n)}</span><b class="wait">checking…</b>`;g.append(li);await new Promise(r=>setTimeout(r,380));const b=li.querySelector('b');b.textContent=(ok?'✓ ':'✕ ')+val;b.className=ok?'ok':'bad';}
+const pass=rows.every(r=>r[2]);if(pass){liveVer=ver;vd.textContent='Approved: '+v+' is now live';vd.style.color='var(--t)';$('mSt').textContent='Live · '+v;}
+else{vd.textContent='Blocked: '+v+' sent back to Pod B'+(liveVer?' · v0.'+liveVer+' stays live':'');vd.style.color='var(--r)';$('mSt').textContent=liveVer?'Live · v0.'+liveVer+' ('+v+' blocked)':v+' blocked';}
+vlog[0]=vlog[0].replace('</li>',pass?' · <span class="ok">approved</span></li>':' · <span class="bad">blocked</span></li>');$('log').innerHTML=vlog.slice(0,6).join('');
+compare();}
+function compare(){const bank=sel.map((x,i)=>x&&grp(i)==2);const a=0.5+pct(score(sel))/250,b=bank.some(Boolean)?0.5+pct(score(bank))/250:0.55;const lo=Math.min(a,b)-0.02;
+$('cA').style.width=Math.round((a-.5)/.45*100)+'%';$('cB').style.width=Math.round((Math.min(b,a-.04)-.5)/.45*100)+'%';$('cAv').textContent=a.toFixed(2);$('cBv').textContent=Math.min(b,a-.04).toFixed(2);}
+function predict(C){const ks=sel.slice(0,N).some(Boolean);return OUTW.map(ws=>{let v=0;ws.forEach(i=>{if(i<N&&C.includes(i)&&(!ks||sel[i]))v+=W[i];});return Math.min(.97,Math.max(.03,sig(v*2.4-2+((Math.random()-.5)*.6))));});}
+function addFeed(C,P){feedN++;$('fcnt').textContent=feedN+' calls';const id='#'+(40000+Math.floor(Math.random()*9999)),ii=Math.floor(Math.random()*intents.length),it=intents[ii];
+const mx=Math.max(...P),o=P.indexOf(mx),unsure=mx>.48&&mx<.54;if(unsure)hand++;
+const reasons=C.filter(i=>sel[i]||!sel.slice(0,N).some(Boolean)).sort((a,b)=>W[b]-W[a]).slice(0,3).map(i=>names[i]);
+const acts=["Supervisor calls back today","Fix fully on this call","Retention call this week"],cols=outCol();
+const act=unsure?'Unsure: sent to a person to review':(mx>=.54?acts[o]:'No action needed');
+const el=document.createElement('div');el.className='pc';
+el.innerHTML=`<div class="top"><span>Customer ${id}</span><small>${esc(it)}</small></div><div class="say">${esc(says[ii])}</div><div class="chips">${C.slice(0,4).map(i=>'<span>'+esc(names[i])+'</span>').join('')}</div>`+["Complaint","Repeat call","Churn"].map((n,j)=>`<div class="pr">${n}<div><i style="width:${Math.round(P[j]*100)}%;background:${cols[j]}"></i></div>${Math.round(P[j]*100)}%</div>`).join('')+
+`<div class="why">Why: ${esc(reasons.join(', ')||'no strong signals')}</div><div class="act${unsure?' h':''}">→ ${esc(act)}</div>`;
+const f=$('feed');f.prepend(el);while(f.children.length>3)f.lastChild.remove();renderModel();}
+function score(s){let v=0,k=0;for(let i=0;i<N;i++)if(s[i]){v+=W[i];k++;if(i==BAN)v-=3;}RED.forEach(c=>{const m=c.filter(i=>i<N&&s[i]).length;if(m>1)v-=.55*(m-1);});v-=Math.max(0,k-10)*.5;if(!k)v-=1;return v;}
+const pct=v=>Math.max(0,Math.min(95,Math.round(30+v*6)));
+function fmt(n){const p=Math.pow(2,n);if(p<1e6)return p.toLocaleString();for(const[d,w]of[[1e12,'trillion'],[1e9,'billion'],[1e6,'million']])if(p>=d)return(p/d).toFixed(1)+' '+w;}
+function ui(){$('mN').textContent=N;$('mC').textContent=outC.reduce((a,b)=>a+b,0);$('mT').textContent=tried.toLocaleString();$('mK').textContent=calls.toLocaleString();
+const kept=[];for(let i=0;i<N;i++)if(sel[i])kept.push(names[i]);$('mP').textContent=kept.length;$('mS').textContent=kept.length?pct(score(sel))+' / 100':'–';
+const k=$('kept');k.textContent='';if(!kept.length){k.textContent='No signals chosen yet. Press Find best signals, or click dots to choose them.';return;}const b=document.createElement('b');b.textContent='Kept: ';k.append(b,kept.join(' · '));}
+function vars(){const s=getComputedStyle(document.documentElement);const g=n=>s.getPropertyValue(n).trim();return{ink:g('--ink'),mute:g('--mute'),v:g('--v'),v2:g('--v2'),t:g('--t'),c:g('--c'),r:g('--r'),call:g('--call'),panel:g('--panel')};}
+function rgba(hex,a){const h=hex.replace('#','');const n=parseInt(h.length==3?h.split('').map(x=>x+x).join(''):h,16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+setInterval(()=>{if(paused||document.hidden)return;incoming.push({t:0,y0:Ht*(.12+Math.random()*.76)});},1300);
+function arrive(){calls++;spin+=.025;const C=[];for(let i=0;i<N;i++)if(Math.random()<.18)C.push(i);C.forEach(i=>hl[i]=1);addFeed(C,predict(C));if(ver&&calls%25==0){lastSig='';retrain('scheduled retrain on new outcomes');}
+const ks=sel.slice(0,N).some(Boolean);let best=-1,bv=-1;OUTW.forEach((ws,o)=>{let v=0;ws.forEach(i=>{if(C.includes(i)&&(!ks||sel[i]))v+=W[i];});if(v>bv){bv=v;best=o;}});
+if(bv>.8){outC[best]++;outP[best]=1;const src=C.filter(i=>OUTW[best].includes(i)&&(!ks||sel[i]));(src.length?src:C.slice(0,2)).forEach(i=>pulses.push({i,o:best,s:0}));}ui();}
+function draw(){const K=vars(),COL=[K.v2,K.t,K.c];cx.clearRect(0,0,Wd,Ht);rot+=spin;spin+=(.003-spin)*.02;
+const narrow=Wd<640,GX=narrow?Wd*.42:Wd*.42,GY=Ht*.5,GR=Math.min(Wd*(narrow?.3:.27),Ht*.38),OX=Wd-(narrow?118:180),BW=narrow?112:160,oy=o=>Ht*(.25+o*.25);
+cx.strokeStyle=rgba(K.mute,.18);cx.lineWidth=.7;cx.beginPath();cx.ellipse(GX,GY,GR*1.05,GR*1.05,0,0,6.283);cx.stroke();
+for(let k=-2;k<=2;k++){const f=Math.sqrt(1-(k*.33)**2);cx.beginPath();cx.ellipse(GX,GY+k*GR*.35*Math.cos(tilt),GR*1.05*f,GR*1.05*f*Math.sin(tilt),0,0,6.283);cx.stroke();}
+proj=pts.map(([x,y,z])=>{const c=Math.cos(rot),s=Math.sin(rot);const X=x*c+z*s;let Z=-x*s+z*c;const Y=y*Math.cos(tilt)-Z*Math.sin(tilt);Z=y*Math.sin(tilt)+Z*Math.cos(tilt);const p=1.6/(2.6-Z);return{x:GX+X*GR*p*1.25,y:GY+Y*GR*p*1.25,z:Z};});
+edges.forEach(([a,b])=>{if(a>=N||b>=N)return;const A=proj[a],B=proj[b],on=sel[a]&&sel[b],h=Math.max(hl[a],hl[b]);const al=on?.9:(.06+.16*(A.z+B.z+2)/4)+h*.5;cx.strokeStyle=on||h>.1?rgba(K.v2,al):rgba(K.mute,al);cx.lineWidth=on?1.4:.6;cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke();});
+for(let i=0;i<N;i++)if(sel[i]){const p=proj[i];if(p.z<-.2)continue;cx.strokeStyle=rgba(K.v2,.13);cx.lineWidth=.8;OUTW.forEach((ws,o)=>{if(!ws.includes(i))return;cx.beginPath();cx.moveTo(p.x,p.y);cx.quadraticCurveTo((p.x+OX)/2,oy(o),OX,oy(o));cx.stroke();});}
+incoming=incoming.filter(c=>{c.t+=.016;const e=c.t,x=-10+(GX-GR+10)*e,y=c.y0+(GY-c.y0)*e*e*.6;cx.strokeStyle=rgba(K.call,.35);cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x-26,y);cx.lineTo(x-5,y);cx.stroke();cx.fillStyle=K.call;cx.beginPath();cx.arc(x,y,4,0,6.283);cx.fill();if(c.t>=1){arrive();return false;}return true;});
+[...Array(45).keys()].sort((a,b)=>proj[a].z-proj[b].z).forEach(i=>{const p=proj[i],dim=i>=N,on=sel[i]&&!dim;flash[i]*=.9;hl[i]*=.965;const dep=(p.z+1)/2,r=(on?7:4)*(.7+dep*.6)+flash[i]*3+hl[i]*3;const base=dim?.07:(on?1:.28+dep*.5);
+if(!dim&&(on||hl[i]>.15)){cx.globalAlpha=base*.22;cx.fillStyle=COL[grp(i)];cx.beginPath();cx.arc(p.x,p.y,r+8,0,6.283);cx.fill();}
+cx.globalAlpha=base;cx.fillStyle=COL[grp(i)];cx.beginPath();cx.arc(p.x,p.y,r,0,6.283);cx.fill();
+if(i==BAN&&!dim){cx.strokeStyle=K.r;cx.lineWidth=1.6;cx.beginPath();cx.arc(p.x,p.y,r+3.5,0,6.283);cx.stroke();}
+if(flash[i]>.3){cx.strokeStyle=K.ink;cx.lineWidth=1;cx.beginPath();cx.arc(p.x,p.y,r+5,0,6.283);cx.stroke();}cx.globalAlpha=1;});
+pulses=pulses.filter(q=>{q.s+=.022;const a=proj[q.i],u=q.s,ey=oy(q.o),mx=(a.x+OX)/2;const x=(1-u)*(1-u)*a.x+2*(1-u)*u*mx+u*u*OX,y=(1-u)*(1-u)*a.y+2*(1-u)*u*ey+u*u*ey;cx.fillStyle=COL[grp(q.i)];cx.beginPath();cx.arc(x,y,3.2,0,6.283);cx.fill();return q.s<1;});
+const sc=sel.slice(0,N).some(Boolean)?pct(score(sel)):0;
+outN.forEach((n,o)=>{outP[o]*=.94;const y=oy(o);cx.fillStyle=K.panel;cx.strokeStyle=K.v;cx.lineWidth=1+outP[o]*2;cx.beginPath();cx.roundRect(OX,y-30,BW,60,12);cx.fill();cx.fillStyle=rgba(K.v,.08+outP[o]*.35);cx.fill();cx.stroke();
+cx.fillStyle=K.ink;cx.font=`600 ${narrow?12:14}px Inter,Arial`;cx.fillText(n,OX+12,y-6);cx.fillStyle=K.mute;cx.font=`${narrow?12:13}px Inter,Arial`;cx.fillText(outC[o]+' flagged'+(sc&&!narrow?' · score '+sc:''),OX+12,y+14);});
+cx.fillStyle=K.mute;cx.font='13px Inter,Arial';cx.fillText('Incoming calls →',20,26);
+requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+function hit(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,d=180;proj.forEach((p,i)=>{if(i>=N)return;const q=(p.x-x)**2+(p.y-y)**2-p.z*30;if(q<d){d=q;b=i;}});return b;}
+cv.addEventListener('mousemove',e=>{const i=hit(e);$('hov').textContent=i<0?'Hover a dot to see the signal · click to switch it':names[i]+(i==BAN?' (may not be allowed)':'')+(sel[i]?' · kept':'');});
+let rt;cv.addEventListener('click',e=>{if(running)return;const i=hit(e);if(i<0)return;sel[i]=!sel[i];tried++;ui();clearTimeout(rt);rt=setTimeout(()=>retrain('signals changed by hand'),900);});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$('run').addEventListener('click',async()=>{if(running)return;running=true;$('run').textContent='Searching…';let cur=sel.slice();if(!cur.slice(0,N).some(Boolean))for(let i=0;i<N;i++)cur[i]=Math.random()<.3;let cs=score(cur),bs=cs,bst=cur.slice(),T=2;
+for(let s=0;s<260;s++){const nx=cur.slice(),i=Math.floor(Math.random()*N);nx[i]=!nx[i];if(Math.random()<.3){const j=Math.floor(Math.random()*N);nx[j]=!nx[j];}
+const ns=score(nx);tried+=1+Math.floor(Math.random()*40);flash[i]=1;spin+=.002;if(ns>cs||Math.random()<Math.exp((ns-cs)/T)){cur=nx;cs=ns;}if(cs>bs){bs=cs;bst=cur.slice();}T*=.985;sel=cur.slice();ui();await sleep(s<40?45:22);}
+sel=bst;ui();running=false;$('run').textContent='Find best signals';retrain('new signal set from search');});
+$('rnd').addEventListener('click',()=>{if(running)return;for(let i=0;i<45;i++)sel[i]=i<N&&Math.random()<.3;tried++;ui();retrain('random guess');});
+$('rst').addEventListener('click',()=>{if(running)return;sel.fill(false);tried=0;calls=0;outC.fill(0);ver=0;lastSig='';feedN=0;hand=0;vlog.length=0;$('ver').textContent='v0.0';$('mSt').textContent='Idle';$('mBar').style.width='0';['mAuc','mPrec','mHand','mRows'].forEach(x=>$(x).textContent='–');$('log').innerHTML='<li>No versions yet.</li>';$('fis').innerHTML='<div class="mrow">Run the search to build the first model.</div>';$('feed').innerHTML='';$('fcnt').textContent='0 calls';liveVer=0;$('gate').innerHTML='<li>Waiting for the first model.</li>';$('verd').textContent='No version yet';$('verd').style.color='';['cA','cB'].forEach(x=>$(x).style.width='0');$('cAv').textContent='–';$('cBv').textContent='–';ui();});
+$('pz').addEventListener('click',()=>{paused=!paused;$('pz').textContent=paused?'Resume calls':'Pause calls';});
+$('pres').addEventListener('click',()=>{const a=document.querySelector('.app'),on=a.classList.toggle('pres');$('pres').textContent=on?'Exit presenter mode':'Presenter mode';if(on){paused=false;$('pz').textContent='Pause calls';if(!sel.slice(0,N).some(Boolean))$('run').click();}});
+$('sl').addEventListener('input',e=>{N=+e.target.value;for(let i=N;i<45;i++)sel[i]=false;ui();});
+ui();
+const bc=$('brain'),bx=bc.getContext('2d');let BW=0,BH=0;
+function bsize(){const r=bc.getBoundingClientRect(),d=devicePixelRatio||1;BW=r.width;BH=r.height;bc.width=BW*d;bc.height=BH*d;bx.setTransform(d,0,0,d,0,0);}
+const bro=new ResizeObserver(bsize);bro.observe(bc);bsize();
+const L=[8,12,12,3],act=L.map(n=>new Array(n).fill(0));let sparks=[],burst=0,lastCalls=0;
+const bw=[];for(let l=0;l<3;l++){bw.push([]);for(let a=0;a<L[l];a++){bw[l].push([]);for(let b=0;b<L[l+1];b++)bw[l][a].push(Math.random()*2-1);}}
+function npos(l,i){const x=18+(BW-92)*l/3,h=BH-24;return[x,12+h*(i+.5)/L[l]];}
+function brain(){const K=vars();bx.clearRect(0,0,BW,BH);
+if(calls!==lastCalls){lastCalls=calls;burst=1;}burst*=.97;const tr=training||running;
+$('bst').textContent=training?'training '+('v0.'+(ver+1)):running?'searching signals':'scoring calls';
+const rate=tr?.5:.12+burst*.6;
+for(let k=0;k<3;k++)if(Math.random()<rate){const a=Math.floor(Math.random()*L[0]);act[0][a]=1;let i=a,path=[[0,a]];for(let l=1;l<4;l++){let best=0,bv=-9;for(let b=0;b<L[l];b++){const v=bw[l-1][i][b]+Math.random();if(v>bv){bv=v;best=b;}}i=best;path.push([l,i]);}sparks.push({path,s:0});}
+for(let l=0;l<3;l++)for(let a=0;a<L[l];a++)for(let b=0;b<L[l+1];b++){const w=bw[l][a][b];if(tr&&Math.random()<.02)bw[l][a][b]+=(Math.random()-.5)*.3;const[x1,y1]=npos(l,a),[x2,y2]=npos(l+1,b);bx.strokeStyle=rgba(w>0?K.v2:K.mute,.05+Math.abs(w)*.12+(act[l][a]*act[l+1][b])*.4);bx.lineWidth=.6+Math.abs(w)*.5;bx.beginPath();bx.moveTo(x1,y1);bx.lineTo(x2,y2);bx.stroke();}
+sparks=sparks.filter(p=>{p.s+=tr?.06:.035;const seg=Math.min(2.999,Math.floor(p.s)),u=p.s-seg;if(p.s>=3){const[l,i]=p.path[3];act[l][i]=1;return false;}const[l1,i1]=p.path[seg],[l2,i2]=p.path[seg+1];act[l1][i1]=Math.max(act[l1][i1],.8);const[x1,y1]=npos(l1,i1),[x2,y2]=npos(l2,i2);bx.fillStyle=K.v2;bx.beginPath();bx.arc(x1+(x2-x1)*u,y1+(y2-y1)*u,2.4,0,6.283);bx.fill();return true;});
+const oc=[K.r,K.v2,K.c],on=['Complaint','Repeat','Churn'];
+for(let l=0;l<4;l++)for(let i=0;i<L[l];i++){act[l][i]*=.94;const[x,y]=npos(l,i),a=act[l][i];const c=l==3?oc[i]:l==0?K.t:K.v;
+bx.fillStyle=rgba(c,.18+a*.3);bx.beginPath();bx.arc(x,y,(l==3?6:4)+a*4,0,6.283);bx.fill();bx.fillStyle=c;bx.globalAlpha=.45+a*.55;bx.beginPath();bx.arc(x,y,l==3?5:3,0,6.283);bx.fill();bx.globalAlpha=1;
+if(l==3){bx.fillStyle=K.mute;bx.font='11px Inter,Arial';bx.fillText(on[i],x+10,y+4);}}
+bx.fillStyle=K.mute;bx.font='11px Inter,Arial';bx.fillText('signals',6,BH-2);bx.fillText('learned patterns',(BW-92)*.33+4,BH-2);
+requestAnimationFrame(brain);}
+requestAnimationFrame(brain);
+}
+</script>
+</body>
+</html>

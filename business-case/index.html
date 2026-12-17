@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KINLU for Banking business case</title>
+<meta name="claude:search" content="A business case calculator for KINLU for Banking by Nyrix: enter a bank's call volume, complaints, deposits and costs, pick a bank size and a conservative, expected or ambitious case, and see estimated yearly value, return on cost, payback, deposits kept and complaints prevented. Clean light layout with violet accents, like an ROI calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F6F6F9;--panel:#FFFFFF;--p2:#EEEDFB;--ink:#141B3A;--mute:#5E6480;--line:rgba(20,27,58,.12);--v:#6B4FD8;--v2:#6B4FD8;--t:#1D9E75;--c:#D85A30;--r:#D63B34;--y:#B07D12}
+:root.dark{color-scheme:dark;--bg:#0E1430;--panel:#141B3A;--p2:#1B2350;--ink:#F6F6F9;--mute:#A6ABC8;--line:rgba(246,246,249,.12);--v2:#A996F2;--t:#2FB98A;--c:#E2734A;--r:#F0625B;--y:#E8B54A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif}
+button{font:500 14px Inter,Arial,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--v2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><script>try{if(localStorage.getItem("kinluTheme")=="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<style>header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:14px 24px;border-bottom:1px solid var(--line)}.logo{font-weight:700;font-size:22px;letter-spacing:-.02em}.logo b{color:var(--v2)}.prod{font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}h2{font-size:16px;margin:0 0 12px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center}h2 small{font-size:12px;font-weight:500;color:var(--mute)}.note{font-size:12px;color:var(--mute);margin-top:18px}
+.intro{max-width:1400px;margin:0 auto;padding:26px 24px 0}.intro h1{font-size:34px;line-height:1.1;margin:0 0 8px}.intro h1 span{color:var(--v2)}.intro p{color:var(--mute);margin:0;max-width:760px}</style>
+<style>
+.bc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.pre button{min-height:36px;font-size:13px}.pre button.on{background:var(--v);border-color:var(--v);color:#fff}
+.fg{margin:0 0 14px}.fg h3{font-size:13px;font-weight:600;margin:0 0 6px;color:var(--v2)}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;font-size:13px;color:var(--mute);padding:4px 0}
+.fr input{font:500 16px Inter,Arial;width:100%;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;text-align:right}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.big div{background:var(--p2);border-radius:12px;padding:12px 14px}.big small{display:block;font-size:12px;color:var(--mute)}.big b{font-size:26px;font-weight:700}
+.vb{display:grid;grid-template-columns:200px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:13px;margin:9px 0}.vb div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.vb i{display:block;height:100%;transition:width .4s}.vb b{text-align:right}
+.vb small{display:block;color:var(--mute);font-size:11px}
+.how{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.6}
+@media(max-width:1000px){.bc{grid-template-columns:1fr}.big{grid-template-columns:1fr}.vb{grid-template-columns:130px minmax(0,1fr) 90px}}
+</style>
+<header><div class="logo">nyrix<b>.</b></div><div class="prod">KINLU for Banking · business case</div></header>
+<div class="intro"><h1>What acting early is <span>worth to your bank.</span></h1><p>Enter your bank's numbers or pick a profile. KINLU's value comes from keeping deposits, preventing complaints and avoiding repeat calls, not just from cheaper calls.</p></div>
+<main style="max-width:1400px;margin:0 auto;padding:22px 24px 30px">
+<div class="bc">
+<div class="card"><h2>Your bank's numbers <small>change any value</small></h2>
+<div class="pre" id="pre"><button data-p="mfb">Microfinance bank</button><button data-p="mid" class="on">Mid-size bank</button><button data-p="large">Large bank</button></div>
+<div class="pre" id="lvl"><button data-l=".5">Conservative</button><button data-l="1" class="on">Expected</button><button data-l="1.5">Ambitious</button></div>
+<div id="fields"></div></div>
+<div class="card" style="position:sticky;top:80px;align-self:start"><h2>Estimated yearly value <small id="lvlTxt">expected case</small></h2>
+<div class="big"><div><small>Value to the bank per year</small><b id="bTot">–</b></div><div><small>Return on KINLU cost</small><b id="bRoi">–</b></div><div><small>Payback</small><b id="bPay">–</b></div></div>
+<div id="bBars"></div>
+<div class="big" style="margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Deposits kept in the bank</small><b id="bDep">–</b></div><div><small>Complaints prevented per year</small><b id="bCmp">–</b></div></div>
+<div class="how" id="bHow"></div></div>
+</div>
+<p class="note">Illustrative estimate. Every input is an assumption to replace with the bank's own figures; a pilot measures the real effect.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const F=[["Calls and costs",[["calls","Calls to the contact centre per month",""],["uniq","Share from unique customers","%"],["cpc","Cost of handling one call","PKR"],["rep","Calls that are repeat calls","%"]]],
+["Complaints",[["cmp","Complaints logged per month",""],["cpx","Cost of handling one complaint","PKR"]]],
+["Customers leaving",[["risk","Callers at real risk of leaving","%"],["bal","Average deposit balance","PKR"],["nim","Bank's yearly margin on deposits","%"]]],
+["Upgrades",[["upr","Callers ready to upgrade","%"],["upv","Yearly revenue per upgrade","PKR"]]],
+["What KINLU achieves",[["eRep","Repeat calls avoided","%"],["eCmp","Complaints prevented by early callback","%"],["eRet","At-risk customers kept after action","%"],["eUp","Upgrade offers accepted","%"]]],
+["KINLU cost",[["cost","KINLU yearly cost, all-in","PKR"]]]];
+const PRE={mfb:{calls:40000,uniq:65,cpc:90,rep:28,cmp:900,cpx:1800,risk:2,bal:60000,nim:6,upr:1,upv:3000,eRep:15,eCmp:20,eRet:20,eUp:10,cost:12000000},
+mid:{calls:150000,uniq:60,cpc:120,rep:25,cmp:3000,cpx:2500,risk:2,bal:400000,nim:5,upr:1,upv:6000,eRep:15,eCmp:20,eRet:20,eUp:10,cost:30000000},
+large:{calls:600000,uniq:55,cpc:140,rep:22,cmp:10000,cpx:3000,risk:1.5,bal:600000,nim:4.5,upr:1,upv:8000,eRep:15,eCmp:20,eRet:20,eUp:10,cost:80000000}};
+let lvl=1;
+$('fields').innerHTML=F.map(([h,rows])=>`<div class="fg"><h3>${esc(h)}</h3>${rows.map(([id,l,u])=>`<label class="fr" for="f_${id}">${esc(l)}${u?' ('+u+')':''}<input id="f_${id}" type="number" inputmode="decimal" min="0" step="any"></label>`).join('')}</div>`).join('');
+const pk=n=>n>=1e9?'PKR '+(n/1e9).toFixed(2)+'bn':n>=1e6?'PKR '+(n/1e6).toFixed(1)+'m':'PKR '+Math.round(n).toLocaleString();
+function setPre(p){for(const k in PRE[p])$('f_'+k).value=PRE[p][k];calc();}
+function calc(){const g=k=>Math.max(0,parseFloat($('f_'+k).value)||0),e=k=>Math.min(100,g(k)*lvl)/100;
+const yr=12,calls=g('calls')*yr,uniq=calls*g('uniq')/100;
+const vRep=calls*g('rep')/100*e('eRep')*g('cpc');
+const prev=g('cmp')*yr*e('eCmp'),vCmp=prev*g('cpx');
+const kept=uniq*g('risk')/100*e('eRet'),dep=kept*g('bal'),vRet=dep*g('nim')/100;
+const vUp=uniq*g('upr')/100*e('eUp')*g('upv');
+const tot=vRep+vCmp+vRet+vUp,cost=g('cost');
+$('bTot').textContent=pk(tot);$('bRoi').textContent=cost?(tot/cost).toFixed(1)+'×':'–';$('bPay').textContent=cost&&tot?(cost/tot*12<1?'under 1 month':Math.ceil(cost/tot*12)+' months'):'–';
+$('bDep').textContent=pk(dep);$('bCmp').textContent=Math.round(prev).toLocaleString();
+const rows=[["Deposits kept","margin on deposits that would have left",vRet,css('--v')],["Complaints prevented","handling cost avoided",vCmp,css('--r')],["Repeat calls avoided","contact-centre cost saved",vRep,css('--t')],["Upgrades sold","new product revenue",vUp,css('--c')]].sort((a,b)=>b[2]-a[2]),mx=Math.max(1,...rows.map(r=>r[2]));
+$('bBars').innerHTML=rows.map(([n,d,v,c])=>`<div class="vb"><span>${esc(n)}<small>${esc(d)}</small></span><div><i style="width:${v/mx*100}%;background:${c}"></i></div><b>${pk(v)}</b></div>`).join('');
+$('lvlTxt').textContent={'.5':'conservative case: half the expected effect','1':'expected case','1.5':'ambitious case: 1.5× the expected effect'}[String(lvl)];
+$('bHow').innerHTML=`How it adds up: about <b>${Math.round(kept).toLocaleString()}</b> customers a year who were about to leave are kept after KINLU flags them, keeping <b>${pk(dep)}</b> in deposits. About <b>${Math.round(prev).toLocaleString()}</b> complaints are prevented by calling back early, and <b>${Math.round(calls*g('rep')/100*e('eRep')).toLocaleString()}</b> repeat calls are avoided. The biggest value is usually keeping deposits, not cutting call costs.`;}
+$('fields').addEventListener('input',calc);
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;[...$('pre').children].forEach(x=>x.classList.toggle('on',x===b));setPre(b.dataset.p);});
+$('lvl').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;[...$('lvl').children].forEach(x=>x.classList.toggle('on',x===b));lvl=+b.dataset.l;calc();});
+setPre('mid');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

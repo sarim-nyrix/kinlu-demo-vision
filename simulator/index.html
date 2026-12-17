@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KINLU for Banking live simulator</title>
+<meta name="claude:search" content="A live product simulator for KINLU for Banking by Nyrix: a bank contact centre floor where simulated calls in mixed Urdu and English stream in with live transcripts, tags and agent assist, a supervisor risk queue of flagged customers, a rotating signal-search globe, and a proof pack with benchmark, fairness and on-premise checks. Dark navy and violet control-room style, like a call-centre analytics console.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F6F6F9;--panel:#FFFFFF;--p2:#EEEDFB;--ink:#141B3A;--mute:#5E6480;--line:rgba(20,27,58,.12);--v:#6B4FD8;--v2:#6B4FD8;--t:#1D9E75;--c:#D85A30;--r:#D63B34;--y:#B07D12}
+:root.dark{color-scheme:dark;--bg:#0E1430;--panel:#141B3A;--p2:#1B2350;--ink:#F6F6F9;--mute:#A6ABC8;--line:rgba(246,246,249,.12);--v2:#A996F2;--t:#2FB98A;--c:#E2734A;--r:#F0625B;--y:#E8B54A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif}
+button{font:500 14px Inter,Arial,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--v2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><script>try{if(localStorage.getItem("kinluTheme")=="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:nowrap;align-items:center;gap:12px 22px;padding:12px 24px;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.02em}.logo b{color:var(--v2)}
+.prod{font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:16px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 auto;min-width:0;scrollbar-width:none}
+.st{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:1px;letter-spacing:.02em}.st.p{background:rgba(47,185,138,.18);color:var(--t)}.st.r{background:rgba(232,181,74,.22);color:var(--y)}nav a.on .st{background:rgba(255,255,255,.25);color:#fff}nav a{padding:8px 11px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}nav a.on{background:var(--v);color:#fff}
+.right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+@media(max-width:1520px){.prod{display:none}}
+@media(max-width:1480px){header .live{display:none!important}#scn{max-width:130px}}
+@media(max-width:800px){header{flex-wrap:wrap}.right{margin-left:0}}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mute)}.live i{width:8px;height:8px;border-radius:50%;background:var(--t);animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.3}}
+select{font:500 14px Inter,Arial;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px}
+.view{display:none;padding:20px 24px 30px;max-width:1500px;margin:0 auto}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.k{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.k small{display:block;font-size:12px;color:var(--mute)}.k div{font-size:24px;font-weight:600}.k em{font-style:normal;font-size:12px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:16px;margin:0 0 12px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center}h2 small{font-size:12px;font-weight:500;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:18px}
+.ok{color:var(--t)}.bad{color:var(--r)}.warn{color:var(--y)}
+</style>
+<header>
+<div class="logo">nyrix<b>.</b></div><div class="prod">KINLU for Banking · live simulator</div>
+<nav id="nav"><a href="#floor">Contact centre</a><a href="#queue">Risk queue</a><a href="#customers">Customer outlook</a><a href="#signals">Signals and model</a><a href="#proof">Proof pack</a><a href="#cmd" class="lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-1px;margin-right:5px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Command centre</a></nav>
+<div class="right"><span class="live"><i></i><span id="clock">Live</span></span>
+<select id="scn" aria-label="Scenario"><option value="normal">Normal day</option><option value="atm">ATM outage surge</option><option value="fee">New fee announced</option></select>
+<button id="theme">Dark</button><button id="pause">Pause</button></div>
+</header>
+
+<style>
+.floor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.seat{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;text-align:left;min-height:0;display:block;width:100%}
+.seat.sel{outline:2px solid var(--v2)}
+.seat .a{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.seat .a span{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.seat .c{font-size:12px;color:var(--mute);margin:3px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.rb i{display:block;height:100%;transition:width .6s}
+.seat .s{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tx{height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.ln{max-width:88%;padding:8px 11px;border-radius:12px;font-size:14px;animation:pop .3s ease}.ln.cu{background:var(--p2);align-self:flex-start}.ln.ag{background:rgba(107,79,216,.2);align-self:flex-end}
+.ln small{display:block;font-size:11px;color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tags span{font-size:12px;padding:4px 9px;border-radius:12px;background:rgba(107,79,216,.18);color:var(--v2);animation:pop .3s}
+.tags span.w{background:rgba(240,98,91,.16);color:var(--r)}.tags span.g{background:rgba(47,185,138,.16);color:var(--t)}
+.assist{border-left:3px solid var(--v);border-radius:0;padding:8px 12px;background:var(--p2);font-size:13px;margin-bottom:10px}
+.assist b{display:block;font-size:12px;color:var(--v2);margin-bottom:2px}
+.orc{margin-bottom:16px}.mai{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--v);color:#fff;font-size:11px;font-weight:700;margin-right:8px;animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(107,79,216,.15)}}
+.orow{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}.oq{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}.oq i{width:22px;height:22px;border-radius:50%;background:var(--p2);border:2px solid var(--v2);animation:pop .3s}.oq i.h{border-color:var(--r)}
+.olog{list-style:none;margin:0;padding:0;font-size:13px;color:var(--mute)}.olog li{padding:4px 0;border-top:1px solid var(--line);animation:pop .3s}.olog li:first-child{border-top:0;color:var(--ink)}.olog b{color:var(--v2);font-weight:600}
+.seat .ty{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-right:6px;background:rgba(107,79,216,.2);color:var(--v2)}.seat .ty.hu{background:rgba(47,185,138,.18);color:var(--t)}.seat .ty.cp{background:rgba(232,181,74,.2);color:var(--y)}
+.seat.flag{animation:fl 1.2s infinite}@keyframes fl{50%{border-color:var(--r)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--mute)}.ctl button{min-height:36px;font-size:13px}.ctl .take{background:var(--y);border-color:var(--y);color:#141B3A}.ctl .back{background:var(--v);border-color:var(--v);color:#fff}
+.vk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.vk div{background:var(--p2);border-radius:10px;padding:8px 10px}.vk small{display:block;font-size:11px;color:var(--mute)}.vk b{font-size:18px}
+.spark{display:flex;align-items:flex-end;gap:2px;height:54px;margin-top:12px}.spark i{flex:1;background:var(--v2);border-radius:2px 2px 0 0;opacity:.8}.spark i.lo{background:var(--y)}
+.ln .m{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@media(max-width:800px){.orow{grid-template-columns:1fr}.vk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pred{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin:5px 0}
+@media(max-width:1000px){.floor{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-floor">
+<div class="kpis">
+<div class="k"><small>Calls today</small><div id="kCalls">0</div><em id="kLive">0 live now</em></div>
+<div class="k"><small>Complaints predicted</small><div id="kComp">0</div><em>before they escalate</em></div>
+<div class="k"><small>Callbacks completed</small><div id="kCb">0</div><em>from KINLU alerts</em></div>
+<div class="k"><small>Disclosures said</small><div id="kDis">–</div><em>of calls checked</em></div>
+<div class="k"><small>Average handle time</small><div id="kAht">–</div><em>minutes</em></div>
+<div class="k"><small>Sent to a person</small><div id="kHand">0</div><em>when KINLU was unsure</em></div>
+</div>
+<div class="card orc"><h2><span><span class="mai">AI</span> Master agent <small id="oState">routing calls</small></span><small id="oQ">0 calls waiting</small></h2>
+<div class="orow"><div class="oq" id="oDots"></div><ul class="olog" id="oLog"><li>Waiting for the first call.</li></ul></div></div>
+<div class="floor">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card"><h2>Agents on calls <small>6 AI voice agents · 2 people · click a seat to listen in</small></h2><div class="seats" id="seats"></div></div>
+<div class="card"><h2>KINLU Voice model, live <small id="vN">0 utterances</small></h2>
+<div class="vk"><div><small>Word accuracy</small><b id="vW">–</b></div><div><small>Intent accuracy</small><b id="vI">–</b></div><div><small>Reply latency</small><b id="vL">–</b></div><div><small>Language detected</small><b id="vLang">–</b></div></div>
+<div class="spark" id="vSpark"></div><div class="bx"><span>last 40 utterances</span><span>now</span></div>
+<div id="vLangs" style="margin-top:10px"></div></div>
+</div>
+<div class="card">
+<h2><span id="lTitle">Live call</span><small id="lMeta"></small></h2>
+<div class="ctl" id="ctl"></div>
+<div class="tx" id="tx"></div>
+<div class="tags" id="tags"></div>
+<div class="assist" id="assist"><b>Agent assist</b>Waiting for the call to start.</div>
+<div id="lpred"></div>
+</div>
+</div>
+</section>
+
+<style>
+.q{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:12px;color:var(--mute);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line)}td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:10px}
+.hi{background:rgba(240,98,91,.16);color:var(--r)}.md{background:rgba(232,181,74,.18);color:var(--y)}
+td button{min-height:32px;padding:0 10px;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:140px;margin-top:6px}.bars div{flex:1;background:var(--v);border-radius:4px 4px 0 0;position:relative;transition:height .5s}.bars div.now{background:var(--r)}
+.bx{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px;margin:6px 0;color:var(--mute)}.hb div{height:9px;border-radius:5px;background:var(--line);overflow:hidden}.hb i{display:block;height:100%;background:var(--v2);transition:width .5s}
+.scroll{overflow-x:auto}
+@media(max-width:1000px){.q{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-queue">
+<div class="kpis">
+<div class="k"><small>Open alerts</small><div id="qOpen">0</div><em>waiting for action</em></div>
+<div class="k"><small>High risk</small><div id="qHi">0</div><em>complaint or churn above 70%</em></div>
+<div class="k"><small>Resolved by callback</small><div id="qRes">0</div><em>this session</em></div>
+<div class="k"><small>Median time to action</small><div id="qTta">–</div><em>minutes after the call</em></div>
+</div>
+<div class="q">
+<div class="card"><h2>Customers to act on <small>newest first</small></h2><div class="scroll"><table><thead><tr><th>Customer</th><th>Risk</th><th>Why</th><th>Suggested action</th><th></th></tr></thead><tbody id="qBody"><tr><td colspan="5" style="color:var(--mute)">No alerts yet. They appear as calls end.</td></tr></tbody></table></div></div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card"><h2>Complaint risk by hour <small>calls flagged</small></h2><div class="bars" id="hBars"></div><div class="bx"><span>9:00</span><span>13:00</span><span>now</span></div></div>
+<div class="card"><h2>Top reasons right now</h2><div id="reasons"></div></div>
+<div class="card"><h2>Disclosure check by agent</h2><div id="agQa"></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.co{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tabs button{min-height:36px;font-size:13px}.tabs button.on{background:var(--v);border-color:var(--v);color:#fff}
+.cr{cursor:pointer}.cr:hover td{background:var(--p2)}.cr.sel td{background:var(--p2)}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px;align-items:center;font-size:12px}.mini div{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.mini i{display:block;height:100%}
+.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.prof div{background:var(--p2);border-radius:10px;padding:8px 10px}.prof small{display:block;font-size:11px;color:var(--mute)}.prof b{font-size:14px}
+.pp{margin:10px 0}.pp .h{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.pp .rb{height:8px;margin:5px 0}.pp .w{font-size:12px;color:var(--mute)}
+.nba{border-left:3px solid var(--v);padding:9px 12px;background:var(--p2);font-size:13px;margin-top:12px}.nba b{display:block;font-size:12px;color:var(--v2)}
+.hist{list-style:none;margin:8px 0 0;padding:0;font-size:12px;color:var(--mute)}.hist li{padding:5px 0;border-top:1px solid var(--line)}
+@media(max-width:1000px){.co{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-customers">
+<div class="kpis">
+<div class="k"><small>Likely to leave the bank</small><div id="cLeave">0</div><em>60% or more, next 90 days</em></div>
+<div class="k"><small>Deposits at risk</small><div id="cDep">–</div><em>balances of likely leavers</em></div>
+<div class="k"><small>Likely to close a card</small><div id="cCard">0</div><em>60% or more</em></div>
+<div class="k"><small>Ready to upgrade</small><div id="cUp">0</div><em>60% or more, best offer shown</em></div>
+</div>
+<div class="co">
+<div class="card"><h2>Customer outlook <small>click a customer for details</small></h2>
+<div class="tabs" id="cTabs"><button data-s="leave" class="on">Leaving the bank</button><button data-s="close">Closing an account</button><button data-s="card">Cancelling a card</button><button data-s="up">Upgrade ready</button></div>
+<div class="scroll"><table><thead><tr><th>Customer</th><th style="width:16%">Leave bank</th><th style="width:16%">Close account</th><th style="width:16%">Cancel card</th><th style="width:16%">Upgrade</th><th>Main reason</th></tr></thead><tbody id="cBody"></tbody></table></div></div>
+<div class="card" id="c360"><h2>Customer 360</h2><div style="color:var(--mute);font-size:13px">Select a customer to see why KINLU expects what it does.</div></div>
+</div>
+</section>
+
+<style>
+#v-signals.on{padding:0;max-width:none}
+#v-signals iframe{display:block;width:100%;height:calc(100vh - 66px);border:0}
+</style>
+<section class="view" id="v-signals"><iframe id="sigf" title="Signal search and live model" loading="lazy"></iframe></section>
+
+<style>
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:16px}
+.srv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.srv div{background:var(--p2);border-radius:10px;padding:10px}.srv small{display:block;font-size:12px;color:var(--mute)}.srv b{font-size:18px}
+.log{list-style:none;margin:0;padding:0;font-size:12px;color:var(--mute);max-height:230px;overflow:auto}.log li{padding:6px 0;border-top:1px solid var(--line)}
+</style>
+<section class="view" id="v-proof">
+<div class="pf">
+<div class="card"><h2>Speech benchmark <small>word error rate, lower is better</small></h2><div id="bench"></div><div class="note" style="margin-top:8px">Placeholder until the locked exam on 3 February 2027. Model names are generic on purpose.</div></div>
+<div class="card"><h2>Fairness by caller group <small>accuracy, limit: 5-point gap</small></h2><div class="scroll"><table><thead><tr><th>Group</th><th>Accuracy</th><th>Gap</th><th>Status</th></tr></thead><tbody id="fair"></tbody></table></div><div class="note" style="margin-top:10px">Saraiki speakers are over the limit, so Pod C has sent this back to Pod A for more Saraiki training calls before the next release.</div></div>
+<div class="card"><h2>On-premise deployment <small>bank's own server</small></h2><div class="srv"><div><small>Data sent outside the bank</small><b class="ok">0 bytes</b></div><div><small>Server load</small><b id="cpu">–</b></div><div><small>Calls stored on site</small><b id="stored">0</b></div><div><small>Model version live</small><b>v0.4</b></div></div></div>
+<div class="card"><h2>Audit log <small>every action recorded</small></h2><ul class="log" id="audit"></ul></div>
+</div>
+</section>
+
+
+<style>
+.gate0{max-width:620px;margin:40px auto;text-align:center}.gate0 h1{font-size:32px;margin:10px 0 6px}.gate0 p{color:var(--mute)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}.roles button{min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.roles button small{color:var(--mute);font-weight:400;font-size:12px}
+.cmdbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}.cmdbar .who{font-weight:600}.cmdbar .who small{font-weight:400;color:var(--mute)}
+.restr{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(240,98,91,.15);color:var(--r)}
+.cg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.esc li,.apr li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.esc li:first-child,.apr li:first-child{border-top:0}.esc ul,.apr ul{list-style:none;margin:0;padding:0}
+.esc .acts,.apr .acts{display:flex;gap:6px}.esc button,.apr button{min-height:32px;font-size:12px;padding:0 10px}
+.kill{background:var(--r)!important;border-color:var(--r)!important;color:#fff!important}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.tg:first-of-type{border-top:0}
+.sw{position:relative;width:44px;height:24px;flex:none}.sw input{opacity:0;width:100%;height:100%;margin:0;cursor:pointer;position:absolute}.sw span{position:absolute;inset:0;border-radius:12px;background:var(--line);pointer-events:none;transition:.2s}.sw span::after{content:"";position:absolute;width:18px;height:18px;top:3px;left:3px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+span{background:var(--v)}.sw input:checked+span::after{left:23px}
+.mapg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mapg div{border-radius:8px;padding:8px;font-size:11px;background:var(--p2);border:1px solid var(--line)}.mapg div b{display:block;font-size:12px}.mapg .r{border-color:var(--r);background:rgba(240,98,91,.12)}.mapg .y{border-color:var(--y)}.mapg .off{opacity:.4}
+@media(max-width:1000px){.cg{grid-template-columns:1fr}.roles{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-cmd">
+<div id="cmdGate" class="gate0 card">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--v2)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+<h1>Command centre</h1><p>Restricted to contact-centre leadership. Choose your role to continue.</p>
+<div class="roles"><button data-r="Floor supervisor">Floor supervisor<small>calls, escalations, AI agents</small></button><button data-r="Head of contact centre">Head of contact centre<small>everything, plus value</small></button><button data-r="Compliance officer">Compliance officer<small>approvals, disclosures, audit</small></button></div>
+<p style="font-size:12px">Demo access. In a bank, this uses the bank's own single sign-on and access rules, and every sign-in is recorded in the audit log.</p></div>
+<div id="cmdBody" hidden>
+<div class="cmdbar"><span class="restr">RESTRICTED</span><span class="who" id="cmdWho"></span><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="kill" id="kill">Pause all AI agents</button><button id="signout">Sign out</button></span></div>
+<div class="kpis">
+<div class="k"><small>Calls waiting</small><div id="cWait">0</div><em id="cLong">longest wait –</em></div>
+<div class="k"><small>Answered within 20 seconds</small><div id="cSl">–</div><em>target 80%</em></div>
+<div class="k"><small>AI agents active</small><div id="cAi">6</div><em id="cAiS">of 6</em></div>
+<div class="k"><small>Needs a decision</small><div id="cDec">0</div><em>escalations and approvals</em></div>
+</div>
+<div class="cg">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card esc" data-role="Floor supervisor,Head of contact centre"><h2>Escalations right now <small>calls that may need a person</small></h2><ul id="escL"></ul></div>
+<div class="card apr" data-role="Floor supervisor,Head of contact centre,Compliance officer"><h2>Approvals <small>AI actions above its limits</small></h2><ul id="aprL"></ul></div>
+<div class="card" data-role="Floor supervisor,Head of contact centre"><h2>Floor map <small>live status of every seat</small></h2><div class="mapg" id="mapG"></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card" data-role="Floor supervisor,Head of contact centre"><h2>AI agent controls</h2>
+<div class="tg"><span>AI agents on duty</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="aiCap" min="0" max="6" step="1" value="6" style="accent-color:var(--v)"><b id="aiCapV">6</b></span></div>
+<div class="tg"><span>Send high-risk calls to people first</span><label class="sw"><input type="checkbox" id="hiH" checked aria-label="Send high-risk calls to people first"><span></span></label></div>
+<div class="tg"><span>Let AI waive fees up to PKR 500 without approval</span><label class="sw"><input type="checkbox" id="feeOk" checked aria-label="Let AI waive small fees"><span></span></label></div>
+<div class="tg"><span>Recommend takeover when risk passes</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="thr" min="50" max="90" step="5" value="75" style="accent-color:var(--v)"><b id="thrV">75%</b></span></div></div>
+<div class="card" data-role="Compliance officer,Head of contact centre"><h2>Compliance watch</h2><div id="cmpW"></div></div>
+<div class="card" data-role="Head of contact centre"><h2>Value today</h2><div id="valT" style="font-size:13px;color:var(--mute)"></div></div>
+<div class="card"><h2>Leadership audit trail</h2><ul class="log" id="cAud" style="list-style:none;margin:0;padding:0;font-size:12px;color:var(--mute)"></ul></div>
+</div></div></div>
+</section>
+
+
+<p class="note" style="max-width:1500px;margin:0 auto;padding:0 24px 24px">Simulation: customers, calls, agents, predictions and every figure on this page are made up to show how KINLU for Banking will work. No real bank or customer data is used.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const AG=["KINLU agent 1","KINLU agent 2","KINLU agent 3","KINLU agent 4","KINLU agent 5","KINLU agent 6","Ayesha","Bilal"],ISAI=i=>i<6;
+const LANGS=[["Urdu + English",60,.91],["Urdu-heavy",18,.9],["English-heavy",10,.94],["Punjabi",7,.86],["Saraiki",5,.84]];
+const inq=[],olog=[],vh=[],vlang={};let vN=0,vSum=0,iSum=0,latSum=0;
+function plang(){let r=Math.random()*100;for(const l of LANGS){if((r-=l[1])<0)return l;}return LANGS[0];}
+const S={
+card:{intent:"Card blocked",lines:[["c","Assalam o alaikum, mera debit card block ho gaya hai."],["a","Walaikum assalam. Main aap ki help karta hoon, please apna CNIC ke last four digits bata dein."],["c","1234. Ye teesri dafa call kar raha hoon, koi solve hi nahi kar raha."],["a","Main samajh sakta hoon, I'm sorry about that. Main abhi check karta hoon."],["c","Bas jaldi karein, I need to make a payment today."],["a","Card security hold par tha, main ne unblock request laga di hai."]],tags:[["Card blocked",""],["Frustrated","w"],["3rd call this week","w"],["Verification done","g"]],risk:[.78,.62,.31],why:"3rd call this week, frustrated tone, card still blocked"},
+atm:{intent:"ATM cash not dispensed",lines:[["c","ATM se paisay nahi niklay lekin account se 20,000 cut gaye."],["a","Main aap ki complaint log kar raha hoon. Kis ATM se transaction ki thi?"],["c","Gulshan wali branch ka ATM. Ye bohat bura hai, mujhe ye paisay chahiye."],["a","Reversal mein 7 working days lag sakte hain, mujhe ye batana zaroori hai."],["c","Saat din? Main SBP ko complaint karunga phir."]],tags:[["ATM dispute",""],["Angry","w"],["Mentions regulator","w"],["Disclosure: reversal time","g"]],risk:[.86,.48,.44],why:"mentions regulator, angry tone, money missing"},
+fee:{intent:"Fee dispute",lines:[["c","Har mahine ye 300 rupay ki fee kyun cut ho rahi hai?"],["a","Ye account maintenance fee hai jo naye schedule ke mutabiq lagti hai."],["c","Mujhe kisi ne bataya hi nahi. Other banks mein ye nahi hota."],["a","Main samajh sakti hoon. Aap ka balance maintain ho to ye waive ho sakti hai."],["c","Theek hai, main sochta hoon. Shayad account hi move kar doon."]],tags:[["Fee dispute",""],["Comparing banks","w"],["Threat to leave","w"],["Fee schedule explained","g"]],risk:[.55,.28,.81],why:"threat to leave, comparing banks, recent fee"},
+trf:{intent:"Failed transfer",lines:[["c","Kal raat IBFT kiya tha, paisay abhi tak nahi pohnchay."],["a","Please transaction ID bata dein, main status check karta hoon."],["c","Ye raha. Ye urgent hai, rent dena hai."],["a","Transfer beneficiary bank par pending hai, 24 ghante mein clear ho jayega."],["c","Okay, agar nahi hua to dobara call karunga."]],tags:[["Failed transfer",""],["Urgent","w"],["Likely to call again","w"],["Reference given","g"]],risk:[.38,.74,.18],why:"issue not resolved, said will call again"},
+app:{intent:"App login problem",lines:[["c","App mein login nahi ho raha, OTP nahi aa raha."],["a","Kya aap ka number abhi bhi same hai jo account mein registered hai?"],["c","Haan same hai. Kal se try kar raha hoon."],["a","Main OTP dobara trigger kar raha hoon. Ab check karein."],["c","Haan aa gaya, thank you, ho gaya."]],tags:[["App login",""],["Calm",""],["Resolved on call","g"]],risk:[.12,.15,.09],why:"resolved on call, calm tone"},
+loan:{intent:"Loan query",lines:[["c","Meri car loan ki installment ka kya status hai?"],["a","Aap ki pichli installment receive ho gayi hai, next due 5 tareekh ko hai."],["c","Achha, aur early settlement ka kya option hai?"],["a","Early settlement par 2% charges hain, main detail SMS kar deta hoon."],["c","Theek hai, shukriya."]],tags:[["Loan query",""],["Calm",""],["Charges disclosed","g"]],risk:[.08,.12,.34],why:"asked about early settlement"}
+};
+const MIX={normal:{card:3,atm:1,fee:1,trf:2,app:3,loan:2},atm:{card:2,atm:6,fee:1,trf:2,app:1,loan:1},fee:{card:2,atm:1,fee:6,trf:1,app:2,loan:1}};
+const SEG=["Salaried","Business owner","Student","Retired","Freelancer","Premium"],FN=["Ahmed","Fatima","Ali","Zainab","Hamza","Ayesha","Omar","Sana","Bilal","Hira","Imran","Nida","Saad","Mehwish","Usman","Rabia","Kashif","Amna","Tariq","Iqra"];
+const custs=[];for(let i=0;i<44;i++){const seg=pick(SEG),bal=Math.round((seg=='Premium'?2500:seg=='Business owner'?1200:seg=='Student'?40:400)*(0.4+Math.random()*1.4))*1000;
+custs.push({id:'#'+(40000+i*211%9999),name:pick(FN)+' '+String.fromCharCode(65+Math.floor(Math.random()*26))+'.',seg,ten:1+Math.floor(Math.random()*14),prods:1+Math.floor(Math.random()*4),bal,trend:Math.round((Math.random()-.55)*40),card:Math.random()<.85,calls:Math.floor(Math.random()*3),comp:Math.random()<.15?1:0,fee:Math.random()<.3,sal:seg=='Salaried'&&Math.random()<.8,app:Math.floor(Math.random()*25),hist:[]});}
+const clamp=x=>Math.min(.97,Math.max(.02,x));
+function prop(c){const L=clamp(.16+c.calls*.12+c.comp*.25+(c.trend<-10?.2:0)+(c.fee?.12:0)-(c.sal?.1:0)-c.ten*.01-c.prods*.02);
+const C=clamp(L*.75+(c.prods==1?.12:0)-(c.sal?.05:0));const K=c.card?clamp(.1+(c.fee?.3:0)+(c.hist.some(h=>h.k=='card')?.3:0)+(c.app<3?.12:0)+c.comp*.15+(c.calls>=2?.08:0)):0;
+const U=clamp(.18+(c.trend>10?.3:0)+(c.app>12?.2:0)+(c.seg=='Salaried'||c.seg=='Business owner'||c.seg=='Premium'?.15:0)+(c.hist.some(h=>h.k=='loan')?.3:0)-L*.35-c.comp*.15);return{L,C,K,U};}
+function reasonsOf(c,p){const r=[];if(c.calls>=2)r.push(c.calls+' calls in 30 days');if(c.comp)r.push('complaint logged');if(c.trend<-10)r.push('balance down '+Math.abs(c.trend)+'%');if(c.fee)r.push('recent fee');if(c.hist.some(h=>h.k=='card'))r.push('card problems');if(c.sal)r.push('salary credited here');if(c.trend>10)r.push('balance up '+c.trend+'%');if(c.app>12)r.push('active app user');if(c.hist.some(h=>h.k=='loan'))r.push('asked about loans');return r;}
+function offer(c,p){if(p.L>=.6)return['Retention call this week','Relationship manager calls with a fee waiver; resolve open issues first.'];if(p.K>=.6)return['Save the card','Reverse the fee or upgrade to a no-fee card before they cancel.'];if(p.U>=.6)return[c.hist.some(h=>h.k=='loan')?'Pre-approved car or personal loan':c.seg=='Business owner'?'Business current account plus POS':'Premium debit card','Offer during their next app login or call.'];return['No action needed','Keep watching for changes.'];}
+let cSort='leave',cSel=null;const RX={leave:/calls|complaint|down|fee/,close:/calls|complaint|down|fee/,card:/card|fee|complaint|calls/,up:/up|active|loan|salary/};
+let role=null,aiOn=true,aiCap=6,hiH=true,feeOk=true,thr=.75,routed=0,fast=0;const apr=[],lead=[];
+let scn='normal',paused=false,tick=0,calls=0,comp=0,cb=0,hand=0,disOk=0,disN=0,aht=[],stored=0,selSeat=0,resolved=0,tta=[];
+const seats=AG.map((a,i)=>({a,ai:ISAI(i),call:null}));const queue=[],audit=[],hours=[8,10,9,12,11,10,13,9,0].map(x=>x);
+const reasons={};const agentQa=AG.map(()=>({ok:0,n:0}));
+function pickScript(){const m=MIX[scn],pool=[];for(const k in m)for(let i=0;i<m[k];i++)pool.push(k);return pick(pool);}
+function cust(){return'#'+(40000+Math.floor(Math.random()*9999));}
+function log(t){const d=new Date();audit.unshift(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+t);if(audit.length>60)audit.pop();}
+function startCall(s,i,q){const k=q.k,sc=S[k],cu=q.cu;s.call={k,sc,cu,id:cu.id,lang:q.lang,mode:s.ai?'ai':'human',flag:false,line:0,sec:0,done:false,shown:0};calls++;stored++;log(`${s.a} took a call from customer ${s.call.id} (${sc.intent})`);}
+function olg(t){olog.unshift(t);if(olog.length>6)olog.pop();}
+function endCall(s,i){const c=s.call,sc=c.sc,j=()=>Math.min(.97,Math.max(.03,(Math.random()-.5)*.12));const P=sc.risk.map(r=>Math.min(.97,Math.max(.03,r+j())));c.P=P;c.done=true;
+aht.push(c.sec/60);disN++;agentQa[i].n++;const said=Math.random()<.9;if(said){disOk++;agentQa[i].ok++;}
+const mx=Math.max(...P),o=P.indexOf(mx);hours[hours.length-1]+=mx>.55?1:0;
+if(mx>.47&&mx<.55){hand++;log(`KINLU unsure on ${c.id}; sent to a supervisor to review`);}
+if(mx>=.55){const names=["Complaint","Repeat call","Churn"],acts=["Supervisor calls back today","Fix fully, then confirm by SMS","Retention call this week"];
+if(o==0)comp++;queue.unshift({id:c.id,ag:s.a,risk:names[o],p:mx,why:sc.why,act:acts[o],t:tick,st:'open'});reasons[sc.intent]=(reasons[sc.intent]||0)+1;
+log(`Alert: ${names[o]} risk ${Math.round(mx*100)}% for ${c.id} (${sc.why})`);}
+else log(`Call ${c.id} closed, no action needed`);
+const cu=c.cu;cu.calls=Math.min(6,cu.calls+1);if(P[0]>.6)cu.comp=1;if(k0=c.k,k0=='fee')cu.fee=true;if(c.k=='atm'||c.k=='fee')cu.trend-=6;cu.hist.unshift({k:c.k,t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),it:sc.intent});
+s.call.endAt=tick;}
+let k0;
+function vutt(c,l){if(l[0]!='c')return;const conf=Math.min(.99,Math.max(.7,c.lang[2]+(Math.random()-.5)*.08)),lat=240+Math.floor(Math.random()*220);
+(c.meta=c.meta||[]).push({conf,lat});vN++;vSum+=conf;iSum+=Math.min(.99,.9+Math.random()*.08);latSum+=lat;vh.push(conf);if(vh.length>40)vh.shift();
+const L=vlang[c.lang[0]]=vlang[c.lang[0]]||{s:0,n:0};L.s+=conf;L.n++;}
+function step(){if(paused)return;tick++;
+if(Math.random()<(scn=='normal'?.5:.85)){const k=pickScript();const busy=new Set(seats.filter(x=>x.call).map(x=>x.call.cu).concat(inq.map(x=>x.cu)));const av=custs.filter(x=>!busy.has(x));if(av.length)inq.push({k,cu:pick(av),lang:plang(),hi:Math.max(...S[k].risk)>.75,t0:tick});}
+for(let n=0;n<2&&inq.length;n++){const q=inq[0],free=seats.map((s,i)=>i).filter(i=>!seats[i].call);if(!free.length)break;
+let pickI,why;const hf=free.filter(i=>!ISAI(i)),af=free.filter(i=>ISAI(i)&&aiOn&&i<aiCap);
+routed++;if(tick-q.t0<=2)fast++;if(q.hi&&hiH&&hf.length){pickI=hf[0];why='high risk on intake, routed to a person';}else if(af.length){pickI=af[Math.floor(Math.random()*af.length)];why=q.hi?'high risk, no person free: AI agent with copilot standby':'routine '+S[q.k].intent.toLowerCase()+', '+q.lang[0];}else if(hf.length){pickI=hf[0];why=aiOn?'all AI agents busy':'AI agents paused by supervisor';}else{routed--;if(tick-q.t0<=2)fast--;break;}
+inq.shift();startCall(seats[pickI],pickI,q);olg(`<b>${esc(q.cu.id)}</b> → ${esc(seats[pickI].a)} · ${esc(why)}`);log('Master agent routed '+q.cu.id+' to '+seats[pickI].a);}
+seats.forEach((s,i)=>{if(!s.call)return;const c=s.call;if(c.done){if(tick-c.endAt>2){s.call=null;}return;}
+if(s.ai&&c.mode=='ai'&&!c.asked&&(c.k=='fee'||c.k=='atm')&&c.line>=2){c.asked=true;const amt=c.k=='fee'?300+Math.floor(Math.random()*6)*100:20000;if(feeOk&&amt<=500){log(s.a+' waived PKR '+amt+' for '+c.id+' within its limit');}else{apr.unshift({id:c.id,a:s.a,what:c.k=='fee'?'Waive PKR '+amt+' account fee':'Provisional credit of PKR 20,000 while ATM dispute is checked',st:'open'});}}
+c.sec+=7+Math.floor(Math.random()*8);if(tick%2==0&&c.line<c.sc.lines.length){vutt(c,c.sc.lines[c.line]);c.line++;if(c.mode=='ai'&&!c.flag&&c.line>=3&&Math.max(...c.sc.risk)>thr){c.flag=true;olg(`<b>${esc(c.id)}</b> on ${esc(s.a)}: risk rising, recommends a person take over`);}}else if(c.line>=c.sc.lines.length)endCall(s,i);});
+if(tick%40==0){hours.shift();hours.push(0);}
+render();}
+function seatHTML(s,i){const c=s.call,rc=css('--r'),vc=css('--v2');if(!c)return`<button class="seat${i==selSeat?' sel':''}" data-i="${i}"><div class="a"><span style="color:var(--ink);font-weight:600"><span class="ty${s.ai?'':' hu'}">${s.ai?'AI':'PERSON'}</span>${esc(s.a)}</span><span>available</span></div><div class="c">Waiting for next call</div><div class="rb"><i style="width:0"></i></div><div class="s"><span>–</span><span></span></div></button>`;
+const prog=c.done?Math.max(...c.P):Math.min(.95,Math.max(...c.sc.risk)*c.line/c.sc.lines.length),m=Math.floor(c.sec/60),sec=String(c.sec%60).padStart(2,'0');
+const tone=c.sc.tags.some(t=>t[1]=='w')&&c.line>1?['var(--r)','tense']:['var(--t)','calm'];
+const ty=c.mode=='copilot'?'<span class="ty cp">YOU</span>':s.ai?'<span class="ty">AI</span>':'<span class="ty hu">PERSON</span>';
+return`<button class="seat${i==selSeat?' sel':''}${c.flag&&c.mode=='ai'&&!c.done?' flag':''}" data-i="${i}"><div class="a"><span style="color:var(--ink);font-weight:600">${ty}${esc(s.a)}</span><span>${c.done?'wrap-up':m+':'+sec}</span></div><div class="c">${esc(c.id)} · ${esc(c.sc.intent)}</div><div class="rb"><i style="width:${Math.round(prog*100)}%;background:${prog>.55?rc:vc}"></i></div><div class="s"><span><span class="dot" style="background:${tone[0]}"></span>${tone[1]}</span><span>risk ${Math.round(prog*100)}%</span></div></button>`;}
+let lastSel=-1,lastLine=-1,lastId='',lastCtl='';
+let userPicked=false;function renderLive(){if(!userPicked&&!seats[selSeat].call){const b=seats.findIndex(x=>x.call&&!x.call.done);if(b>=0)selSeat=b;}const s=seats[selSeat],c=s.call;
+if(!c){$('ctl').innerHTML='';lastCtl='';$('lTitle').textContent=s.a+' · available';$('lMeta').textContent='';if(lastId!==''){$('tx').innerHTML='';$('tags').innerHTML='';$('lpred').innerHTML='';$('assist').innerHTML='<b>Agent assist</b>Waiting for the next call.';lastId='';}return;}
+$('lTitle').textContent=s.a+' with '+c.cu.name+' '+c.id;
+const ch=c.done?'<span>Call ended</span>':s.ai?(c.mode=='ai'?`<button class="take" data-act="take">Take over this call</button><span>${c.flag?'<b class="bad">Master agent recommends a person</b>':'AI voice agent handling the call'}</span>`:`<button class="back" data-act="back">Hand back to AI</button><span>You are speaking; KINLU is your copilot</span>`):'<span>Person handling the call · KINLU as copilot</span>';if(ch!==lastCtl){$('ctl').innerHTML=ch;lastCtl=ch;}$('lMeta').textContent=c.sc.intent;
+if(c.id!==lastId){$('tx').innerHTML='';$('tags').innerHTML='';$('lpred').innerHTML='';lastLine=0;lastId=c.id;}
+for(;lastLine<c.line;lastLine++){const[w,t]=c.sc.lines[lastLine];const d=document.createElement('div');d.className='ln '+(w=='c'?'cu':'ag');const who=w=='c'?'Customer':(c.mode=='copilot'&&lastLine>=c.takeAt?'You (copilot suggested)':s.ai?esc(s.a)+' · AI voice':esc(s.a));
+const mi=w=='c'?(c.meta||[])[Math.floor(lastLine/2)]:null;d.innerHTML=`<small>${who}</small>${esc(t)}`+(mi?`<span class="m">${esc(c.lang[0])} · ${Math.round(mi.conf*100)}% confident · heard in ${mi.lat} ms</span>`:'');$('tx').append(d);$('tx').scrollTop=1e6;
+const tg=c.sc.tags[Math.min(c.sc.tags.length-1,Math.floor(lastLine*c.sc.tags.length/c.sc.lines.length))];if(tg&&![...$('tags').children].some(x=>x.textContent==tg[0])){const sp=document.createElement('span');sp.className=tg[1];sp.textContent=tg[0];$('tags').append(sp);}}
+const tips={card:"Customer has called 3 times. Apologise, confirm the unblock, and offer a supervisor callback.",atm:"Regulator mentioned. Log the dispute now and state the 7-working-day reversal time.",fee:"Churn risk rising. Explain how to get the fee waived before the call ends.",trf:"Give the reference number and the expected clearing time to avoid a repeat call.",app:"Routine. Confirm the OTP worked before closing.",loan:"Disclose early-settlement charges in full."};
+$('assist').innerHTML='<b>'+(c.mode=='ai'&&s.ai?'What the AI agent is doing':'Copilot suggestion')+'</b>'+esc(c.line>1?(c.mode=='ai'&&s.ai?'Following the '+c.sc.intent.toLowerCase()+' playbook. '+tips[c.k]:tips[c.k]):'Listening…');
+if(c.done&&!$('lpred').children.length){const cols=[css('--r'),css('--v2'),css('--c')];$('lpred').innerHTML='<h2 style="margin-top:6px">KINLU prediction <small>at call end</small></h2>'+["Complaint","Repeat call","Churn"].map((n,j)=>`<div class="pred">${n}<div class="rb"><i style="width:${Math.round(c.P[j]*100)}%;background:${cols[j]}"></i></div>${Math.round(c.P[j]*100)}%</div>`).join('')+`<div style="font-size:13px;color:var(--mute);margin-top:6px">Why: ${esc(c.sc.why)}</div>`+(()=>{const q=prop(c.cu);return`<div style="font-size:13px;margin-top:8px">Customer outlook for ${esc(c.cu.name)}: leave bank ${Math.round(q.L*100)}% · cancel card ${c.cu.card?Math.round(q.K*100)+'%':'n/a'} · upgrade ${Math.round(q.U*100)}% · <a href="#customers" style="color:var(--v2)">open outlook</a></div>`})();}}
+function renderQueue(){const open=queue.filter(q=>q.st=='open');$('qOpen').textContent=open.length;$('qHi').textContent=open.filter(q=>q.p>=.7).length;$('qRes').textContent=resolved;
+const tt=tta.slice().sort((a,b)=>a-b);$('qTta').textContent=tt.length?tt[Math.floor(tt.length/2)].toFixed(1):'–';
+$('qBody').innerHTML=queue.length?queue.slice(0,12).map((q,i)=>`<tr style="opacity:${q.st=='open'?1:.45}"><td><b>${esc(q.id)}</b><br><small style="color:var(--mute)">agent ${esc(q.ag)}</small></td><td><span class="pill ${q.p>=.7?'hi':'md'}">${esc(q.risk)} ${Math.round(q.p*100)}%</span></td><td>${esc(q.why)}</td><td>${esc(q.act)}</td><td>${q.st=='open'?`<button data-q="${i}">Done</button>`:'<span class="ok">done</span>'}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--mute)">No alerts yet. They appear as calls end.</td></tr>';
+const mx=Math.max(...hours,1);$('hBars').innerHTML=hours.map((h,i)=>`<div class="${i==hours.length-1?'now':''}" style="height:${Math.max(4,h/mx*100)}%" title="${h} flagged"></div>`).join('');
+const rs=Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,5),rm=Math.max(1,...rs.map(r=>r[1]));$('reasons').innerHTML=rs.length?rs.map(([n,v])=>`<div class="hb"><span>${esc(n)}</span><div><i style="width:${v/rm*100}%"></i></div>${v}</div>`).join(''):'<div style="color:var(--mute);font-size:13px">No alerts yet.</div>';
+$('agQa').innerHTML=AG.map((a,i)=>{const q=agentQa[i],p=q.n?Math.round(q.ok/q.n*100):null;return`<div class="hb"><span>${esc(a)}</span><div><i style="width:${p??0}%;background:${p!==null&&p<85?css('--y'):css('--t')}"></i></div>${p===null?'–':p+'%'}</div>`;}).join('');}
+function renderProof(){$('cpu').textContent=Math.round(28+Math.random()*10+(scn=='normal'?0:22))+'%';$('stored').textContent=stored.toLocaleString();$('audit').innerHTML=audit.slice(0,25).map(a=>`<li>${esc(a)}</li>`).join('');}
+function renderCust(){const all=custs.map(c=>({c,p:prop(c)}));const key={leave:'L',close:'C',card:'K',up:'U'}[cSort];
+const lv=all.filter(x=>x.p.L>=.6);$('cLeave').textContent=lv.length;$('cDep').textContent='PKR '+(lv.reduce((a,x)=>a+x.c.bal,0)/1e6).toFixed(1)+'m';$('cCard').textContent=all.filter(x=>x.p.K>=.6).length;$('cUp').textContent=all.filter(x=>x.p.U>=.6).length;
+const cols={L:css('--r'),C:css('--c'),K:css('--y'),U:css('--t')};const bar=(v,k)=>`<div class="mini"><div><i style="width:${Math.round(v*100)}%;background:${cols[k]}"></i></div>${Math.round(v*100)}%</div>`;
+$('cBody').innerHTML=all.sort((a,b)=>b.p[key]-a.p[key]).slice(0,14).map(({c,p})=>`<tr class="cr${cSel===c?' sel':''}" data-c="${custs.indexOf(c)}"><td><b>${esc(c.name)}</b><br><small style="color:var(--mute)">${esc(c.id)} · ${esc(c.seg)}</small></td><td>${bar(p.L,'L')}</td><td>${bar(p.C,'C')}</td><td>${c.card?bar(p.K,'K'):'<small style="color:var(--mute)">no card</small>'}</td><td>${bar(p.U,'U')}</td><td><small>${esc(reasonsOf(c,p).filter(x=>RX[cSort].test(x)).slice(0,2).join(', ')||'stable')}</small></td></tr>`).join('');
+if(cSel)render360(cSel);}
+function render360(c){const p=prop(c),r=reasonsOf(c,p),[o1,o2]=offer(c,p);const cols={L:css('--r'),C:css('--c'),K:css('--y'),U:css('--t')};
+const row=(t,v,k,w)=>`<div class="pp"><div class="h"><span>${t}</span><span>${Math.round(v*100)}%</span></div><div class="rb"><i style="width:${Math.round(v*100)}%;background:${cols[k]}"></i></div><div class="w">${esc(w)}</div></div>`;
+$('c360').innerHTML=`<h2>${esc(c.name)} <small>${esc(c.id)}</small></h2><div class="prof"><div><small>Segment</small><b>${esc(c.seg)}</b></div><div><small>With the bank</small><b>${c.ten} years</b></div><div><small>Balance</small><b>PKR ${(c.bal/1000).toLocaleString()}k</b></div><div><small>3-month trend</small><b class="${c.trend<0?'bad':'ok'}">${c.trend>0?'+':''}${c.trend}%</b></div><div><small>Products</small><b>${c.prods}${c.card?' incl. card':''}</b></div><div><small>Calls in 30 days</small><b>${c.calls}</b></div></div>`+
+row('Leave the bank, next 90 days',p.L,'L',p.L>=.5?'Driven by: '+r.filter(x=>/calls|complaint|down|fee/.test(x)).join(', '):'Low: '+(r.filter(x=>/salary|up|active/.test(x)).join(', ')||'stable account'))+
+row('Close this account',p.C,'C',c.prods==1?'Only one product with the bank, so easy to leave.':'Several products make leaving harder.')+
+(c.card?row('Cancel their card',p.K,'K',c.fee||c.hist.some(h=>h.k=='card')?'Card fees or card problems on recent calls.':'No card issues seen.'):'')+
+row('Ready to upgrade',p.U,'U',p.U>=.5?'Signals: '+r.filter(x=>/up|active|loan|salary/.test(x)).join(', '):'Not now: fix open issues first.')+
+`<div class="nba"><b>Next best action</b>${esc(o1)}. ${esc(o2)}</div><h2 style="margin-top:14px">Recent calls</h2><ul class="hist">${c.hist.length?c.hist.slice(0,4).map(h=>`<li>${esc(h.t)} · ${esc(h.it)}</li>`).join(''):'<li>No calls this session.</li>'}</ul>`;}
+$('cBody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-c]');if(!tr)return;cSel=custs[+tr.dataset.c];renderCust();});
+$('cTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;cSort=b.dataset.s;[...$('cTabs').children].forEach(x=>x.classList.toggle('on',x===b));renderCust();});
+function lg(t){lead.unshift(new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+(role||'')+': '+t);log((role||'Leader')+': '+t);}
+const hc={},$$=id=>({set innerHTML(h){if(hc[id]!==h){hc[id]=h;$(id).innerHTML=h;}}});
+function renderCmd(){if(!role)return;const open=apr.filter(a=>a.st=='open');
+const esc=seats.map((s,i)=>({s,i})).filter(({s})=>s.call&&!s.call.done&&s.call.mode=='ai'&&(s.call.flag||/regulator|Angry/.test(s.call.sc.tags.map(t=>t[0]).join())));
+$('cWait').textContent=inq.length;$('cLong').textContent='longest wait '+(inq.length?Math.round((tick-inq[0].t0)*8)+' s':'–');$('cSl').textContent=routed?Math.round(fast/routed*100)+'%':'–';
+const act=aiOn?aiCap:0;$('cAi').textContent=act;$('cAiS').textContent=aiOn?'of 6':'paused';$('cDec').textContent=esc.length+open.length;
+$$('escL').innerHTML=esc.length?esc.map(({s,i})=>`<li><span><b>${esc_(s.call.id)}</b> on ${esc_(s.a)} · ${esc_(s.call.sc.intent)}<br><small style="color:var(--mute)">${esc_(s.call.sc.why)}</small></span><span class="acts"><button data-e="take" data-i="${i}">Take over</button><button data-e="whisper" data-i="${i}">Whisper</button><button data-e="move" data-i="${i}">Move to a person</button></span></li>`).join(''):'<li style="color:var(--mute)">Nothing needs a person right now.</li>';
+$$('aprL').innerHTML=apr.length?apr.slice(0,6).map((a,j)=>`<li style="opacity:${a.st=='open'?1:.5}"><span><b>${esc_(a.what)}</b><br><small style="color:var(--mute)">${esc_(a.id)} · requested by ${esc_(a.a)}</small></span>${a.st=='open'?`<span class="acts"><button data-a="ok" data-j="${j}">Approve</button><button data-a="no" data-j="${j}">Decline</button></span>`:`<span class="${a.st=='approved'?'ok':'bad'}">${a.st}</span>`}</li>`).join(''):'<li style="color:var(--mute)">No requests yet.</li>';
+$$('mapG').innerHTML=seats.map((s,i)=>{const c=s.call,off=s.ai&&(!aiOn||i>=aiCap)&&!c;const r=c&&!c.done?Math.max(...c.sc.risk)*c.line/c.sc.lines.length:0;return`<div class="${off?'off':c&&c.flag&&c.mode=='ai'?'r':r>.55?'y':''}"><b>${esc_(s.a.replace('KINLU agent','AI'))}</b>${off?'off duty':c?(c.done?'wrap-up':esc_(c.sc.intent)):'free'}</div>`;}).join('');
+$$('cmpW').innerHTML=`<div class="tg"><span>Disclosures said on checked calls</span><b>${disN?Math.round(disOk/disN*100)+'%':'–'}</b></div><div class="tg"><span>Calls taken over by people</span><b>${lead.filter(x=>/took over/.test(x)).length}</b></div><div class="tg"><span>AI requests declined</span><b>${apr.filter(a=>a.st=='declined').length}</b></div><div class="tg"><span>Data sent outside the bank</span><b class="ok">0 bytes</b></div>`;
+$$('valT').innerHTML=`Complaints predicted today: <b style="color:var(--ink)">${comp}</b>. Callbacks completed: <b style="color:var(--ink)">${cb}</b>. Customers flagged as likely to leave: <b style="color:var(--ink)">${custs.filter(c=>prop(c).L>=.6).length}</b>.`;
+$$('cAud').innerHTML=lead.slice(0,8).map(t=>`<li style="padding:5px 0;border-top:1px solid var(--line)">${esc_(t)}</li>`).join('')||'<li>No leadership actions yet.</li>';}
+const esc_=esc;
+function render(){const live=seats.filter(s=>s.call&&!s.call.done).length;$('kCalls').textContent=calls;$('kLive').textContent=live+' live now';$('kComp').textContent=comp;$('kCb').textContent=cb;$('kDis').textContent=disN?Math.round(disOk/disN*100)+'%':'–';$('kAht').textContent=aht.length?(aht.reduce((a,b)=>a+b,0)/aht.length).toFixed(1):'–';$('kHand').textContent=hand;
+$('seats').innerHTML=seats.map(seatHTML).join('');
+$('oQ').textContent=inq.length+' call'+(inq.length==1?'':'s')+' waiting';$('oDots').innerHTML=inq.slice(0,16).map(q=>`<i class="${q.hi?'h':''}" title="${esc(q.cu.id)}"></i>`).join('')||'<span style="font-size:13px;color:var(--mute)">Queue empty</span>';
+$('oLog').innerHTML=olog.length?olog.map(t=>`<li>${t}</li>`).join(''):'<li>Waiting for the first call.</li>';$('oState').textContent=inq.length>3?'busy: queue building':'routing calls';
+if(vN){$('vN').textContent=vN+' utterances';$('vW').textContent=(vSum/vN*100).toFixed(1)+'%';$('vI').textContent=(iSum/vN*100).toFixed(1)+'%';$('vL').textContent=Math.round(latSum/vN)+' ms';
+const top=Object.entries(vlang).sort((a,b)=>b[1].n-a[1].n)[0];$('vLang').textContent=top?top[0]:'–';
+$('vSpark').innerHTML=vh.map(v=>`<i class="${v<.88?'lo':''}" style="height:${Math.round((v-.6)/.4*100)}%"></i>`).join('');
+$('vLangs').innerHTML=LANGS.map(([n])=>{const L=vlang[n];const p=L?L.s/L.n*100:0;return`<div class="hb" style="grid-template-columns:120px minmax(0,1fr) 48px"><span>${esc(n)}</span><div><i style="width:${p}%;background:${p&&p<87?css('--y'):css('--v2')}"></i></div>${L?p.toFixed(0)+'%':'–'}</div>`;}).join('');}renderLive();if(view=='queue')renderQueue();if(view=='proof')renderProof();if(view=='cmd')renderCmd();if(view=='customers'&&tick%3==0)renderCust();
+$('clock').textContent='Live · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+$('seats').addEventListener('click',e=>{const b=e.target.closest('.seat');if(!b)return;selSeat=+b.dataset.i;userPicked=true;lastId='-';renderLive();render();});
+$('qBody').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=queue[+b.dataset.q];if(!q||q.st!='open')return;q.st='done';resolved++;cb++;tta.push((tick-q.t)*.4);log(`Supervisor completed "${q.act}" for ${q.id}`);renderQueue();render();});
+$('ctl').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const s=seats[selSeat],c=s.call;if(!c||c.done)return;
+if(b.dataset.act=='take'){c.mode='copilot';c.takeAt=c.line;olg(`<b>${esc(c.id)}</b>: a person took over from ${esc(s.a)}; AI now copilot`);log('Human took over call '+c.id+' from '+s.a);}
+else{c.mode='ai';olg(`<b>${esc(c.id)}</b>: handed back to ${esc(s.a)}`);log('Call '+c.id+' handed back to '+s.a);}render();});
+function setTheme(d){document.documentElement.classList.toggle('dark',d);$('theme').textContent=d?'Light':'Dark';try{localStorage.setItem('kinluTheme',d?'dark':'light')}catch(e){}try{$('sigf').contentDocument?.documentElement.classList.toggle('dark',d)}catch(e){}render();}
+$('theme').addEventListener('click',()=>setTheme(!document.documentElement.classList.contains('dark')));
+$('sigf').addEventListener('load',()=>{try{$('sigf').contentDocument.documentElement.classList.toggle('dark',document.documentElement.classList.contains('dark'))}catch(e){}});
+if(document.documentElement.classList.contains('dark'))$('theme').textContent='Light';
+function applyRole(){$('cmdGate').hidden=!!role;$('cmdBody').hidden=!role;if(!role)return;$('cmdWho').innerHTML=esc(role)+' <small>· signed in</small>';document.querySelectorAll('#cmdBody [data-role]').forEach(el=>el.hidden=!el.dataset.role.split(',').includes(role));renderCmd();}
+document.querySelector('.roles').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;role=b.dataset.r;lg('signed in to the command centre');applyRole();});
+$('signout').addEventListener('click',()=>{lg('signed out');role=null;applyRole();});
+$('kill').addEventListener('click',()=>{aiOn=!aiOn;$('kill').textContent=aiOn?'Pause all AI agents':'Resume AI agents';lg(aiOn?'resumed all AI agents':'paused all AI agents; new calls go to people');renderCmd();});
+$('aiCap').addEventListener('input',e=>{aiCap=+e.target.value;$('aiCapV').textContent=aiCap;});$('aiCap').addEventListener('change',()=>lg('set AI agents on duty to '+aiCap));
+$('hiH').addEventListener('change',e=>{hiH=e.target.checked;lg((hiH?'turned on':'turned off')+' high-risk calls to people first');});
+$('feeOk').addEventListener('change',e=>{feeOk=e.target.checked;lg((feeOk?'allowed':'stopped')+' AI fee waivers up to PKR 500');});
+$('thr').addEventListener('input',e=>{thr=+e.target.value/100;$('thrV').textContent=e.target.value+'%';});$('thr').addEventListener('change',()=>lg('set takeover threshold to '+Math.round(thr*100)+'%'));
+$('escL').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const i=+b.dataset.i,s=seats[i],c=s.call;if(!c||c.done)return;
+if(b.dataset.e=='take'){c.mode='copilot';c.takeAt=c.line;selSeat=i;userPicked=true;lg('took over '+c.id+' from '+s.a);location.hash='#floor';}
+else if(b.dataset.e=='whisper'){lg('whispered guidance to '+s.a+' on '+c.id);c.flag=false;}
+else{const h=seats.findIndex((x,j)=>!ISAI(j)&&!x.call);if(h<0){lg('tried to move '+c.id+' but no person is free');}else{seats[h].call=c;c.mode='human';s.call=null;lg('moved '+c.id+' from '+s.a+' to '+seats[h].a);}}renderCmd();render();});
+$('aprL').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=apr[+b.dataset.j];if(!a||a.st!='open')return;a.st=b.dataset.a=='ok'?'approved':'declined';lg(a.st+': '+a.what+' for '+a.id);renderCmd();});
+$('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';});
+$('scn').addEventListener('change',e=>{scn=e.target.value;log('Scenario changed: '+e.target.selectedOptions[0].text);});
+const bench=[["Baseline open model",41],["Open model, multilingual",33],["Urdu-specialist service",26],["KINLU Voice",21]];
+$('bench').innerHTML=bench.map(([n,w])=>`<div class="hb" style="grid-template-columns:170px minmax(0,1fr) 40px"><span>${esc(n)}</span><div><i style="width:${w*2}%;background:${n=='KINLU Voice'?css('--v'):css('--mute')}"></i></div>${w}%</div>`).join('');
+const fair=[["English-heavy callers",91],["Mixed Urdu and English",89],["Urdu-heavy callers",88],["Punjabi speakers",87],["Saraiki speakers",85],["Women callers",89],["Men callers",90]];const top=Math.max(...fair.map(f=>f[1]));
+$('fair').innerHTML=fair.map(([n,a])=>{const g=top-a,c=g<=5?'ok':'bad';return`<tr><td>${esc(n)}</td><td>${a}%</td><td>${g} pts</td><td class="${c}">${g<=5?'✓ within limit':'✕ over limit'}</td></tr>`;}).join('');
+
+let view='floor';
+function route(){const h=(location.hash||'#floor').slice(1);view=['floor','queue','customers','signals','proof','cmd'].includes(h)?h:'floor';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+view));scrollTo(0,0);document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+view));
+if(view=='signals'&&!$('sigf').src)$('sigf').src='signals.html';if(view=='cmd')applyRole();if(view=='customers')renderCust();render();}
+addEventListener('hashchange',route);
+log('KINLU v0.4 started on the bank server · no data leaves the premises');
+setInterval(step,1100);route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
