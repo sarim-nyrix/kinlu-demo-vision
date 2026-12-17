@@ -95,7 +95,7 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600;display:flex;justify-content:s
 <div class="orow"><div class="oq" id="oDots"></div><ul class="olog" id="oLog"><li>Waiting for the first call.</li></ul></div></div>
 <div class="floor">
 <div style="display:flex;flex-direction:column;gap:16px">
-<div class="card"><h2>Agents on calls <small style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><span id="sSub">8 agents + AI overflow after a 2:00 min wait</span><select id="amode" aria-label="Who takes calls" style="min-height:32px;font-size:12px"><option value="cp">People + KINLU copilot (pilot)</option><option value="ov" selected>People + AI overflow (phase 2)</option><option value="ai">AI voice agents (future)</option></select></small></h2><div class="seats" id="seats"></div></div>
+<div class="card"><h2>Agents on calls <small style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><span id="sSub">8 agents + AI overflow after a 2:00 min wait</span><select id="amode" aria-label="Who takes calls" style="min-height:32px;font-size:12px"><option value="cp">People + KINLU copilot</option><option value="ov" selected>People + AI overflow</option><option value="ai">AI voice agents</option></select></small></h2><div class="seats" id="seats"></div></div>
 <div class="card"><h2>KINLU Voice model, live <small id="vN">0 utterances</small></h2>
 <div class="vk"><div><small>Word accuracy</small><b id="vW">–</b></div><div><small>Intent accuracy</small><b id="vI">–</b></div><div><small>Reply latency</small><b id="vL">–</b></div><div><small>Language detected</small><b id="vLang">–</b></div></div>
 <div class="spark" id="vSpark"></div><div class="bx"><span>last 40 utterances</span><span>now</span></div>
@@ -231,7 +231,7 @@ td button{min-height:32px;padding:0 10px;font-size:12px}
 <div class="card" data-role="Floor supervisor,Head of contact centre"><h2>Floor map <small>live status of every seat</small></h2><div class="mapg" id="mapG"></div></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:16px">
-<div class="card ovonly" data-role="Floor supervisor,Head of contact centre"><h2>AI overflow <small>phase 2</small></h2>
+<div class="card ovonly" data-role="Floor supervisor,Head of contact centre"><h2>AI overflow</h2>
 <div class="tg"><span>AI answers routine calls when the queue builds</span><label class="sw"><input type="checkbox" id="ovOn" checked aria-label="AI overflow"><span></span></label></div>
 <div class="tg"><span>Pick up after the caller waits</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="ovLim" min="30" max="300" step="30" value="120" style="accent-color:var(--v)"><b id="ovLimV">2:00 min</b></span></div>
 <div class="tg"><span>Status checks (transfers, loans)</span><label class="sw"><input type="checkbox" id="ovSt" checked aria-label="Status checks"><span></span></label></div>
@@ -440,7 +440,7 @@ else{const h=seats.findIndex((x,j)=>!ISAI(j)&&!x.call);if(h<0){lg('tried to move
 $('aprL').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=apr[+b.dataset.j];if(!a||a.st!='open')return;a.st=b.dataset.a=='ok'?'approved':'declined';lg(a.st+': '+a.what+' for '+a.id);renderCmd();});
 $('tm').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;tmode=b.dataset.m;[...$('tm').children].forEach(x=>x.classList.toggle('on',x===b));lastId='-';renderLive();});
 $('spkC').addEventListener('pointerdown',e=>{if(!e.target.closest('[data-sp]')||!sp||sp.st!='open')return;sp.st='assigned';sp.by=role;sp.tAs=tick;lg('assigned the spike in '+sp.a+', '+sp.c.n+' to branch operations');olg(`<b>${esc(sp.a)}, ${esc(sp.c.n)}</b>: assigned to branch operations`);renderCmd();});
-$('amode').addEventListener('change',e=>{amode=e.target.value;applyMode();lastId='-';lastCtl='';log({cp:'Mode: people take calls with KINLU as copilot',ov:'Mode: people with KINLU copilot, AI overflow for routine calls',ai:'Mode: AI voice agents (future roadmap)'}[amode]);render();if(role)renderCmd();});
+$('amode').addEventListener('change',e=>{amode=e.target.value;applyMode();lastId='-';lastCtl='';log({cp:'Mode: people take calls with KINLU as copilot',ov:'Mode: people with KINLU copilot, AI overflow for routine calls',ai:'Mode: AI voice agents'}[amode]);render();if(role)renderCmd();});
 $('ovOn').addEventListener('change',e=>{ovOn=e.target.checked;lg((ovOn?'turned on':'turned off')+' AI overflow');render();});
 $('ovLim').addEventListener('input',e=>{ovLim=+e.target.value;$('ovLimV').textContent=fmtS(ovLim);applyMode();});$('ovLim').addEventListener('change',()=>lg('set AI overflow to pick up after '+fmtS(ovLim)));
 $('ovSt').addEventListener('change',e=>{ovK.trf=ovK.loan=e.target.checked;lg((e.target.checked?'allowed':'stopped')+' AI overflow on status checks');});
