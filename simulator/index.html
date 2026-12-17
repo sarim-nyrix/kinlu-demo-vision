@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>KINLU for Banking live simulator</title>
 <meta name="claude:search" content="A live product simulator for KINLU for Banking by Nyrix: a bank contact centre floor where simulated calls in mixed Urdu and English stream in with live transcripts, tags and agent assist, a supervisor risk queue of flagged customers, a rotating signal-search globe, and a proof pack with benchmark, fairness and on-premise checks. Dark navy and violet control-room style, like a call-centre analytics console.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#F6F6F9;--panel:#FFFFFF;--p2:#EEEDFB;--ink:#141B3A;--mute:#5E6480;--line:rgba(20,27,58,.12);--v:#6B4FD8;--v2:#6B4FD8;--t:#1D9E75;--c:#D85A30;--r:#D63B34;--y:#B07D12}
 :root.dark{color-scheme:dark;--bg:#0E1430;--panel:#141B3A;--p2:#1B2350;--ink:#F6F6F9;--mute:#A6ABC8;--line:rgba(246,246,249,.12);--v2:#A996F2;--t:#2FB98A;--c:#E2734A;--r:#F0625B;--y:#E8B54A}
@@ -73,6 +73,11 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600;display:flex;justify-content:s
 .vk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.vk div{background:var(--p2);border-radius:10px;padding:8px 10px}.vk small{display:block;font-size:11px;color:var(--mute)}.vk b{font-size:18px}
 .spark{display:flex;align-items:flex-end;gap:2px;height:54px;margin-top:12px}.spark i{flex:1;background:var(--v2);border-radius:2px 2px 0 0;opacity:.8}.spark i.lo{background:var(--y)}
 .ln .m{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+.tm{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}.tm button{min-height:34px;border:0;border-radius:0;font-size:13px;padding:0 12px}.tm button.on{background:var(--v);color:#fff}
+.ln .t[lang=ur]{font-family:'Noto Nastaliq Urdu',serif;font-size:16px;line-height:2;direction:rtl;display:block;text-align:right}
+.conn{grid-column:1/-1}.cflow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:6px 0 4px}.cn{flex:1;min-width:130px;background:var(--p2);border-radius:10px;padding:10px 12px;position:relative;margin-right:22px}.cn:last-child{margin-right:0}.cn:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--v2);font-weight:700}
+.cn b{display:block;font-size:13px}.cn small{display:block;font-size:11px;color:var(--mute);margin-top:2px}.cn.k{background:var(--v);color:#fff}.cn.k small{color:#E6E1FA}
+.taps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.tap{border:1px dashed var(--v2);border-radius:10px;padding:10px 12px;font-size:13px}.tap b{color:var(--v2)}
 @media(max-width:800px){.orow{grid-template-columns:1fr}.vk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pred{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin:5px 0}
 @media(max-width:1000px){.floor{grid-template-columns:1fr}}
@@ -99,6 +104,7 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600;display:flex;justify-content:s
 <div class="card">
 <h2><span id="lTitle">Live call</span><small id="lMeta"></small></h2>
 <div class="ctl" id="ctl"></div>
+<div class="tm" id="tm" role="group" aria-label="Transcript language"><button data-m="ro" class="on">Roman Urdu</button><button data-m="ur" lang="ur">اردو</button><button data-m="en">English</button></div>
 <div class="tx" id="tx"></div>
 <div class="tags" id="tags"></div>
 <div class="assist" id="assist"><b>Agent assist</b>Waiting for the call to start.</div>
@@ -175,7 +181,12 @@ td button{min-height:32px;padding:0 10px;font-size:12px}
 </style>
 <section class="view" id="v-proof">
 <div class="pf">
-<div class="card"><h2>Speech benchmark <small>word error rate, lower is better</small></h2><div id="bench"></div><div class="note" style="margin-top:8px">Placeholder until the locked exam on 3 February 2027. Model names are generic on purpose.</div></div>
+<div class="card conn"><h2>How KINLU connects <small>no change to the bank's phone lines or contact-centre platform</small></h2>
+<div class="cflow"><div class="cn"><b>Customer calls</b><small>mobile or landline</small></div><div class="cn"><b>Carrier SIP trunk</b><small>e.g. Jazz or PTCL</small></div><div class="cn"><b>Bank's call gateway</b><small>session border controller</small></div><div class="cn"><b>Contact-centre platform</b><small>Genesys, Avaya or Cisco</small></div><div class="cn"><b>Agent and supervisor</b><small>KINLU insights on screen</small></div></div>
+<div class="taps"><div class="tap"><b>Cloud platforms:</b> a live copy of the call audio is streamed to KINLU (for Genesys Cloud, through AudioHook).</div><div class="tap"><b>On-premise platforms:</b> KINLU receives a copy of the recording stream from the gateway or call recorder (SIPREC).</div></div>
+<div class="cflow" style="margin-top:12px"><div class="cn k"><b>KINLU on the bank's own server</b><small>transcribes, predicts, explains · sends results back to the agent desktop and supervisor</small></div></div>
+</div>
+<div class="card"><h2>Speech benchmark <small>word error rate, lower is better</small></h2><div id="bench"></div><div class="note" style="margin-top:8px">Recorded over real phone lines (8 kHz, mobile and landline), not studio audio. Placeholder figures until the locked exam on 3 February 2027; model names are generic on purpose.</div></div>
 <div class="card"><h2>Fairness by caller group <small>accuracy, limit: 5-point gap</small></h2><div class="scroll"><table><thead><tr><th>Group</th><th>Accuracy</th><th>Gap</th><th>Status</th></tr></thead><tbody id="fair"></tbody></table></div><div class="note" style="margin-top:10px">Saraiki speakers are over the limit, so Pod C has sent this back to Pod A for more Saraiki training calls before the next release.</div></div>
 <div class="card"><h2>On-premise deployment <small>bank's own server</small></h2><div class="srv"><div><small>Data sent outside the bank</small><b class="ok">0 bytes</b></div><div><small>Server load</small><b id="cpu">–</b></div><div><small>Calls stored on site</small><b id="stored">0</b></div><div><small>Model version live</small><b>v0.4</b></div></div></div>
 <div class="card"><h2>Audit log <small>every action recorded</small></h2><ul class="log" id="audit"></ul></div>
@@ -242,6 +253,19 @@ const AG=["KINLU agent 1","KINLU agent 2","KINLU agent 3","KINLU agent 4","KINLU
 const LANGS=[["Urdu + English",60,.91],["Urdu-heavy",18,.9],["English-heavy",10,.94],["Punjabi",7,.86],["Saraiki",5,.84]];
 const inq=[],olog=[],vh=[],vlang={};let vN=0,vSum=0,iSum=0,latSum=0;
 function plang(){let r=Math.random()*100;for(const l of LANGS){if((r-=l[1])<0)return l;}return LANGS[0];}
+const UR={card:["السلام علیکم، میرا ڈیبٹ کارڈ بلاک ہو گیا ہے۔","وعلیکم السلام۔ میں آپ کی مدد کرتا ہوں، براہِ کرم اپنے شناختی کارڈ کے آخری چار ہندسے بتا دیں۔","۱۲۳۴۔ یہ تیسری دفعہ کال کر رہا ہوں، کوئی حل ہی نہیں کر رہا۔","میں سمجھ سکتا ہوں، اس کے لیے معذرت۔ میں ابھی چیک کرتا ہوں۔","بس جلدی کریں، مجھے آج ایک ادائیگی کرنی ہے۔","کارڈ سیکیورٹی ہولڈ پر تھا، میں نے ان بلاک کی درخواست لگا دی ہے۔"],
+atm:["اے ٹی ایم سے پیسے نہیں نکلے لیکن اکاؤنٹ سے ۲۰,۰۰۰ کٹ گئے۔","میں آپ کی شکایت درج کر رہا ہوں۔ کس اے ٹی ایم سے ٹرانزیکشن کی تھی؟","گلشن والی برانچ کا اے ٹی ایم۔ یہ بہت برا ہے، مجھے یہ پیسے چاہئیں۔","رقم واپس آنے میں سات ورکنگ دن لگ سکتے ہیں، یہ بتانا میرے لیے ضروری ہے۔","سات دن؟ پھر میں اسٹیٹ بینک کو شکایت کروں گا۔"],
+fee:["ہر مہینے یہ تین سو روپے کی فیس کیوں کٹ رہی ہے؟","یہ اکاؤنٹ مینٹیننس فیس ہے جو نئے شیڈول کے مطابق لگتی ہے۔","مجھے کسی نے بتایا ہی نہیں۔ دوسرے بینکوں میں ایسا نہیں ہوتا۔","میں سمجھ سکتی ہوں۔ اگر آپ کا بیلنس برقرار رہے تو یہ فیس معاف ہو سکتی ہے۔","ٹھیک ہے، میں سوچتا ہوں۔ شاید اکاؤنٹ ہی منتقل کر دوں۔"],
+trf:["کل رات آئی بی ایف ٹی کیا تھا، پیسے ابھی تک نہیں پہنچے۔","براہِ کرم ٹرانزیکشن آئی ڈی بتا دیں، میں اسٹیٹس چیک کرتا ہوں۔","یہ رہا۔ یہ ضروری ہے، کرایہ دینا ہے۔","ٹرانسفر وصول کنندہ بینک پر زیرِ التوا ہے، ۲۴ گھنٹے میں کلیئر ہو جائے گا۔","ٹھیک ہے، اگر نہیں ہوا تو دوبارہ کال کروں گا۔"],
+app:["ایپ میں لاگ اِن نہیں ہو رہا، او ٹی پی نہیں آ رہا۔","کیا آپ کا نمبر اب بھی وہی ہے جو اکاؤنٹ میں رجسٹرڈ ہے؟","ہاں وہی ہے۔ کل سے کوشش کر رہا ہوں۔","میں او ٹی پی دوبارہ بھیج رہا ہوں۔ اب چیک کریں۔","ہاں آ گیا، شکریہ، ہو گیا۔"],
+loan:["میری کار لون کی قسط کا کیا اسٹیٹس ہے؟","آپ کی پچھلی قسط وصول ہو گئی ہے، اگلی قسط پانچ تاریخ کو واجب الادا ہے۔","اچھا، اور قبل از وقت ادائیگی کا کیا آپشن ہے؟","قبل از وقت ادائیگی پر دو فیصد چارجز ہیں، میں تفصیل ایس ایم ایس کر دیتا ہوں۔","ٹھیک ہے، شکریہ۔"]};
+const EN={card:["Hello, my debit card has been blocked.","Hello. I'll help you; please tell me the last four digits of your CNIC.","1234. This is the third time I'm calling; nobody is solving it.","I understand, I'm sorry about that. I'll check right now.","Just hurry, I need to make a payment today.","The card was on a security hold; I've submitted an unblock request."],
+atm:["The ATM didn't give me cash, but 20,000 was deducted from my account.","I'm logging your complaint. Which ATM did you use?","The Gulshan branch ATM. This is very bad, I need this money.","The reversal can take 7 working days; I'm required to tell you this.","Seven days? Then I'll complain to the State Bank."],
+fee:["Why is this 300-rupee fee deducted every month?","It's an account maintenance fee under the new schedule.","Nobody told me. Other banks don't do this.","I understand. If you maintain your balance, it can be waived.","Okay, I'll think about it. Maybe I'll just move my account."],
+trf:["I made an IBFT transfer last night; the money still hasn't arrived.","Please share the transaction ID; I'll check the status.","Here it is. It's urgent, I have to pay rent.","The transfer is pending at the receiving bank; it will clear within 24 hours.","Okay, if it doesn't, I'll call again."],
+app:["I can't log in to the app; the OTP isn't arriving.","Is your number still the same one registered on the account?","Yes, it's the same. I've been trying since yesterday.","I'm sending the OTP again. Please check now.","Yes, it came. Thank you, it worked."],
+loan:["What's the status of my car loan instalment?","Your last instalment has been received; the next one is due on the 5th.","OK, and what's the option for early settlement?","Early settlement carries a 2% charge; I'll SMS you the details.","Okay, thank you."]};
+let tmode='ro';const vnet={Mobile:{s:0,n:0},Landline:{s:0,n:0}};let swN=0,swC=0;
 const S={
 card:{intent:"Card blocked",lines:[["c","Assalam o alaikum, mera debit card block ho gaya hai."],["a","Walaikum assalam. Main aap ki help karta hoon, please apna CNIC ke last four digits bata dein."],["c","1234. Ye teesri dafa call kar raha hoon, koi solve hi nahi kar raha."],["a","Main samajh sakta hoon, I'm sorry about that. Main abhi check karta hoon."],["c","Bas jaldi karein, I need to make a payment today."],["a","Card security hold par tha, main ne unblock request laga di hai."]],tags:[["Card blocked",""],["Frustrated","w"],["3rd call this week","w"],["Verification done","g"]],risk:[.78,.62,.31],why:"3rd call this week, frustrated tone, card still blocked"},
 atm:{intent:"ATM cash not dispensed",lines:[["c","ATM se paisay nahi niklay lekin account se 20,000 cut gaye."],["a","Main aap ki complaint log kar raha hoon. Kis ATM se transaction ki thi?"],["c","Gulshan wali branch ka ATM. Ye bohat bura hai, mujhe ye paisay chahiye."],["a","Reversal mein 7 working days lag sakte hain, mujhe ye batana zaroori hai."],["c","Saat din? Main SBP ko complaint karunga phir."]],tags:[["ATM dispute",""],["Angry","w"],["Mentions regulator","w"],["Disclosure: reversal time","g"]],risk:[.86,.48,.44],why:"mentions regulator, angry tone, money missing"},
@@ -281,9 +305,9 @@ else log(`Call ${c.id} closed, no action needed`);
 const cu=c.cu;cu.calls=Math.min(6,cu.calls+1);if(P[0]>.6)cu.comp=1;if(k0=c.k,k0=='fee')cu.fee=true;if(c.k=='atm'||c.k=='fee')cu.trend-=6;cu.hist.unshift({k:c.k,t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),it:sc.intent});
 s.call.endAt=tick;}
 let k0;
-function vutt(c,l){if(l[0]!='c')return;const conf=Math.min(.99,Math.max(.7,c.lang[2]+(Math.random()-.5)*.08)),lat=240+Math.floor(Math.random()*220);
+function vutt(c,l){if(l[0]!='c')return;if(!c.net){c.net=Math.random()<.75?'Mobile':'Landline';c.sw=1+Math.floor(Math.random()*4);swN+=c.sw;swC++;}const conf=Math.min(.99,Math.max(.7,c.lang[2]+(c.net=='Mobile'?-.015:.015)+(Math.random()-.5)*.08)),lat=240+Math.floor(Math.random()*220);
 (c.meta=c.meta||[]).push({conf,lat});vN++;vSum+=conf;iSum+=Math.min(.99,.9+Math.random()*.08);latSum+=lat;vh.push(conf);if(vh.length>40)vh.shift();
-const L=vlang[c.lang[0]]=vlang[c.lang[0]]||{s:0,n:0};L.s+=conf;L.n++;}
+const L=vlang[c.lang[0]]=vlang[c.lang[0]]||{s:0,n:0};L.s+=conf;L.n++;vnet[c.net].s+=conf;vnet[c.net].n++;}
 function step(){if(paused)return;tick++;
 if(Math.random()<(scn=='normal'?.5:.85)){const k=pickScript();const busy=new Set(seats.filter(x=>x.call).map(x=>x.call.cu).concat(inq.map(x=>x.cu)));const av=custs.filter(x=>!busy.has(x));if(av.length)inq.push({k,cu:pick(av),lang:plang(),hi:Math.max(...S[k].risk)>.75,t0:tick});}
 for(let n=0;n<2&&inq.length;n++){const q=inq[0],free=seats.map((s,i)=>i).filter(i=>!seats[i].call);if(!free.length)break;
@@ -307,7 +331,7 @@ $('lTitle').textContent=s.a+' with '+c.cu.name+' '+c.id;
 const ch=c.done?'<span>Call ended</span>':s.ai?(c.mode=='ai'?`<button class="take" data-act="take">Take over this call</button><span>${c.flag?'<b class="bad">Master agent recommends a person</b>':'AI voice agent handling the call'}</span>`:`<button class="back" data-act="back">Hand back to AI</button><span>You are speaking; KINLU is your copilot</span>`):'<span>Person handling the call · KINLU as copilot</span>';if(ch!==lastCtl){$('ctl').innerHTML=ch;lastCtl=ch;}$('lMeta').textContent=c.sc.intent;
 if(c.id!==lastId){$('tx').innerHTML='';$('tags').innerHTML='';$('lpred').innerHTML='';lastLine=0;lastId=c.id;}
 for(;lastLine<c.line;lastLine++){const[w,t]=c.sc.lines[lastLine];const d=document.createElement('div');d.className='ln '+(w=='c'?'cu':'ag');const who=w=='c'?'Customer':(c.mode=='copilot'&&lastLine>=c.takeAt?'You (copilot suggested)':s.ai?esc(s.a)+' · AI voice':esc(s.a));
-const mi=w=='c'?(c.meta||[])[Math.floor(lastLine/2)]:null;d.innerHTML=`<small>${who}</small>${esc(t)}`+(mi?`<span class="m">${esc(c.lang[0])} · ${Math.round(mi.conf*100)}% confident · heard in ${mi.lat} ms</span>`:'');$('tx').append(d);$('tx').scrollTop=1e6;
+const mi=w=='c'?(c.meta||[])[Math.floor(lastLine/2)]:null;const tt=tmode=='ur'?UR[c.k][lastLine]:tmode=='en'?EN[c.k][lastLine]:t;d.innerHTML=`<small>${who}</small><span class="t"${tmode=='ur'?' lang="ur"':''}>${esc(tt)}</span>`+(mi?`<span class="m">${esc(c.lang[0])} · ${esc(c.net||'')} caller · ${Math.round(mi.conf*100)}% confident · heard in ${mi.lat} ms</span>`:'');$('tx').append(d);$('tx').scrollTop=1e6;
 const tg=c.sc.tags[Math.min(c.sc.tags.length-1,Math.floor(lastLine*c.sc.tags.length/c.sc.lines.length))];if(tg&&![...$('tags').children].some(x=>x.textContent==tg[0])){const sp=document.createElement('span');sp.className=tg[1];sp.textContent=tg[0];$('tags').append(sp);}}
 const tips={card:"Customer has called 3 times. Apologise, confirm the unblock, and offer a supervisor callback.",atm:"Regulator mentioned. Log the dispute now and state the 7-working-day reversal time.",fee:"Churn risk rising. Explain how to get the fee waived before the call ends.",trf:"Give the reference number and the expected clearing time to avoid a repeat call.",app:"Routine. Confirm the OTP worked before closing.",loan:"Disclose early-settlement charges in full."};
 $('assist').innerHTML='<b>'+(c.mode=='ai'&&s.ai?'What the AI agent is doing':'Copilot suggestion')+'</b>'+esc(c.line>1?(c.mode=='ai'&&s.ai?'Following the '+c.sc.intent.toLowerCase()+' playbook. '+tips[c.k]:tips[c.k]):'Listening…');
@@ -354,7 +378,7 @@ $('oLog').innerHTML=olog.length?olog.map(t=>`<li>${t}</li>`).join(''):'<li>Waiti
 if(vN){$('vN').textContent=vN+' utterances';$('vW').textContent=(vSum/vN*100).toFixed(1)+'%';$('vI').textContent=(iSum/vN*100).toFixed(1)+'%';$('vL').textContent=Math.round(latSum/vN)+' ms';
 const top=Object.entries(vlang).sort((a,b)=>b[1].n-a[1].n)[0];$('vLang').textContent=top?top[0]:'–';
 $('vSpark').innerHTML=vh.map(v=>`<i class="${v<.88?'lo':''}" style="height:${Math.round((v-.6)/.4*100)}%"></i>`).join('');
-$('vLangs').innerHTML=LANGS.map(([n])=>{const L=vlang[n];const p=L?L.s/L.n*100:0;return`<div class="hb" style="grid-template-columns:120px minmax(0,1fr) 48px"><span>${esc(n)}</span><div><i style="width:${p}%;background:${p&&p<87?css('--y'):css('--v2')}"></i></div>${L?p.toFixed(0)+'%':'–'}</div>`;}).join('');}renderLive();if(view=='queue')renderQueue();if(view=='proof')renderProof();if(view=='cmd')renderCmd();if(view=='customers'&&tick%3==0)renderCust();
+$('vLangs').innerHTML=LANGS.map(([n])=>{const L=vlang[n];const p=L?L.s/L.n*100:0;return`<div class="hb" style="grid-template-columns:120px minmax(0,1fr) 48px"><span>${esc(n)}</span><div><i style="width:${p}%;background:${p&&p<87?css('--y'):css('--v2')}"></i></div>${L?p.toFixed(0)+'%':'–'}</div>`;}).join('')+`<div style="margin-top:10px;font-size:12px;color:var(--mute)">Phone-quality audio (8 kHz), by caller's line</div>`+Object.entries(vnet).map(([n,L])=>{const p=L.n?L.s/L.n*100:0;return`<div class="hb" style="grid-template-columns:120px minmax(0,1fr) 48px"><span>${n} callers</span><div><i style="width:${p}%;background:${css('--t')}"></i></div>${L.n?p.toFixed(0)+'%':'–'}</div>`;}).join('')+`<div style="margin-top:8px;font-size:13px;color:var(--mute)">Callers switched between Urdu and English about <b style="color:var(--ink)">${swC?(swN/swC).toFixed(1):'–'}</b> times per call.</div>`;}renderLive();if(view=='queue')renderQueue();if(view=='proof')renderProof();if(view=='cmd')renderCmd();if(view=='customers'&&tick%3==0)renderCust();
 $('clock').textContent='Live · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
 $('seats').addEventListener('click',e=>{const b=e.target.closest('.seat');if(!b)return;selSeat=+b.dataset.i;userPicked=true;lastId='-';renderLive();render();});
 $('qBody').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=queue[+b.dataset.q];if(!q||q.st!='open')return;q.st='done';resolved++;cb++;tta.push((tick-q.t)*.4);log(`Supervisor completed "${q.act}" for ${q.id}`);renderQueue();render();});
@@ -378,6 +402,7 @@ if(b.dataset.e=='take'){c.mode='copilot';c.takeAt=c.line;selSeat=i;userPicked=tr
 else if(b.dataset.e=='whisper'){lg('whispered guidance to '+s.a+' on '+c.id);c.flag=false;}
 else{const h=seats.findIndex((x,j)=>!ISAI(j)&&!x.call);if(h<0){lg('tried to move '+c.id+' but no person is free');}else{seats[h].call=c;c.mode='human';s.call=null;lg('moved '+c.id+' from '+s.a+' to '+seats[h].a);}}renderCmd();render();});
 $('aprL').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=apr[+b.dataset.j];if(!a||a.st!='open')return;a.st=b.dataset.a=='ok'?'approved':'declined';lg(a.st+': '+a.what+' for '+a.id);renderCmd();});
+$('tm').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;tmode=b.dataset.m;[...$('tm').children].forEach(x=>x.classList.toggle('on',x===b));lastId='-';renderLive();});
 $('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';});
 $('scn').addEventListener('change',e=>{scn=e.target.value;log('Scenario changed: '+e.target.selectedOptions[0].text);});
 const bench=[["Baseline open model",41],["Open model, multilingual",33],["Urdu-specialist service",26],["KINLU Voice",21]];
