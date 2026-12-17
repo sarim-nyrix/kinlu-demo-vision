@@ -95,7 +95,7 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600;display:flex;justify-content:s
 <div class="orow"><div class="oq" id="oDots"></div><ul class="olog" id="oLog"><li>Waiting for the first call.</li></ul></div></div>
 <div class="floor">
 <div style="display:flex;flex-direction:column;gap:16px">
-<div class="card"><h2>Agents on calls <small style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><span id="sSub">8 agents, each with KINLU as copilot · click a seat to listen in</span><select id="amode" aria-label="Who takes calls" style="min-height:32px;font-size:12px"><option value="cp">People + KINLU copilot</option><option value="ai">AI voice agents (future)</option></select></small></h2><div class="seats" id="seats"></div></div>
+<div class="card"><h2>Agents on calls <small style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><span id="sSub">8 agents + AI overflow after a 2:00 min wait</span><select id="amode" aria-label="Who takes calls" style="min-height:32px;font-size:12px"><option value="cp">People + KINLU copilot (pilot)</option><option value="ov" selected>People + AI overflow (phase 2)</option><option value="ai">AI voice agents (future)</option></select></small></h2><div class="seats" id="seats"></div></div>
 <div class="card"><h2>KINLU Voice model, live <small id="vN">0 utterances</small></h2>
 <div class="vk"><div><small>Word accuracy</small><b id="vW">–</b></div><div><small>Intent accuracy</small><b id="vI">–</b></div><div><small>Reply latency</small><b id="vL">–</b></div><div><small>Language detected</small><b id="vLang">–</b></div></div>
 <div class="spark" id="vSpark"></div><div class="bx"><span>last 40 utterances</span><span>now</span></div>
@@ -202,7 +202,7 @@ td button{min-height:32px;padding:0 10px;font-size:12px}
 .cg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
 .esc li,.apr li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.esc li:first-child,.apr li:first-child{border-top:0}.esc ul,.apr ul{list-style:none;margin:0;padding:0}
 .esc .acts,.apr .acts{display:flex;gap:6px}.esc button,.apr button{min-height:32px;font-size:12px;padding:0 10px}
-#cmdBody.cp .aionly{display:none!important}
+#cmdBody.cp .aionly,#cmdBody:not(.ai) .aifull,#cmdBody:not(.ov) .ovonly{display:none!important}
 .kill{background:var(--r)!important;border-color:var(--r)!important;color:#fff!important}
 .tg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.tg:first-of-type{border-top:0}
 .sw{position:relative;width:44px;height:24px;flex:none}.sw input{opacity:0;width:100%;height:100%;margin:0;cursor:pointer;position:absolute}.sw span{position:absolute;inset:0;border-radius:12px;background:var(--line);pointer-events:none;transition:.2s}.sw span::after{content:"";position:absolute;width:18px;height:18px;top:3px;left:3px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+span{background:var(--v)}.sw input:checked+span::after{left:23px}
@@ -215,7 +215,7 @@ td button{min-height:32px;padding:0 10px;font-size:12px}
 <h1>Command centre</h1><p>Restricted to contact-centre leadership. Choose your role to continue.</p>
 <div class="roles"><button data-r="Floor supervisor">Floor supervisor<small>calls, escalations, AI agents</small></button><button data-r="Head of contact centre">Head of contact centre<small>everything, plus value</small></button><button data-r="Compliance officer">Compliance officer<small>approvals, disclosures, audit</small></button></div>
 <p style="font-size:12px">Demo access. In a bank, this uses the bank's own single sign-on and access rules, and every sign-in is recorded in the audit log.</p></div>
-<div id="cmdBody" class="cp" hidden>
+<div id="cmdBody" class="ov" hidden>
 <div class="cmdbar"><span class="restr">RESTRICTED</span><span class="who" id="cmdWho"></span><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="kill aionly" id="kill">Pause all AI agents</button><button id="signout">Sign out</button></span></div>
 <div class="kpis">
 <div class="k"><small>Calls waiting</small><div id="cWait">0</div><em id="cLong">longest wait –</em></div>
@@ -231,7 +231,14 @@ td button{min-height:32px;padding:0 10px;font-size:12px}
 <div class="card" data-role="Floor supervisor,Head of contact centre"><h2>Floor map <small>live status of every seat</small></h2><div class="mapg" id="mapG"></div></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:16px">
-<div class="card aionly" data-role="Floor supervisor,Head of contact centre"><h2>AI agent controls</h2>
+<div class="card ovonly" data-role="Floor supervisor,Head of contact centre"><h2>AI overflow <small>phase 2</small></h2>
+<div class="tg"><span>AI answers routine calls when the queue builds</span><label class="sw"><input type="checkbox" id="ovOn" checked aria-label="AI overflow"><span></span></label></div>
+<div class="tg"><span>Pick up after the caller waits</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="ovLim" min="30" max="300" step="30" value="120" style="accent-color:var(--v)"><b id="ovLimV">2:00 min</b></span></div>
+<div class="tg"><span>Status checks (transfers, loans)</span><label class="sw"><input type="checkbox" id="ovSt" checked aria-label="Status checks"><span></span></label></div>
+<div class="tg"><span>App and OTP help</span><label class="sw"><input type="checkbox" id="ovApp" checked aria-label="App and OTP help"><span></span></label></div>
+<div class="tg"><span>Known local issues, e.g. an ATM outage</span><label class="sw"><input type="checkbox" id="ovSp" checked aria-label="Known local issues"><span></span></label></div>
+<p style="font-size:12px;color:var(--mute);margin:10px 0 0">High-risk callers always wait for a person and move up the queue. Callers can ask for a person at any time.</p></div>
+<div class="card aionly aifull" data-role="Floor supervisor,Head of contact centre"><h2>AI agent controls</h2>
 <div class="tg"><span>AI agents on duty</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="aiCap" min="0" max="6" step="1" value="6" style="accent-color:var(--v)"><b id="aiCapV">6</b></span></div>
 <div class="tg"><span>Send high-risk calls to people first</span><label class="sw"><input type="checkbox" id="hiH" checked aria-label="Send high-risk calls to people first"><span></span></label></div>
 <div class="tg"><span>Let AI waive fees up to PKR 500 without approval</span><label class="sw"><input type="checkbox" id="feeOk" checked aria-label="Let AI waive small fees"><span></span></label></div>
@@ -251,7 +258,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const AG=["KINLU agent 1","KINLU agent 2","KINLU agent 3","KINLU agent 4","KINLU agent 5","KINLU agent 6","Ayesha","Bilal"],HUM=["Ayesha","Bilal","Sana","Hamza","Mehwish","Omar","Hira","Kashif"],ISAI=i=>seats[i].ai;let amode='cp';
+const AG=["KINLU agent 1","KINLU agent 2","KINLU agent 3","KINLU agent 4","KINLU agent 5","KINLU agent 6","Ayesha","Bilal"],HUM=["Ayesha","Bilal","Sana","Hamza","Mehwish","Omar","Hira","Kashif"],ISAI=i=>seats[i].ai;let amode='ov';const OVN=['AI overflow 1','AI overflow 2','AI overflow 3','AI overflow 4'];let ovOn=true,ovLim=120,ovN=0;const ovK={trf:true,loan:true,app:true,spike:true};const fmtS=x=>x<60?x+' s':Math.floor(x/60)+':'+String(x%60).padStart(2,'0')+' min',waitS=q=>(tick-q.t0)*8;
 const LANGS=[["Urdu + English",60,.91],["Urdu-heavy",18,.9],["English-heavy",10,.94],["Punjabi",7,.86],["Saraiki",5,.84]];
 const inq=[],olog=[],vh=[],vlang={};let vN=0,vSum=0,iSum=0,latSum=0;
 function plang(){let r=Math.random()*100;for(const l of LANGS){if((r-=l[1])<0)return l;}return LANGS[0];}
@@ -289,8 +296,8 @@ function offer(c,p){if(p.L>=.6)return['Retention call this week','Relationship m
 let cSort='leave',cSel=null;const RX={leave:/calls|complaint|down|fee/,close:/calls|complaint|down|fee/,card:/card|fee|complaint|calls/,up:/up|active|loan|salary/};
 let role=null,aiOn=true,aiCap=6,hiH=true,feeOk=true,thr=.75,routed=0,fast=0;const apr=[],lead=[];
 let scn='normal',paused=false,tick=0,calls=0,comp=0,cb=0,hand=0,disOk=0,disN=0,aht=[],stored=0,selSeat=0,resolved=0,tta=[];
-const seats=HUM.map(a=>({a,ai:false,call:null}));const queue=[],audit=[],hours=[8,10,9,12,11,10,13,9,0].map(x=>x);
-const reasons={};const agentQa=AG.map(()=>({ok:0,n:0}));
+const seats=[...HUM,...OVN].map((a,i)=>({a,ai:i>=8,off:false,call:null}));const queue=[],audit=[],hours=[8,10,9,12,11,10,13,9,0].map(x=>x);
+const reasons={};const agentQa=Array.from({length:12},()=>({ok:0,n:0}));
 function pickScript(){const m=MIX[scn],pool=[];for(const k in m)for(let i=0;i<m[k];i++)pool.push(k);return pick(pool);}
 function cust(){return'#'+(40000+Math.floor(Math.random()*9999));}
 function log(t){const d=new Date();audit.unshift(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+t);if(audit.length>60)audit.pop();}
@@ -324,9 +331,18 @@ else if(sp.st=='faded')sp.b=Math.max(0,sp.b-.1);
 sp.ser.push(Math.round(sp.base*(1+sp.b)+Math.random()*2));if(sp.ser.length>40)sp.ser.shift();
 if((sp.st=='fixed'||sp.st=='faded')&&sp.b<=0&&tick-sp.tEnd>25){sp=null;spNext=tick+35+Math.floor(Math.random()*25);}}
 function sendSig(m){const f=$('sigf');if(f&&f.getAttribute('src')&&f.contentWindow)try{f.contentWindow.postMessage(Object.assign({kinlu:1},m),'*')}catch(e){}}
+function ovOk(q){if(sp&&(sp.st=='open'||sp.st=='assigned')&&q.k==sp.k)return ovK.spike?'known issue, gives the reference and timeline':'';if(q.hi)return'';return ovK[q.k]?'routine '+S[q.k].intent.toLowerCase():'';}
+function routeOv(){for(let n=0;n<3&&inq.length;n++){const free=seats.map((s,i)=>i).filter(i=>!seats[i].call&&!seats[i].off),hf=free.filter(i=>!seats[i].ai);
+if(hf.length){const q=inq.shift(),i=hf[Math.floor(Math.random()*hf.length)];routed++;if(tick-q.t0<=2)fast++;startCall(seats[i],i,q);olg(`<b>${esc(q.cu.id)}</b> → ${esc(seats[i].a)} · ${q.hi?'high risk: KINLU briefs the agent before pickup':'next free agent · '+esc(q.lang[0])}`);log('KINLU routed '+q.cu.id+' to '+seats[i].a);continue;}
+const af=free.filter(i=>seats[i].ai);if(!ovOn||!aiOn||!af.length)break;
+const j=inq.findIndex(q=>waitS(q)>=ovLim&&ovOk(q));if(j<0)break;const q=inq.splice(j,1)[0],i=af[0],w=ovOk(q);routed++;ovN++;startCall(seats[i],i,q);olg(`<b>${esc(q.cu.id)}</b> → ${esc(seats[i].a)} · waited ${fmtS(waitS(q))}, ${esc(w)}`);log('AI overflow answered '+q.cu.id+' after waiting '+fmtS(waitS(q)));}
+inq.filter(q=>q.hi&&!q.held&&waitS(q)>=ovLim).forEach(q=>{q.held=true;olg(`<b>${esc(q.cu.id)}</b> · high risk: held for a person, moved up the queue`);});}
+function applyMode(){const nm=amode=='ai'?AG:HUM;seats.forEach((s,i)=>{if(i<8){s.a=nm[i];s.ai=amode=='ai'&&i<6;s.off=false;}else{s.a=OVN[i-8];s.ai=true;s.off=amode!='ov';}if(s.call&&!s.call.done&&!s.ai&&s.call.mode=='ai')s.call.mode='human';});
+$('sSub').textContent={cp:'8 agents, each with KINLU as copilot · click a seat to listen in',ov:'8 agents + AI overflow after a '+fmtS(ovLim)+' wait',ai:'6 AI voice agents · 2 people · click a seat to listen in'}[amode];
+$('oName').textContent=amode=='ai'?'Master agent':'KINLU routing';$('cmdBody').className=amode;$('kill').textContent=amode=='ov'?(aiOn?'Pause AI overflow':'Resume AI overflow'):(aiOn?'Pause all AI agents':'Resume AI agents');}
 function step(){if(paused)return;tick++;spStep();
-if(Math.random()<(scn=='normal'?.5:.85)){const L=ploc(),k=L.k||pickScript();const busy=new Set(seats.filter(x=>x.call).map(x=>x.call.cu).concat(inq.map(x=>x.cu)));const av=custs.filter(x=>!busy.has(x));if(av.length)inq.push({k,cu:pick(av),lang:plang(),loc:L,hi:Math.max(...S[k].risk)>.75,t0:tick});}
-for(let n=0;n<2&&inq.length;n++){const q=inq[0],free=seats.map((s,i)=>i).filter(i=>!seats[i].call);if(!free.length)break;
+if(Math.random()<(scn=='normal'?.5:.85)){const L=ploc(),k=L.k||pickScript();const busy=new Set(seats.filter(x=>x.call).map(x=>x.call.cu).concat(inq.map(x=>x.cu)));const av=custs.filter(x=>!busy.has(x));if(av.length){const it={k,cu:pick(av),lang:plang(),loc:L,hi:Math.max(...S[k].risk)>.75,t0:tick};if(amode!='ai'&&it.hi){const p=inq.findIndex(x=>!x.hi);p<0?inq.push(it):inq.splice(p,0,it);}else inq.push(it);}}
+if(amode=='ov')routeOv();else for(let n=0;n<2&&inq.length;n++){const q=inq[0],free=seats.map((s,i)=>i).filter(i=>!seats[i].call&&!seats[i].off);if(!free.length)break;
 let pickI,why;const hf=free.filter(i=>!ISAI(i)),af=free.filter(i=>ISAI(i)&&aiOn&&i<aiCap);
 routed++;if(tick-q.t0<=2)fast++;if(q.hi&&hiH&&hf.length&&amode=='ai'){pickI=hf[0];why='high risk on intake, routed to a person';}else if(af.length){pickI=af[Math.floor(Math.random()*af.length)];why=q.hi?'high risk, no person free: AI agent with copilot standby':'routine '+S[q.k].intent.toLowerCase()+', '+q.lang[0];}else if(hf.length){pickI=hf[Math.floor(Math.random()*hf.length)];why=amode=='cp'?(q.hi?'high risk: KINLU briefs the agent before pickup':'next free agent · '+q.lang[0]):aiOn?'all AI agents busy':'AI agents paused by supervisor';}else{routed--;if(tick-q.t0<=2)fast--;break;}
 inq.shift();startCall(seats[pickI],pickI,q);olg(`<b>${esc(q.cu.id)}</b> → ${esc(seats[pickI].a)} · ${esc(why)}`);log('Master agent routed '+q.cu.id+' to '+seats[pickI].a);}
@@ -335,7 +351,7 @@ if(s.ai&&c.mode=='ai'&&!c.asked&&(c.k=='fee'||c.k=='atm')&&c.line>=2){c.asked=tr
 c.sec+=7+Math.floor(Math.random()*8);if(tick%2==0&&c.line<c.sc.lines.length){vutt(c,c.sc.lines[c.line]);c.line++;if(c.mode!='copilot'&&!c.flag&&c.line>=3&&Math.max(...c.sc.risk)>thr){c.flag=true;olg(c.mode=='ai'?`<b>${esc(c.id)}</b> on ${esc(s.a)}: risk rising, recommends a person take over`:`<b>${esc(c.id)}</b> with ${esc(s.a)}: risk rising, KINLU suggests a supervisor joins`);}}else if(c.line>=c.sc.lines.length)endCall(s,i);});
 if(tick%40==0){hours.shift();hours.push(0);}
 render();}
-function seatHTML(s,i){const c=s.call,rc=css('--r'),vc=css('--v2');if(!c)return`<button class="seat${i==selSeat?' sel':''}" data-i="${i}"><div class="a"><span style="color:var(--ink);font-weight:600"><span class="ty${s.ai?'':' hu'}">${s.ai?'AI':'PERSON'}</span>${esc(s.a)}</span><span>available</span></div><div class="c">Waiting for next call</div><div class="rb"><i style="width:0"></i></div><div class="s"><span>–</span><span></span></div></button>`;
+function seatHTML(s,i){if(s.off&&!s.call)return'';const c=s.call,rc=css('--r'),vc=css('--v2');if(!c)return`<button class="seat${i==selSeat?' sel':''}" data-i="${i}"><div class="a"><span style="color:var(--ink);font-weight:600"><span class="ty${s.ai?'':' hu'}">${s.ai?'AI':'PERSON'}</span>${esc(s.a)}</span><span>available</span></div><div class="c">${s.ai&&amode=='ov'?'Standby · after a '+fmtS(ovLim)+' wait':'Waiting for next call'}</div><div class="rb"><i style="width:0"></i></div><div class="s"><span>–</span><span></span></div></button>`;
 const prog=c.done?Math.max(...c.P):Math.min(.95,Math.max(...c.sc.risk)*c.line/c.sc.lines.length),m=Math.floor(c.sec/60),sec=String(c.sec%60).padStart(2,'0');
 const tone=c.sc.tags.some(t=>t[1]=='w')&&c.line>1?['var(--r)','tense']:['var(--t)','calm'];
 const ty=c.mode=='copilot'?'<span class="ty cp">YOU</span>':s.ai?'<span class="ty">AI</span>':'<span class="ty hu">PERSON</span>';
@@ -357,7 +373,7 @@ const tt=tta.slice().sort((a,b)=>a-b);$('qTta').textContent=tt.length?tt[Math.fl
 $('qBody').innerHTML=queue.length?queue.slice(0,12).map((q,i)=>`<tr style="opacity:${q.st=='open'?1:.45}"><td><b>${esc(q.id)}</b><br><small style="color:var(--mute)">agent ${esc(q.ag)}</small></td><td><span class="pill ${q.p>=.7?'hi':'md'}">${esc(q.risk)} ${Math.round(q.p*100)}%</span></td><td>${esc(q.why)}</td><td>${esc(q.act)}</td><td>${q.st=='open'?`<button data-q="${i}">Done</button>`:'<span class="ok">done</span>'}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--mute)">No alerts yet. They appear as calls end.</td></tr>';
 const mx=Math.max(...hours,1);$('hBars').innerHTML=hours.map((h,i)=>`<div class="${i==hours.length-1?'now':''}" style="height:${Math.max(4,h/mx*100)}%" title="${h} flagged"></div>`).join('');
 const rs=Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,5),rm=Math.max(1,...rs.map(r=>r[1]));$('reasons').innerHTML=rs.length?rs.map(([n,v])=>`<div class="hb"><span>${esc(n)}</span><div><i style="width:${v/rm*100}%"></i></div>${v}</div>`).join(''):'<div style="color:var(--mute);font-size:13px">No alerts yet.</div>';
-$('agQa').innerHTML=seats.map(({a},i)=>{const q=agentQa[i],p=q.n?Math.round(q.ok/q.n*100):null;return`<div class="hb"><span>${esc(a)}</span><div><i style="width:${p??0}%;background:${p!==null&&p<85?css('--y'):css('--t')}"></i></div>${p===null?'–':p+'%'}</div>`;}).join('');}
+$('agQa').innerHTML=seats.map(({a},i)=>{if(seats[i].off&&!agentQa[i].n)return'';const q=agentQa[i],p=q.n?Math.round(q.ok/q.n*100):null;return`<div class="hb"><span>${esc(a)}</span><div><i style="width:${p??0}%;background:${p!==null&&p<85?css('--y'):css('--t')}"></i></div>${p===null?'–':p+'%'}</div>`;}).join('');}
 function renderProof(){$('cpu').textContent=Math.round(28+Math.random()*10+(scn=='normal'?0:22))+'%';$('stored').textContent=stored.toLocaleString();$('audit').innerHTML=audit.slice(0,25).map(a=>`<li>${esc(a)}</li>`).join('');}
 function renderCust(){const all=custs.map(c=>({c,p:prop(c)}));const key={leave:'L',close:'C',card:'K',up:'U'}[cSort];
 const lv=all.filter(x=>x.p.L>=.6);$('cLeave').textContent=lv.length;$('cDep').textContent='PKR '+(lv.reduce((a,x)=>a+x.c.bal,0)/1e6).toFixed(1)+'m';$('cCard').textContent=all.filter(x=>x.p.K>=.6).length;$('cUp').textContent=all.filter(x=>x.p.U>=.6).length;
@@ -379,21 +395,21 @@ const hc={},$$=id=>({set innerHTML(h){if(hc[id]!==h){hc[id]=h;$(id).innerHTML=h;
 function renderCmd(){if(!role)return;const open=apr.filter(a=>a.st=='open');
 const esc=seats.map((s,i)=>({s,i})).filter(({s})=>s.call&&!s.call.done&&s.call.mode!='copilot'&&(s.call.flag||/regulator|Angry/.test(s.call.sc.tags.map(t=>t[0]).join())));
 $('cWait').textContent=inq.length;$('cLong').textContent='longest wait '+(inq.length?Math.round((tick-inq[0].t0)*8)+' s':'–');$('cSl').textContent=routed?Math.round(fast/routed*100)+'%':'–';
-const act=aiOn?aiCap:0;if(amode=='cp'){$('cAiL').textContent='Agents on shift';$('cAi').textContent=seats.length;$('cAiS').textContent='all with KINLU copilot';}else{$('cAiL').textContent='AI agents active';$('cAi').textContent=act;$('cAiS').textContent=aiOn?'of 6':'paused';}$('cDec').textContent=esc.length+open.length+(sp&&sp.st=='open'?1:0);
+const act=aiOn?aiCap:0;if(amode!='ai'){$('cAiL').textContent='Agents on shift';$('cAi').textContent=8;$('cAiS').textContent=amode=='ov'?seats.filter(s=>s.ai&&s.call&&!s.call.done).length+' AI overflow answering':'all with KINLU copilot';}else{$('cAiL').textContent='AI agents active';$('cAi').textContent=act;$('cAiS').textContent=aiOn?'of 6':'paused';}$('cDec').textContent=esc.length+open.length+(sp&&sp.st=='open'?1:0);
 let sh;if(!sp||sp.st=='rising')sh=`<p style="font-size:13px;color:var(--mute);margin:0">${sp?'Watching: calls from '+esc_(sp.a)+', '+esc_(sp.c.n)+' are rising.':"No local spikes. KINLU compares every area's calls with its normal level."}</p>`;
 else{const mx=Math.max(...sp.ser,1);sh=`<div style="font-size:14px"><b>${esc_(sp.a)}, ${esc_(sp.c.n)}</b> · ${esc_(sp.reason)}</div><div style="font-size:13px;color:var(--mute)">${(1+sp.b).toFixed(1)}× the normal call level for this area</div><div class="spark" style="margin-bottom:10px">${sp.ser.map(v=>`<i style="height:${Math.round(v/mx*100)}%"></i>`).join('')}</div>`+(sp.st=='open'?`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="bad" style="font-size:13px">Open for ${Math.round((tick-sp.tOpen)*.5)} min</span><button data-sp="1">Assign to branch operations</button></div>`:sp.st=='assigned'?`<div class="ok" style="font-size:13px">Assigned to branch operations by ${esc_(sp.by)} · calls falling</div>`:sp.st=='fixed'?`<div class="ok" style="font-size:13px">Fixed ${Math.max(1,Math.round((sp.tEnd-sp.tAs)*.5))} min after assignment · calls back to normal</div>`:`<div style="font-size:13px;color:var(--mute)">Eased on its own; no action was taken</div>`);}
 $$('spkC').innerHTML=sh+`<div style="font-size:12px;color:var(--mute);margin-top:8px">Today: ${spN} spike${spN==1?'':'s'} caught · ${spFix} fixed after assignment</div>`;
 $$('escL').innerHTML=esc.length?esc.map(({s,i})=>`<li><span><b>${esc_(s.call.id)}</b> on ${esc_(s.a)} · ${esc_(s.call.sc.intent)}<br><small style="color:var(--mute)">${esc_(s.call.sc.why)}</small></span><span class="acts">${s.ai?`<button data-e="take" data-i="${i}">Take over</button><button data-e="whisper" data-i="${i}">Whisper</button><button data-e="move" data-i="${i}">Move to a person</button>`:`<button data-e="whisper" data-i="${i}">Whisper</button><button data-e="join" data-i="${i}">Join call</button>`}</span></li>`).join(''):'<li style="color:var(--mute)">Nothing needs a person right now.</li>';
 $$('aprL').innerHTML=apr.length?apr.slice(0,6).map((a,j)=>`<li style="opacity:${a.st=='open'?1:.5}"><span><b>${esc_(a.what)}</b><br><small style="color:var(--mute)">${esc_(a.id)} · requested by ${esc_(a.a)}</small></span>${a.st=='open'?`<span class="acts"><button data-a="ok" data-j="${j}">Approve</button><button data-a="no" data-j="${j}">Decline</button></span>`:`<span class="${a.st=='approved'?'ok':'bad'}">${a.st}</span>`}</li>`).join(''):'<li style="color:var(--mute)">No requests yet.</li>';
-$$('mapG').innerHTML=seats.map((s,i)=>{const c=s.call,off=s.ai&&(!aiOn||i>=aiCap)&&!c;const r=c&&!c.done?Math.max(...c.sc.risk)*c.line/c.sc.lines.length:0;return`<div class="${off?'off':c&&c.flag&&c.mode=='ai'?'r':r>.55?'y':''}"><b>${esc_(s.a.replace('KINLU agent','AI'))}</b>${off?'off duty':c?(c.done?'wrap-up':esc_(c.sc.intent)):'free'}</div>`;}).join('');
+$$('mapG').innerHTML=seats.map((s,i)=>{if(s.off&&!s.call)return'';const c=s.call,off=s.ai&&(!aiOn||(amode=='ai'&&i>=aiCap)||(amode=='ov'&&!ovOn))&&!c;const r=c&&!c.done?Math.max(...c.sc.risk)*c.line/c.sc.lines.length:0;return`<div class="${off?'off':c&&c.flag&&c.mode=='ai'?'r':r>.55?'y':''}"><b>${esc_(s.a.replace('KINLU agent','AI'))}</b>${off?'off duty':c?(c.done?'wrap-up':esc_(c.sc.intent)):s.ai&&amode=='ov'?'standby':'free'}</div>`;}).join('');
 $$('cmpW').innerHTML=`<div class="tg"><span>Disclosures said on checked calls</span><b>${disN?Math.round(disOk/disN*100)+'%':'–'}</b></div><div class="tg"><span>Calls taken over by people</span><b>${lead.filter(x=>/took over/.test(x)).length}</b></div><div class="tg"><span>AI requests declined</span><b>${apr.filter(a=>a.st=='declined').length}</b></div><div class="tg"><span>Data sent outside the bank</span><b class="ok">0 bytes</b></div>`;
-$$('valT').innerHTML=`Complaints predicted today: <b style="color:var(--ink)">${comp}</b>. Callbacks completed: <b style="color:var(--ink)">${cb}</b>. Customers flagged as likely to leave: <b style="color:var(--ink)">${custs.filter(c=>prop(c).L>=.6).length}</b>. Local spikes caught: <b style="color:var(--ink)">${spN}</b>, fixed: <b style="color:var(--ink)">${spFix}</b>.`;
+$$('valT').innerHTML=`Complaints predicted today: <b style="color:var(--ink)">${comp}</b>. Callbacks completed: <b style="color:var(--ink)">${cb}</b>. Customers flagged as likely to leave: <b style="color:var(--ink)">${custs.filter(c=>prop(c).L>=.6).length}</b>. Local spikes caught: <b style="color:var(--ink)">${spN}</b>, fixed: <b style="color:var(--ink)">${spFix}</b>. Calls answered by AI overflow: <b style="color:var(--ink)">${ovN}</b>.`;
 $$('cAud').innerHTML=lead.slice(0,8).map(t=>`<li style="padding:5px 0;border-top:1px solid var(--line)">${esc_(t)}</li>`).join('')||'<li>No leadership actions yet.</li>';}
 const esc_=esc;
 function render(){const live=seats.filter(s=>s.call&&!s.call.done).length;$('kCalls').textContent=calls;$('kLive').textContent=live+' live now';$('kComp').textContent=comp;$('kCb').textContent=cb;$('kDis').textContent=disN?Math.round(disOk/disN*100)+'%':'–';$('kAht').textContent=aht.length?(aht.reduce((a,b)=>a+b,0)/aht.length).toFixed(1):'–';$('kHand').textContent=hand;
 $('seats').innerHTML=seats.map(seatHTML).join('');
-$('oQ').textContent=inq.length+' call'+(inq.length==1?'':'s')+' waiting';$('oDots').innerHTML=inq.slice(0,16).map(q=>`<i class="${q.hi?'h':''}" title="${esc(q.cu.id)}"></i>`).join('')||'<span style="font-size:13px;color:var(--mute)">Queue empty</span>';
-$('oLog').innerHTML=olog.length?olog.map(t=>`<li>${t}</li>`).join(''):'<li>Waiting for the first call.</li>';$('oState').textContent=inq.length>3?'busy: queue building':'routing calls';
+$('oQ').textContent=inq.length+' call'+(inq.length==1?'':'s')+' waiting'+(inq.length?' · longest '+fmtS(Math.max(...inq.map(waitS))):'');$('oDots').innerHTML=inq.slice(0,16).map(q=>`<i class="${q.hi?'h':''}" title="${esc(q.cu.id)}"></i>`).join('')||'<span style="font-size:13px;color:var(--mute)">Queue empty</span>';
+$('oLog').innerHTML=olog.length?olog.map(t=>`<li>${t}</li>`).join(''):'<li>Waiting for the first call.</li>';const ovb=seats.filter(s=>s.ai&&!s.off&&s.call&&!s.call.done).length;$('oState').textContent=(inq.length>3?'busy: queue building':'routing calls')+(amode=='ov'?(ovb?' · AI overflow answering '+ovb:ovOn?' · AI overflow on standby':' · AI overflow off'):'');
 if(vN){$('vN').textContent=vN+' utterances';$('vW').textContent=(vSum/vN*100).toFixed(1)+'%';$('vI').textContent=(iSum/vN*100).toFixed(1)+'%';$('vL').textContent=Math.round(latSum/vN)+' ms';
 const top=Object.entries(vlang).sort((a,b)=>b[1].n-a[1].n)[0];$('vLang').textContent=top?top[0]:'–';
 $('vSpark').innerHTML=vh.map(v=>`<i class="${v<.88?'lo':''}" style="height:${Math.round((v-.6)/.4*100)}%"></i>`).join('');
@@ -411,7 +427,7 @@ if(document.documentElement.classList.contains('dark'))$('theme').textContent='L
 function applyRole(){$('cmdGate').hidden=!!role;$('cmdBody').hidden=!role;if(!role)return;$('cmdWho').innerHTML=esc(role)+' <small>· signed in</small>';document.querySelectorAll('#cmdBody [data-role]').forEach(el=>el.hidden=!el.dataset.role.split(',').includes(role));renderCmd();}
 document.querySelector('.roles').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;role=b.dataset.r;lg('signed in to the command centre');applyRole();});
 $('signout').addEventListener('click',()=>{lg('signed out');role=null;applyRole();});
-$('kill').addEventListener('click',()=>{aiOn=!aiOn;$('kill').textContent=aiOn?'Pause all AI agents':'Resume AI agents';lg(aiOn?'resumed all AI agents':'paused all AI agents; new calls go to people');renderCmd();});
+$('kill').addEventListener('click',()=>{aiOn=!aiOn;applyMode();lg(aiOn?'resumed all AI agents':'paused all AI agents; new calls go to people');renderCmd();});
 $('aiCap').addEventListener('input',e=>{aiCap=+e.target.value;$('aiCapV').textContent=aiCap;});$('aiCap').addEventListener('change',()=>lg('set AI agents on duty to '+aiCap));
 $('hiH').addEventListener('change',e=>{hiH=e.target.checked;lg((hiH?'turned on':'turned off')+' high-risk calls to people first');});
 $('feeOk').addEventListener('change',e=>{feeOk=e.target.checked;lg((feeOk?'allowed':'stopped')+' AI fee waivers up to PKR 500');});
@@ -424,8 +440,12 @@ else{const h=seats.findIndex((x,j)=>!ISAI(j)&&!x.call);if(h<0){lg('tried to move
 $('aprL').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=apr[+b.dataset.j];if(!a||a.st!='open')return;a.st=b.dataset.a=='ok'?'approved':'declined';lg(a.st+': '+a.what+' for '+a.id);renderCmd();});
 $('tm').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;tmode=b.dataset.m;[...$('tm').children].forEach(x=>x.classList.toggle('on',x===b));lastId='-';renderLive();});
 $('spkC').addEventListener('pointerdown',e=>{if(!e.target.closest('[data-sp]')||!sp||sp.st!='open')return;sp.st='assigned';sp.by=role;sp.tAs=tick;lg('assigned the spike in '+sp.a+', '+sp.c.n+' to branch operations');olg(`<b>${esc(sp.a)}, ${esc(sp.c.n)}</b>: assigned to branch operations`);renderCmd();});
-$('amode').addEventListener('change',e=>{amode=e.target.value;const nm=amode=='cp'?HUM:AG;seats.forEach((s,i)=>{s.a=nm[i];s.ai=amode=='ai'&&i<6;if(s.call&&!s.call.done&&!s.ai&&s.call.mode=='ai')s.call.mode='human';});
-$('sSub').textContent=amode=='cp'?'8 agents, each with KINLU as copilot · click a seat to listen in':'6 AI voice agents · 2 people · click a seat to listen in';$('oName').textContent=amode=='cp'?'KINLU routing':'Master agent';$('cmdBody').classList.toggle('cp',amode=='cp');lastId='-';lastCtl='';log(amode=='cp'?'Mode: people take calls with KINLU as copilot':'Mode: AI voice agents (future roadmap)');render();if(role)renderCmd();});
+$('amode').addEventListener('change',e=>{amode=e.target.value;applyMode();lastId='-';lastCtl='';log({cp:'Mode: people take calls with KINLU as copilot',ov:'Mode: people with KINLU copilot, AI overflow for routine calls',ai:'Mode: AI voice agents (future roadmap)'}[amode]);render();if(role)renderCmd();});
+$('ovOn').addEventListener('change',e=>{ovOn=e.target.checked;lg((ovOn?'turned on':'turned off')+' AI overflow');render();});
+$('ovLim').addEventListener('input',e=>{ovLim=+e.target.value;$('ovLimV').textContent=fmtS(ovLim);applyMode();});$('ovLim').addEventListener('change',()=>lg('set AI overflow to pick up after '+fmtS(ovLim)));
+$('ovSt').addEventListener('change',e=>{ovK.trf=ovK.loan=e.target.checked;lg((e.target.checked?'allowed':'stopped')+' AI overflow on status checks');});
+$('ovApp').addEventListener('change',e=>{ovK.app=e.target.checked;lg((e.target.checked?'allowed':'stopped')+' AI overflow on app and OTP help');});
+$('ovSp').addEventListener('change',e=>{ovK.spike=e.target.checked;lg((e.target.checked?'allowed':'stopped')+' AI overflow on known local issues');});
 $('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';});
 $('scn').addEventListener('change',e=>{scn=e.target.value;if(scn=='atm')spStart(CITY[0],'Gulistan-e-Johar','atm');log('Scenario changed: '+e.target.selectedOptions[0].text);});
 const bench=[["Baseline open model",41],["Open model, multilingual",33],["Urdu-specialist service",26],["KINLU Voice",21]];
@@ -438,7 +458,7 @@ function route(){const h=(location.hash||'#floor').slice(1);view=['floor','queue
 if(view=='signals'&&!$('sigf').src)$('sigf').src='signals.html';if(view=='cmd')applyRole();if(view=='customers')renderCust();render();}
 addEventListener('hashchange',route);
 log('KINLU v0.4 started on the bank server · no data leaves the premises');
-setInterval(step,1100);route();
+applyMode();setInterval(step,1100);route();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
