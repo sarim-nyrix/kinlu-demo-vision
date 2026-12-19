@@ -264,6 +264,7 @@ const ratioOf=s=>s.ratio!=null?s.ratio:s.a.r/Math.max(s.a.b,.4);
 const sOn=()=>!!surge&&(!surge.st||surge.st=='open'||surge.st=='assigned');
 addEventListener('message',e=>{const d=e.data;if(!d||!d.kinlu||e.source!==window.parent)return;
 if(d.type=='call'){if(!paused)incoming.push({t:0,y0:Ht*(.12+Math.random()*.76),pl:d});}
+else if(d.type=='mode'){setMode(d.m);}
 else if(d.type=='state'){calls=d.calls;extFlag=d.flagged;$('fcnt').textContent=calls+' calls';if(d.sp){const c=CITIES.find(x=>x.n==d.sp.c),a=c&&c.areas.find(x=>x.n==d.sp.a);surge=c&&a?{c,a,reason:d.sp.reason,ratio:d.sp.ratio,st:d.sp.st}:null;}else surge=null;ui();}});
 let cam={la:29.5,lo:70,z:1},focus=CITIES[0],fi=0,pinUntil=0,nextFocus=0,surge=null,nextSurge=performance.now()+8000,arcs=[],msp=[],lastVis=0,MX=0,MY=0,MR=0;
 function wpick(arr,f){let t=0;arr.forEach(x=>t+=f(x));let r=Math.random()*t;for(const x of arr){r-=f(x);if(r<=0)return x;}return arr[arr.length-1];}
