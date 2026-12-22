@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KINLU Cargo simulator</title>
+<meta name="claude:search" content="A concept simulator for KINLU Cargo by Nyrix. Live customer chats and phone calls in Urdu and English, a rotating globe of 15 cargo signals, a wheel of 5 signal combinations, a shipment map with flights arriving at four Pakistani airports, a risk timeline for tomorrow, a flowing cause diagram and a page that trains three small prediction models live. White and violet control-room style with a nine-step guided demo. All data is synthetic.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F6F6F9;--panel:#fff;--p2:#EEEDFB;--ink:#141B3A;--mute:#5A607C;--line:rgba(20,27,58,.12);--v:#6B4FD8;--t:#15805E;--c:#C24E26;--r:#CF332C;--y:#8A5F06}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em;margin:0 0 6px;font-weight:700;text-wrap:balance}h2{font-size:16px;margin:0 0 12px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:baseline}h2 small{font-weight:500}
+p{margin:0}.sub{color:var(--mute);max-width:74ch;margin-bottom:18px;font-size:16px}small,.s{font-size:13px;color:var(--mute)}
+button{font:500 14px Inter,Arial,sans-serif;min-height:44px;padding:0 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--v);border-color:var(--v);color:#fff}button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.view{display:none;max-width:1500px;margin:0 auto;padding:22px max(16px,1.8vw) 190px}.view.on{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:980px){.two{grid-template-columns:minmax(0,1fr)}}
+.chip{display:inline-block;font-size:13px;background:var(--p2);color:#4A32AE;border-radius:12px;padding:3px 10px}.chip.w{background:#FCE7E5;color:#B22A24}.chip.g{background:#E0F3EC;color:#0E6147}
+.bar{display:block;height:8px;border-radius:4px;background:var(--p2);overflow:hidden}.bar i{display:block;height:100%;background:var(--v);transition:width .5s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:11px max(16px,1.8vw);display:flex;gap:10px 18px;align-items:center}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.02em}.logo b{color:var(--v)}.prod{font-weight:600;border-left:1px solid var(--line);padding-left:16px;white-space:nowrap}.prod i{font-style:normal;color:var(--v)}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:none;padding:10px 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14px}nav a.on{background:var(--v);color:#fff}
+.syn{font-size:13px;font-weight:600;color:var(--y);background:#FBF1DA;padding:5px 10px;border-radius:8px;white-space:nowrap}
+@media(max-width:1180px){header{flex-wrap:wrap;position:static}nav{order:5;flex-basis:100%}.syn{margin-left:auto}}@media(max-width:560px){.logo{display:none}.prod{border:0;padding:0}.syn{font-size:12px;padding:4px 8px}}
+</style>
+<header><div class="logo">nyrix<b>.</b></div><div class="prod">KINLU <i>|</i> CARGO</div>
+<nav id="nav" aria-label="Screens"><a href="#desk">Live desk</a><a href="#signals">Signal globe</a><a href="#combos">Combinations</a><a href="#map">Shipment map</a><a href="#queue">Tomorrow's risk</a><a href="#cause">Cause and action</a><a href="#proof">Proof pack</a></nav>
+<span class="syn">Concept, synthetic data</span><button class="pri" id="start">Start demo</button></header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.k b{display:block;font-size:28px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.seat{text-align:left;background:var(--p2);border-radius:12px;padding:12px;min-height:118px}.seat.on{outline:2px solid var(--v)}.seat.hot{border-color:var(--r);animation:fl 1.4s infinite}@keyframes fl{50%{box-shadow:0 0 0 4px rgba(207,51,44,.16)}}
+.seat b{display:flex;justify-content:space-between}.seat em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin:2px 0 10px}.seat .bar{background:#fff;margin-bottom:6px}
+.net{margin-bottom:16px}.net canvas{display:block;width:100%;height:190px}
+.phone{background:#F1EFFA;border-radius:14px;padding:14px;height:360px;overflow:auto;display:flex;flex-direction:column;gap:9px}
+.ln{max-width:86%;padding:9px 12px;border-radius:12px;background:#fff;align-self:flex-start;animation:pop .3s}.ln.b{align-self:flex-end;background:#DDD5F8}.ln small{display:block}.ln [lang=ur]{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1;direction:rtl;text-align:right;display:block;font-size:16px}@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.tm{display:flex;gap:6px;margin-bottom:10px}.tm .on{background:var(--v);color:#fff}
+.wv{display:flex;gap:3px;align-items:center;height:44px;background:var(--ink);border-radius:12px;padding:0 14px;margin-bottom:10px;color:#fff;font-size:13px;white-space:nowrap;overflow:hidden}.wv i{flex:1;max-width:5px;height:70%;border-radius:3px;background:#B9ADEE;animation:wv .9s ease-in-out infinite alternate}@keyframes wv{from{transform:scaleY(.15)}}.wv span:first-of-type{margin-left:auto;padding-left:12px}.jr{font-size:13px;font-weight:600;color:#B22A24;background:#FCE7E5;border-radius:10px;padding:8px 12px;margin-bottom:10px}.seat .ty{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;background:#fff;color:#4A32AE}.seat .ty.c{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;min-height:27px}.cop{background:var(--v);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px}.cop b{display:block;font-size:13px}
+.pr{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:10px;align-items:center;margin:7px 0;font-size:14px}.pr b{text-align:right}
+</style>
+<section class="view" id="v-desk">
+<div class="kpis"><div class="k"><small>Chats and calls today</small><b id="k1">148</b></div><div class="k"><small>Shipments flagged</small><b id="k2">21</b></div><div class="k"><small>Handed to a person</small><b id="k3">9</b></div><div class="k"><small>Chatted, then called</small><b id="k4">17</b></div></div>
+<div class="two"><div>
+<div class="card net"><h2>KINLU on every chat and call <small id="netS">listening</small></h2><canvas id="net" role="img" aria-label="Messages flow from WhatsApp chats, phone calls, website chat and email through KINLU to three risks"></canvas></div>
+<div class="card"><h2>Live chats and calls <small>click one to follow it</small></h2><div class="seats" id="seats"></div></div></div>
+<div class="card"><h2><span id="lt"></span><small id="lm"></small></h2>
+<div class="tm" id="tm" role="group" aria-label="Chat language"><button data-t="0">Roman Urdu</button><button data-t="1" lang="ur">اردو</button><button data-t="2">English</button></div>
+<div id="vb"></div><div class="phone" id="tx" tabindex="0" aria-label="Chat or call transcript"></div><div class="chips" id="tags"></div><div class="cop"><b>KINLU copilot</b><span id="cop"></span></div><div id="lp"></div></div></div>
+</section>
+
+<style>#v-sig.on{padding:0;max-width:none}#sig{display:block;width:100%;height:calc(100vh - 67px);min-height:560px;border:0}</style>
+<section class="view" id="v-sig"><iframe id="sig" title="Signal globe, shipment map and live model" src="signals.html"></iframe></section>
+
+<style>
+#wheel{display:block;width:100%;height:640px}#wheel g{cursor:pointer}#wheel .d{stroke:#fff;stroke-dasharray:3 17;stroke-width:2.5;fill:none;animation:run2 1.3s linear infinite}@keyframes run2{to{stroke-dashoffset:-20}}
+.cl{display:grid;gap:4px}.cl h3{font-size:14px;margin:12px 0 2px;display:flex;align-items:center;gap:8px}.cl h3 i,.fams i{width:11px;height:11px;border-radius:50%;flex:none}.cl .g{display:flex;flex-wrap:wrap;gap:6px}.cl button.on{background:var(--ink);color:#fff}
+#cbx{border-bottom:1px solid var(--line);padding-bottom:14px;min-height:300px}#cbx .chips{min-height:0}#cbx .chip{color:#fff}
+.fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.fams h3{font-size:15px;margin:0;display:flex;align-items:center;gap:8px}.fams ul{list-style:none;margin:8px 0 0;padding:0}.fams li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+</style>
+<section class="view" id="v-combos"><h1>One signal is noise. Three together tell a story.</h1><p class="sub">15 signals from chats, calls and shipment records. Each combination joins three that could predict a problem when they appear together. These are ideas for a pilot to test, not proven results.</p>
+<div class="two" style="margin-bottom:16px"><div class="card"><svg id="wheel" role="group" aria-label="Wheel of 15 signals and 5 combinations"></svg></div><div class="card"><div id="cbx" aria-live="polite"></div><div class="cl" id="cbl"></div></div></div>
+<div class="card"><h2>The 15 signals <small>and where each comes from</small></h2><div class="fams" id="fams"></div></div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tabs button.on{background:var(--ink);color:#fff}.tabs i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+#tl{display:block;width:100%;height:430px}#tl g{cursor:pointer}svg text{font-family:Inter,Arial}
+.big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.fac{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:4px 10px;margin-bottom:12px}.fac b{text-align:right}.fac .bar{grid-column:1/-1}
+.next{background:var(--p2);border-radius:12px;padding:14px;margin-top:16px}.next button{margin-top:10px}
+#dial{display:block;width:210px;height:118px;margin:4px auto 0}
+</style>
+<section class="view" id="v-queue"><h1 id="qh"></h1><p class="sub">Each circle is a shipment, placed at its planned pickup time. The higher it sits, the more likely a dispute, a wasted trip or a late pickup.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Filter by cause"></div>
+<div class="two"><div class="card"><svg id="tl" role="group" aria-label="Shipments by pickup time and risk"></svg></div><div class="card" id="detail" aria-live="polite"></div></div></section>
+
+<style>
+#flow{display:block;width:100%;height:500px}#flow .p{fill:none;stroke-linecap:round}#flow .d{stroke:#fff;stroke-dasharray:3 23;animation:run 1.5s linear infinite;fill:none}@keyframes run{to{stroke-dashoffset:-26}}#flow g{cursor:pointer}
+textarea{width:100%;font:16px/1.5 Inter,Arial;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);background:#fff;resize:vertical}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.res{border-radius:12px;padding:14px;background:#E0F3EC;color:#0E5740;margin-top:12px}.res[hidden]{display:none}
+</style>
+<section class="view" id="v-cause"><h1 id="ch"></h1><p class="sub">Shipments on the left, the shared cause in the middle, what would happen on the right. Select a cause to see its action.</p>
+<div class="two"><div class="card"><svg id="flow" role="group" aria-label="Twelve shipments flowing through three causes to three outcomes"></svg></div>
+<div class="card"><h2 id="ct"></h2><p class="s" id="cd" style="margin-bottom:14px"></p><div class="tm" id="ml" role="group" aria-label="Message language"><button data-l="ro">Roman Urdu</button><button data-l="en">English</button></div>
+<label class="s" for="draft">Suggested message, edit before approving</label><textarea id="draft" rows="6"></textarea><div class="act"><button id="send"></button></div><div class="res" id="res" role="status" hidden></div></div></div></section>
+
+<style>
+.pf{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-bottom:16px}@media(max-width:980px){.pf{grid-template-columns:minmax(0,1fr)}}
+#proof .con{grid-template-columns:repeat(5,minmax(0,1fr));margin:0}#proof .con div{border:2px solid transparent;transition:.3s}#proof .con .go{border-color:var(--v);background:#fff}#proof .con .ok{background:#E0F3EC}@media(max-width:760px){#proof .con{grid-template-columns:minmax(0,1fr)}}
+.back{height:30px;margin:0 9%;border:2px dashed #B9ADEE;border-top:0;border-radius:0 0 14px 14px;position:relative}.back span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--panel);padding:0 12px;font-size:13px;color:#4A32AE;font-weight:600;white-space:nowrap}.back::before{content:"";position:absolute;left:-7px;top:-6px;border:6px solid transparent;border-bottom-color:#8F7FD6;border-top:0}@media(max-width:760px){.back{display:none}}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}@media(max-width:900px){.mods{grid-template-columns:minmax(0,1fr)}}.mods canvas{display:block;width:100%;height:120px;margin:8px 0}.mods .big{font-size:38px}.mods ol{margin:6px 0 12px;padding:0;list-style:none}.mods li{padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+#mx{display:block;width:100%;height:300px}
+#field{display:block;width:100%;height:330px}
+.cmp{display:grid;gap:14px}.cmp .big{font-size:36px}
+.con{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:4px}.con div{position:relative;background:var(--p2);border-radius:12px;padding:14px}.con div:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--v);clip-path:polygon(0 38%,55% 38%,55% 10%,100% 50%,55% 90%,55% 62%,0 62%)}.con .kk{background:var(--v);color:#fff}.con .kk small{color:#E9E4FC}.con b,.con small{display:block}
+@media(max-width:760px){.con{grid-template-columns:minmax(0,1fr)}.con div:not(:last-child)::after{right:50%;top:auto;bottom:-23px;margin:0;transform:rotate(90deg)}}
+.lay{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+</style>
+<section class="view" id="v-proof"><h1 id="ph"></h1><p class="sub" id="ps"></p>
+<div class="tabs" id="days" role="group" aria-label="Proof pack view"><button data-d="1">How the models learn</button><button data-d="30">How a pilot is judged</button></div>
+<div id="proof"></div>
+<div class="card" style="margin-bottom:16px"><h2>How it connects <small>nothing to replace</small></h2><div class="con"><div><b>Customers</b><small>WhatsApp, phone calls, website chat, email</small></div><div><b>Your own system</b><small>your bot and your phone system</small></div><div class="kk"><b>KINLU</b><small>reads a copy, on your server or a private cloud in Pakistan</small></div><div><b>Your team</b><small>sees the risk, the reason and one suggested step</small></div></div></div>
+<div class="card"><h2>What did we get wrong?</h2><p class="s" style="margin-bottom:10px">If you could be warned about one problem a day early, which would it be?</p><textarea id="notes" rows="3" aria-label="Feedback notes" placeholder="Write the answer in their own words"></textarea><div class="act"><button id="copy">Copy notes</button></div></div></section>
+
+<style>
+#dbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(860px,94vw);background:#fff;border:2px solid var(--v);border-radius:14px;box-shadow:0 16px 44px rgba(20,27,58,.24);padding:13px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;z-index:20}#dbar[hidden]{display:none}#dbar div:first-child{flex:1 1 320px}#dbar b{display:block;font-size:17px}#dbar span{color:var(--mute)}.db{display:flex;gap:8px}
+</style>
+<div id="dbar" hidden><div aria-live="polite"><small id="dn"></small><b id="dt"></b><span id="dx"></span></div><div class="db"><button id="dend">End</button><button id="dback">Back</button><button class="pri" id="dnext">Next</button></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],on=(b,v)=>{b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)};
+const C={
+ free:{n:'Free-day confusion',k:'#6B4FD8',d:'These customers count free days from different dates, so the storage charge comes as a surprise.',
+  ro:'Assalam o Alaikum. Aap ki shipment ka free period kal shaam 6 baje khatam ho raha hai. Is ke baad storage charges lagenge. Charges ka hisaab dekhne ke liye 1 reply karein, ya kisi se baat karne ke liye 2.',
+  en:'Hello. The free period for your shipment ends tomorrow at 6 pm. Storage charges apply after that. Reply 1 to see how charges are worked out, or 2 to speak to a person.'},
+ docs:{n:'Missing documents',k:'#C24E26',d:'These customers plan to collect tomorrow but a document is still missing, so they may be turned away at the counter.',
+  ro:'Assalam o Alaikum. Aap ki shipment ka aik document abhi baqi hai. Counter par aane se pehle mukammal kar lein. List dekhne ke liye 1 reply karein.',
+  en:'Hello. One document is still missing for your shipment. Please complete it before you come to the counter. Reply 1 to see the list.'},
+ wt:{n:'Weight surprise',k:'#15805E',d:'The chargeable weight is higher than the weight these customers quoted, so they may dispute the bill.',
+  ro:'Assalam o Alaikum. Aap ki shipment ka chargeable weight actual weight se zyada hai, size ki wajah se. Tafseel ke liye 1 reply karein.',
+  en:'Hello. The chargeable weight of your shipment is higher than its actual weight because of its size. Reply 1 for the breakdown.'}},CK=['free','docs','wt'];
+const S=[
+['S-2041','Forwarder 14','KHI','Pharma',91,'free',[["Called after chatting", 38], ["Quoted the wrong arrival date", 31], ["Weekend ahead", 22]],10.5,'Dispute'],
+['S-2057','Forwarder 08','KHI','General',88,'free',[["Quoted the wrong arrival date", 36], ["No pickup slot booked", 30], ["Usually slow to collect", 22]],16.3,'Late pickup'],
+['S-2033','Forwarder 21','LHE','General',84,'docs',[["Document still missing", 46], ["Pickup time given: 9 am", 24], ["Wasted trip before", 14]],9,'Turned away'],
+['S-2062','Forwarder 14','KHI','Pharma',82,'free',[["Quoted the wrong arrival date", 34], ["Little free time left", 30], ["Weekend ahead", 18]],12.2,'Dispute'],
+['S-2019','Forwarder 03','ISB','Oversized',79,'wt',[["Chargeable weight 40% above actual", 45], ["Called after chatting", 20], ["Redid the estimate", 14]],14.1,'Dispute'],
+['S-2070','Forwarder 17','KHI','General',77,'free',[["Weekend ahead, thinks it is free", 40], ["No pickup slot booked", 25], ["Asked the same thing again", 12]],17.6,'Late pickup'],
+['S-2048','Forwarder 05','LHE','Cold storage',74,'free',[["Little free time left", 34], ["Quoted the wrong arrival date", 26], ["Voice got tense", 14]],15.3,'Dispute'],
+['S-2066','Forwarder 11','KHI','General',72,'docs',[["Document still missing", 42], ["Pickup time given", 20], ["Asked the same thing again", 10]],11.3,'Turned away'],
+['S-2025','Forwarder 08','KHI','General',70,'free',[["Quoted the wrong arrival date", 31], ["Arrival notice unanswered", 27], ["Weekend ahead", 12]],16.9,'Late pickup'],
+['S-2074','Forwarder 26','MUX','General',67,'wt',[["Chargeable weight 25% above actual", 39], ["Disputes the weight", 28]],13.1,'Dispute'],
+['S-2051','Forwarder 19','ISB','General',64,'docs',[["Document still missing", 40], ["Wasted trip before", 24]],9.8,'Turned away'],
+['S-2079','Forwarder 02','KHI','General',61,'free',[["Quoted the wrong arrival date", 33], ["No pickup slot booked", 28]],14.8,'Late pickup']
+].map(a=>({id:a[0],f:a[1],st:a[2],ty:a[3],r:a[4],c:a[5],w:a[6],h:a[7],o:a[8]}));
+// live desk: [speaker, Roman Urdu, Urdu, English]
+const T=[
+{n:'Free days',ch:'WhatsApp chat',risk:[84,12,66],tags:[['Free days unclear',''],['Asked before','w'],['Says will not pay','w']],cop:'Explain that the free period starts on arrival, and send the end time now.',l:[
+['c','Shipment Friday ko aayi thi, free days kab tak hain?','شپمنٹ جمعے کو آئی تھی، فری دن کب تک ہیں؟','The shipment came on Friday, when do the free days end?'],['b','Aap ka free period kal khatam ho raha hai.','آپ کا فری پیریڈ کل ختم ہو رہا ہے۔','Your free period ends tomorrow.'],['c','Kal? Weekend to count nahi hota!','کل؟ ویک اینڈ تو شمار نہیں ہوتا!','Tomorrow? The weekend is not counted!'],['b','Is station par weekend count hota hai.','اس اسٹیشن پر ویک اینڈ شمار ہوتا ہے۔','The weekend is counted at this station.'],['c','Mujhe kisi ne bataya nahi. Main ye charges nahi dunga.','مجھے کسی نے بتایا نہیں۔ میں یہ چارجز نہیں دوں گا۔','Nobody told me. I will not pay these charges.']]},
+{n:'Missing document',ch:'Phone calls',v:['Tired','0:40 on hold'],risk:[22,88,41],tags:[['Pickup at 9 am',''],['Document missing','w'],['Wasted trip likely','w']],cop:'Send the document list tonight, before he leaves for the airport.',l:[
+['c','Kal subah 9 baje uthana hai.','کل صبح ۹ بجے اٹھانا ہے۔','I want to collect at 9 tomorrow morning.'],['b','Theek hai. Aap ka shipment number?','ٹھیک ہے۔ آپ کا شپمنٹ نمبر؟','OK. What is your shipment number?'],['c','S-2033. Truck book kar diya hai.','S-2033۔ ٹرک بک کر دیا ہے۔','S-2033. I have booked a truck.'],['b','Record mein aik document baqi hai.','ریکارڈ میں ایک دستاویز باقی ہے۔','One document is still missing on the record.'],['c','Pichli dafa bhi wapas bhej diya tha.','پچھلی دفعہ بھی واپس بھیج دیا تھا۔','I was sent back last time too.']]},
+{n:'Weight query',ch:'Phone calls',v:['Getting tense','3:10 on hold'],j:'Got an estimate at 10:02, asked on WhatsApp at 10:09, now calling',risk:[79,8,24],tags:[['Weight gap 40%',''],['Chatted, then called','w'],['Voice getting tense','w']],cop:'He already asked on chat. Do not start again: show how size changes the chargeable weight, with the breakdown.',l:[
+['c','Quote 320 kg ka tha, yahan zyada kyun hai?','کوٹ ۳۲۰ کلو کا تھا، یہاں زیادہ کیوں ہے؟','The quote was for 320 kg, why is it higher here?'],['b','Charge size ke hisaab se lagta hai.','چارج سائز کے حساب سے لگتا ہے۔','The charge is based on size.'],['c','WhatsApp pe bhi yahi poocha tha, jawab nahi mila.','واٹس ایپ پر بھی یہی پوچھا تھا، جواب نہیں ملا۔','I asked the same thing on WhatsApp and got no answer.'],['c','Manager se baat karwayen.','مینیجر سے بات کروائیں۔','Let me speak to a manager.']]},
+{n:'Shipment status',ch:'Website chat',risk:[8,11,14],tags:[['Status only',''],['Answered','g']],cop:'No action needed. The question was answered.',l:[
+['c','Maal pohanch gaya hai kya?','مال پہنچ گیا ہے کیا؟','Has the cargo arrived?'],['b','Ji, aaj subah pohanch gaya.','جی، آج صبح پہنچ گیا۔','Yes, it arrived this morning.'],['c','Shukriya, main parson aata hoon.','شکریہ، میں پرسوں آتا ہوں۔','Thank you, I will come the day after tomorrow.'],['b','Theek hai, time book kar diya.','ٹھیک ہے، وقت بک کر دیا۔','OK, your time is booked.']]},
+{n:'Cold storage',ch:'Email',risk:[58,10,37],tags:[['Cold storage charge',''],['Comparing quotes','w']],cop:'Mention the cold storage charge now, not on the bill.',l:[
+['c','Cold storage ka charge alag lagta hai?','کولڈ اسٹوریج کا چارج الگ لگتا ہے؟','Is the cold storage charge separate?'],['b','Ji, woh storage se alag hai.','جی، وہ اسٹوریج سے الگ ہے۔','Yes, it is separate from storage.'],['c','Quote mein to ye likha nahi tha.','کوٹ میں تو یہ لکھا نہیں تھا۔','That was not in the quote.']]}];
+const RN=['Dispute','Turned away','Late pickup'],RC=['#CF332C','#6B4FD8','#C24E26'],CH=['WhatsApp chat','Phone calls','Website chat','Email'];
+let sel='S-2041',filt='all',cause='free',lang='ro',done={},drafts={},day=30,step=-1,view='desk',tl=0,seat=0,read=148,early=21,hand=9,sid=3100;
+const seats=[0,1,2,3,4,0,3,1].map((t,i)=>({t,n:i<2?4:1+i%3,id:'S-'+(sid+=7),w:0}));
+const prog=s=>Math.min(1,s.n/T[s.t].l.length),risk=s=>T[s.t].risk.map(r=>Math.round(r*(.25+.75*prog(s))));
+let flows=[];
+function deskTiles(){$('#seats').innerHTML=seats.map((s,i)=>{const m=Math.max(...risk(s)),h=m>=60;return `<button class="seat ${i==seat?'on':''} ${h?'hot':''}" data-i="${i}" aria-pressed="${i==seat}"><b><span><span class="ty ${T[s.t].v?'c':''}">${T[s.t].v?'Call':'Chat'}</span>${s.id}</span><span style="color:${h?'var(--r)':'inherit'}">${m}%</span></b><em>${T[s.t].n}${T[s.t].j?', chatted first':''}</em><span class="bar"><i style="width:${m}%;${h?'background:var(--r)':''}"></i></span><small>${prog(s)==1?'finished':T[s.t].v?'speaking':'typing'}</small></button>`}).join('');
+ $('#k1').textContent=read;$('#k2').textContent=early;$('#k3').textContent=hand}
+function live(){const s=seats[seat],t=T[s.t];$('#lt').textContent=s.id+', '+t.n;$('#lm').textContent=t.ch;$$('#tm button').forEach(b=>on(b,b.dataset.t==tl));
+ const box=$('#tx'),key=s.id+tl,V=$('#vb');if(V.dataset.k!=s.id){V.dataset.k=s.id;V.innerHTML=(t.j?`<div class="jr">${t.j}</div>`:'')+(t.v?`<div class="wv" aria-label="Live call">${Array.from({length:34},(_,i)=>`<i style="animation-delay:-${(i*37%90)/100}s;animation-duration:${.5+(i*13%7)/10}s"></i>`).join('')}<span>${t.v[0]}</span><span style="opacity:.7;padding-left:10px">${t.v[1]}</span></div>`:'')}if(box.dataset.k!=key){box.innerHTML='';box.dataset.k=key}
+ for(let i=box.children.length;i<s.n;i++){const l=t.l[i];box.insertAdjacentHTML('beforeend',`<div class="ln ${l[0]=='b'?'b':''}"><small>${l[0]=='b'?(t.v?'Your agent':'Your bot'):'Customer'}</small><span lang="${['ur-Latn','ur','en'][tl]}">${l[1+tl]}</span></div>`)}box.scrollTop=box.scrollHeight;
+ $('#tags').innerHTML=t.tags.slice(0,Math.ceil(prog(s)*t.tags.length)).map(x=>`<span class="chip ${x[1]}">${x[0]}</span>`).join('');$('#cop').textContent=s.n<3?t.v?'Listening to the call.':'Reading the chat.':t.cop;
+ $('#lp').innerHTML=risk(s).map((v,i)=>`<div class="pr"><span>${RN[i]}</span><span class="bar"><i style="width:${v}%;background:${RC[i]}"></i></span><b>${v}%</b></div>`).join('')}
+function emit(s){const r=risk(s),m=Math.max(...r);flows.push({a:CH.indexOf(T[s.t].ch),b:m>=45?r.indexOf(m):-1,t:0,y:Math.random()-.5})}
+function deskStep(){if(view!='desk')return;seats.forEach((s,i)=>{const L=T[s.t].l.length;if(s.n<L){if(Math.random()<.5){s.n++;if(T[s.t].l[s.n-1][0]=='c')emit(s);if(s.n==L){read++;const m=Math.max(...risk(s));if(m>=60)early++;if(s.t==2){hand++;$('#k4').textContent=+$('#k4').textContent+1}}}}else if(++s.w>(i==seat?6:3)){s.t=Math.floor(Math.random()*5);s.n=1;s.w=0;s.id='S-'+(sid+=7);emit(s)}});deskTiles();live()}
+const nc=$('#net'),nx=nc.getContext('2d');let NW=0;const nro=new ResizeObserver(()=>{const d=devicePixelRatio||1;NW=nc.clientWidth;nc.width=NW*d;nc.height=190*d;nx.setTransform(d,0,0,d,0,0)});nro.observe(nc);
+let pulse=0;function net(){if(view=='desk'&&NW){const c=nx,L=NW<520?92:112,Rr=NW<520?96:112,mx=NW/2,y4=i=>24+i*47,y3=i=>34+i*61;c.clearRect(0,0,NW,190);
+ const cur=(x1,y1,x2,y2,u)=>{const m=(x1+x2)/2,v=1-u;return[v*v*v*x1+3*v*v*u*m+3*v*u*u*m+u*u*u*x2,v*v*v*y1+3*v*v*u*y1+3*v*u*u*y2+u*u*u*y2]};
+ const line=(x1,y1,x2,y2,k)=>{c.strokeStyle=k;c.lineWidth=9;c.beginPath();c.moveTo(x1,y1);c.bezierCurveTo((x1+x2)/2,y1,(x1+x2)/2,y2,x2,y2);c.stroke()};
+ CH.forEach((n,i)=>line(L,y4(i),mx,95,'rgba(107,79,216,.12)'));RN.forEach((n,i)=>line(mx,95,NW-Rr,y3(i),RC[i]+'22'));
+ if(Math.random()<.05)flows.push({a:Math.floor(Math.random()*4),b:-1,t:0,y:Math.random()-.5});
+ flows=flows.filter(f=>{f.t+=.011;const first=f.t<.5,u=first?f.t*2:f.t*2-1;if(!first&&f.b<0){return false}if(first&&u>.97)pulse=1;const p=first?cur(L,y4(f.a),mx,95,u):cur(mx,95,NW-Rr,y3(f.b),u);c.fillStyle=first?'#6B4FD8':RC[f.b];c.beginPath();c.arc(p[0],p[1]+f.y*8,first?4:5,0,7);c.fill();return f.t<1});
+ pulse*=.95;const g=c.createRadialGradient(mx,95,8,mx,95,58+pulse*14);g.addColorStop(0,'rgba(107,79,216,.55)');g.addColorStop(1,'rgba(107,79,216,0)');c.fillStyle=g;c.beginPath();c.arc(mx,95,72,0,7);c.fill();c.fillStyle='#6B4FD8';c.beginPath();c.arc(mx,95,34,0,7);c.fill();c.fillStyle='#fff';c.font='700 14px Inter,Arial';c.textAlign='center';c.fillText('KINLU',mx,100);
+ c.font='500 13px Inter,Arial';c.fillStyle='#141B3A';c.textAlign='right';CH.forEach((n,i)=>c.fillText(n,L-8,y4(i)+4));c.textAlign='left';RN.forEach((n,i)=>{c.fillStyle=RC[i];c.beginPath();c.arc(NW-Rr+8,y3(i),6,0,7);c.fill();c.fillStyle='#141B3A';c.fillText(n,NW-Rr+20,y3(i)+4)})}requestAnimationFrame(net)}
+const SG=[["Quotes the wrong arrival date", 0], ["Asks the same thing again", 0], ["Disputes chargeable weight", 0], ["Gives a pickup time", 0], ["Redoes the estimate", 0], ["Chargeable vs actual weight", 1], ["Document still missing", 1], ["Free time left", 2], ["Arrival notice unanswered", 2], ["Weekend or holiday ahead", 2], ["No pickup slot booked", 2], ["Usual days to collect", 3], ["Wasted trips before", 3], ["Voice gets tense", 4], ["Calls after chatting", 4]],FM=[["What they say", "#6B4FD8", "chats, calls and estimate requests"], ["The shipment", "#15805E", "air waybill and warehouse record"], ["The clock", "#C24E26", "arrival time, free time and calendar"], ["The forwarder", "#2F6FC4", "past shipments and bills"], ["How the call goes", "#A3740A", "call recordings and the phone system"]],CB=[["Weekend trap", [0, 9, 7], 0, "The customer counts from the wrong day, a weekend is coming and free time is nearly over. The bill will be a surprise.", "Send the exact free-time end, with the date it started."], ["Size shock", [5, 4, 2], 0, "The cargo is light but bulky, and the customer keeps changing the estimate to get a lower figure.", "Show the size calculation before pickup, not on the bill."], ["Chat was not enough", [14, 1, 13], 0, "The customer asked on chat, got no clear answer, and is now calling with the same question and a tense voice.", "Show the agent the full chat before they pick up."], ["Wasted truck", [6, 3, 12], 1, "A pickup time is set but a document is missing, and it has happened to this forwarder before.", "Send the missing-document list before the truck leaves."], ["Nobody is coming", [8, 10, 11], 2, "The arrival notice got no answer, no pickup is booked, and this forwarder is usually slow.", "Call today instead of sending another notice."]];
+let cb=0,auto=true;
+function wheel(){const e=$('#wheel'),w=e.clientWidth;if(!w)return;const big=w>=500,R=big?Math.min(w/2-150,235):w/2-34,H=2*R+(big?110:70),cx=w/2,cy=H/2,gap=.1,ang=[];e.style.height=H+'px';let a=-Math.PI/2,o='',top='';SG.forEach((s,i)=>{if(i&&s[1]!=SG[i-1][1])a+=gap;ang[i]=a;a+=(2*Math.PI-FM.length*gap)/SG.length});const P=(t,r)=>[cx+Math.cos(t)*r,cy+Math.sin(t)*r],cur=CB[cb],node=CB.map((c,i)=>P(-Math.PI/2+i*2*Math.PI/CB.length,R*.36));
+ FM.forEach((f,k)=>{const ix=SG.map((s,i)=>s[1]==k?i:-1).filter(i=>i>=0),p=P(ang[ix[0]]-.12,R+20),q=P(ang[ix[ix.length-1]]+.12,R+20);o+=`<path d="M${p}A${R+20} ${R+20} 0 0 1 ${q}" fill="none" stroke="${f[1]}" stroke-width="5" opacity=".35"/>`});
+ CB.forEach((c,i)=>{const on=i==cb;let g='';c[1].forEach(j=>{const p=P(ang[j],R-13),m=P(ang[j],R*.62),d=`M${p}Q${m} ${node[i]}`;g+=`<path d="${d}" fill="none" stroke="${on?FM[SG[j][1]][1]:'#8A82B8'}" stroke-width="${on?8:2}" opacity="${on?.9:.3}" stroke-linecap="round"/>${on?`<path class="d" d="${d}"/>`:''}`});on?top+=g:o+=g});
+ o+=top+SG.map((s,j)=>{const on=cur[1].includes(j),p=P(ang[j],R),c=Math.cos(ang[j]),k=FM[s[1]][1],q=P(ang[j],R+30),W=s[0].split(' '),L=[''];W.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>16)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim()});const mid=Math.abs(c)<.12,an=mid?'middle':c<0?'end':'start',up=Math.sin(ang[j])<0;return `<circle cx="${p[0]}" cy="${p[1]}" r="${on?14:9}" fill="${k}" opacity="${on?1:.65}"/>${big?`<text text-anchor="${an}" font-size="14" font-weight="${on?700:500}" fill="${on?k:'#5A607C'}">${L.map((t,n)=>`<tspan x="${q[0]}" y="${q[1]+5+(mid?(up?n-L.length+1:n)*17:(n-(L.length-1)/2)*17)}">${t}</tspan>`).join('')}</text>`:''}`}).join('');
+ o+=CB.map((c,i)=>{const n=node[i],on=i==cb;return `<g data-cb="${i}" role="button" tabindex="0" aria-label="${c[0]}"><circle cx="${n[0]}" cy="${n[1]}" r="24" fill="transparent"/><circle cx="${n[0]}" cy="${n[1]}" r="${on?18:11}" fill="${RC[c[2]]}" stroke="#fff" stroke-width="3"/></g>`}).join('');e.innerHTML=o}
+function combos(){const c=CB[cb];wheel();$('#cbx').innerHTML=`<h2 style="font-size:22px;margin-bottom:4px">${c[0]}</h2><p style="font-weight:600;color:${RC[c[2]]}">Points to: ${RN[c[2]].toLowerCase()}</p><div class="chips">${c[1].map(j=>`<span class="chip" style="background:${FM[SG[j][1]][1]}">${SG[j][0]}</span>`).join('')}</div><p>${c[3]}</p><div class="next" style="margin-top:12px"><small>What to do</small><br><b>${c[4]}</b></div>`;
+ $('#cbl').innerHTML=RN.map((r,k)=>`<h3><i style="background:${RC[k]}"></i>${r}</h3><div class="g">${CB.map((x,i)=>x[2]==k?`<button data-cb="${i}" class="${i==cb?'on':''}" aria-pressed="${i==cb}">${x[0]}</button>`:'').join('')}</div>`).join('');
+ $('#fams').innerHTML=FM.map((f,k)=>`<div><h3><i style="background:${f[1]}"></i>${f[0]}</h3><small>From ${f[2]}</small><ul>${SG.map((s,j)=>s[1]==k?`<li>${s[0]}</li>`:'').join('')}</ul></div>`).join('')}
+setInterval(()=>{if(view=='combos'&&auto&&!document.hidden){cb=(cb+1)%CB.length;combos()}},4500);
+// tomorrow
+const now=s=>done[s.c]?Math.round(s.r*.42):s.r,hr=h=>{const m=Math.round((h%1)*60);return (Math.floor(h)>12?Math.floor(h)-12:Math.floor(h))+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?' pm':' am')};
+function drawTL(){const e=$('#tl'),w=e.clientWidth;if(!w)return;const H=430,l=44,X=h=>l+(h-8.2)/(18.3-8.2)*(w-l-26),Y=v=>18+(100-v)/82*(H-62);let o=`<defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CF332C" stop-opacity=".16"/><stop offset="1" stop-color="#CF332C" stop-opacity=".02"/></linearGradient></defs><rect x="${l}" y="${Y(100)}" width="${w-l-6}" height="${Y(60)-Y(100)}" fill="url(#hz)"/><text x="${w-12}" y="${Y(100)+20}" text-anchor="end" font-size="13" fill="#B22A24">Act before tomorrow</text>`;
+ [20,40,60,80,100].forEach(v=>o+=`<line x1="${l}" x2="${w-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(20,27,58,.1)"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="#5A607C">${v}%</text>`);
+ (w<520?[9,12,15,18]:[9,10,11,12,13,14,15,16,17,18]).forEach(h=>o+=`<text x="${X(h)}" y="${H-10}" text-anchor="middle" font-size="13" fill="#5A607C">${hr(h)}</text>`);
+ S.forEach(s=>{const v=now(s),dim=filt!='all'&&filt!=s.c,r=w<520?12:15+(s.r-60)/5,k=C[s.c].k,x=X(s.h),y=Y(v);if(done[s.c])o+=`<line x1="${x}" x2="${x}" y1="${Y(s.r)}" y2="${y-r}" stroke="#15805E" stroke-dasharray="3 4" stroke-width="1.5"/>`;
+  o+=`<g data-s="${s.id}" role="button" tabindex="0" aria-label="${s.id}, ${v}% risk, ${hr(s.h)}" opacity="${dim?.16:1}">${s.id==sel?`<circle cx="${x}" cy="${y}" r="${r+7}" fill="none" stroke="${k}" stroke-width="2.5"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${k}" fill-opacity="${done[s.c]?.55:.9}" stroke="#fff" stroke-width="2"/>${w<520?'':`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${v}</text><text x="${x}" y="${y+r+(s.id==sel?22:15)}" text-anchor="middle" font-size="12" fill="#141B3A" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${s.id}</text>`}</g>`});e.innerHTML=o}
+function queue(){const n=S.filter(s=>!done[s.c]).length;$('#qh').textContent=n==12?'12 shipments are likely to cause a problem tomorrow':n?`${n} shipments still need action before tomorrow`:'Every flagged shipment now has an action';
+ $('#tabs').innerHTML=['all',...CK].map(c=>`<button data-f="${c}" class="${filt==c?'on':''}" aria-pressed="${filt==c}">${c=='all'?'All causes (12)':`<i style="background:${C[c].k}"></i>${C[c].n} (${S.filter(s=>s.c==c).length})`}</button>`).join('');
+ if(filt!='all'&&S.find(s=>s.id==sel).c!=filt)sel=S.find(s=>s.c==filt).id;drawTL();const s=S.find(x=>x.id==sel),v=now(s),a=Math.PI*(1-v/100),k=C[s.c].k;
+ $('#detail').innerHTML=`<h2>${s.id}<small>${s.f}, ${s.st}, ${s.ty}</small></h2><svg id="dial" viewBox="0 0 210 118" role="img" aria-label="${v}% risk"><path d="M20 105A85 85 0 0 1 190 105" fill="none" stroke="#EEEDFB" stroke-width="18" stroke-linecap="round"/><path d="M20 105A85 85 0 0 1 ${105+85*Math.cos(a)} ${105-85*Math.sin(a)}" fill="none" stroke="${done[s.c]?'#15805E':k}" stroke-width="18" stroke-linecap="round"/><text x="105" y="98" text-anchor="middle" font-size="40" font-weight="700" fill="#141B3A">${v}%</text></svg><p class="s" style="text-align:center;margin-bottom:16px">${done[s.c]?`projected after the message, was ${s.r}%`:`most likely: ${s.o.toLowerCase()}, around ${hr(s.h)}`}</p><h2>Why KINLU flagged it</h2>${s.w.map(w=>`<div class="fac"><span>${w[0]}</span><b>+${w[1]}</b><span class="bar"><i style="width:${w[1]*2}%;background:${k}"></i></span></div>`).join('')}<div class="next"><b>${done[s.c]?'Message approved. The outcome is checked tomorrow.':S.filter(x=>x.c==s.c).length+' shipments share this cause.'}</b><br><button class="pri" data-cause="${s.c}">Open the cause</button></div>`}
+// cause flow
+function flow(){const e=$('#flow'),w=e.clientWidth;if(!w)return;const nar=w<560,O=[...S].sort((a,b)=>CK.indexOf(a.c)-CK.indexOf(b.c)||RN.indexOf(a.o)-RN.indexOf(b.o)),y1=i=>24+i*41,x1=nar?64:76,x2=w*(nar?.46:.45),x3=w-(nar?84:128),bw=nar?18:26,cy={free:155,docs:340,wt:444},oy=[110,365,250],used=[0,0,0],cu={free:0,docs:0,wt:0};let p='',n='';
+ O.forEach((s,i)=>{const g=done[s.c],a=s.c==cause,k=g?'#15805E':C[s.c].k,oi=RN.indexOf(s.o),cnt=S.filter(x=>x.c==s.c).length,ot=S.filter(x=>x.o==s.o).length,ya=y1(i),yb=cy[s.c]+(cu[s.c]++-(cnt-1)/2)*11,yc=oy[oi]+(used[oi]++-(ot-1)/2)*11,op=a?.75:.2;
+  const A=`M${x1} ${ya}C${(x1+x2)/2} ${ya},${(x1+x2)/2} ${yb},${x2} ${yb}`,B=`M${x2+bw} ${yb}C${(x2+x3)/2+bw} ${yb},${(x2+x3)/2} ${yc},${x3} ${yc}`;
+  p+=`<path class="p" d="${A}" stroke="${k}" stroke-width="9" opacity="${op}"/><path class="p" d="${B}" stroke="${k}" stroke-width="${g?3:9}" opacity="${op}"/>`+(a?`<path class="d" d="${A}" stroke-width="3"/>${g?'':`<path class="d" d="${B}" stroke-width="3"/>`}`:'');
+  n+=`<circle cx="${x1-2}" cy="${ya}" r="7" fill="${k}" opacity="${a?1:.45}"/><text x="${x1-14}" y="${ya+5}" text-anchor="end" font-size="13" font-weight="${a?600:400}" fill="#141B3A">${s.id}</text>`});
+ CK.forEach(c=>{const k=S.filter(s=>s.c==c).length,h=k*11+16,t=C[c].n.split(' ');n+=`<g data-cause="${c}" role="button" tabindex="0" aria-label="${C[c].n}, ${k} shipments"><rect x="${x2-8}" y="${cy[c]-h/2-34}" width="${nar?90:130}" height="${h+40}" fill="transparent"/><rect x="${x2}" y="${cy[c]-h/2}" width="${bw}" height="${h}" rx="7" fill="${done[c]?'#15805E':C[c].k}" stroke="${c==cause?'#141B3A':'none'}" stroke-width="2.5"/><text x="${x2+bw/2}" y="${cy[c]-h/2-9}" text-anchor="middle" font-size="14" font-weight="700" fill="#141B3A" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${nar?t[0]:C[c].n}: ${k}</text></g>`});
+ RN.forEach((o,i)=>{const all=S.filter(s=>s.o==o),lf=all.filter(s=>!done[s.c]).length,h=all.length*11+14;n+=`<rect x="${x3}" y="${oy[i]-h/2}" width="12" height="${h}" rx="6" fill="${lf?'#141B3A':'#15805E'}"/><text x="${x3+20}" y="${oy[i]-1}" font-size="${nar?22:26}" font-weight="700" fill="${lf?'#141B3A':'#15805E'}">${lf}</text><text x="${x3+20}" y="${oy[i]+17}" font-size="13" fill="#5A607C">${nar?o.split(' ')[0]:o}</text>`});e.innerHTML=p+n}
+function act(){const c=C[cause],k=S.filter(s=>s.c==cause),D=done[cause];$('#ch').textContent=D?`One message covers all ${k.length} shipments`:'Seven of the twelve share one cause';$('#ct').textContent=`${c.n}: ${k.length} shipments`;$('#cd').textContent=c.d;$('#draft').value=drafts[cause+lang]??c[lang];$('#draft').disabled=!!D;$$('#ml button').forEach(b=>on(b,b.dataset.l==lang));
+ $('#send').textContent=D?'Undo approval':`Approve for ${k.length} shipments`;$('#send').classList.toggle('pri',!D);const a=f=>Math.round(k.reduce((t,s)=>t+f(s),0)/k.length);$('#res').hidden=!D;$('#res').innerHTML=D?`<b>Average risk projected to fall from ${a(s=>s.r)}% to ${a(now)}%.</b><br>Simulated: no message was sent. The numbers on the right show shipments still without an action.`:'';flow()}
+// models: real logistic regressions, trained here on made-up shipments
+const NEED=['a note of every disputed bill','a counter log of wasted trips','arrival and pickup dates, likely on record already'],NF=SG.length+CB.length,sg=x=>1/(1+Math.exp(-x));let ML=null,mrun=0;
+function make(){const X=[],Y=[[],[],[]];for(let n=0;n<5000;n++){const x=new Float32Array(NF);for(let j=0;j<SG.length;j++)x[j]=Math.random()<.16?1:0;CB.forEach(c=>{if(Math.random()<.16)c[1].forEach(j=>{if(Math.random()<.82)x[j]=1})});CB.forEach((c,i)=>x[SG.length+i]=c[1].every(j=>x[j])?1:0);X.push(x);for(let k=0;k<3;k++){let z=-2.7;CB.forEach((c,i)=>{if(c[2]==k){z+=2.6*x[SG.length+i];c[1].forEach(j=>z+=.35*x[j])}});Y[k].push(Math.random()<sg(z)?1:0)}}
+ return{X,Y,m:[0,1,2].map(k=>({w:Float32Array.from({length:NF},()=>(Math.random()-.5)*.6),b:-1.5,h:[],base:Math.max(...SG.map((_,j)=>auc(X,Y[k],x=>x[j])))})),e:0}}
+function auc(X,Y,f){const a=[];let P=0;for(let i=4000;i<5000;i++){a.push([f(X[i]),Y[i]]);P+=Y[i]}a.sort((p,q)=>p[0]-q[0]);let r=0,i=0;while(i<a.length){let j=i;while(j<a.length&&a[j][0]==a[i][0])j++;const mid=(i+1+j)/2;for(let t=i;t<j;t++)if(a[t][1])r+=mid;i=j}return(r-P*(P+1)/2)/(P*(1000-P))}
+const sc=(m,x)=>{let z=m.b;for(let j=0;j<NF;j++)z+=m.w[j]*x[j];return z};
+const seen=e=>Math.round(12*Math.pow(4000/12,Math.min(1,e/54)));
+function epoch(){const n=seen(ML.e);for(let t=0;t<4;t++)ML.m.forEach((m,k)=>{const g=new Float32Array(NF);let gb=0;for(let i=0;i<n;i++){const x=ML.X[i],d=sg(sc(m,x))-ML.Y[k][i];gb+=d;for(let j=0;j<NF;j++)if(x[j])g[j]+=d}m.b-=1.2*gb/n;for(let j=0;j<NF;j++)m.w[j]-=3*g[j]/n;if(t==3)m.h.push(auc(ML.X,ML.Y[k],x=>sc(m,x)))});ML.e++}
+const EP=70,fit=(c,h)=>{const w=c.clientWidth,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);return[x,w]};
+function curves(){const done=ML.e>=EP;ML.m.forEach((m,k)=>{const c=$('#mc'+k);if(!c)return;const[x,w]=fit(c,120),Y=v=>108-(v-.45)/.55*98;x.font='12px Inter,Arial';x.fillStyle='#5A607C';x.strokeStyle='rgba(20,27,58,.12)';[[.5,'guessing'],[1,'perfect']].forEach(v=>{x.beginPath();x.moveTo(0,Y(v[0]));x.lineTo(w,Y(v[0]));x.stroke();x.fillText(v[1],2,Y(v[0])+(v[0]==1?13:-4))});x.setLineDash([5,5]);x.strokeStyle='#8A5F06';x.beginPath();x.moveTo(0,Y(m.base));x.lineTo(w,Y(m.base));x.stroke();x.setLineDash([]);x.strokeStyle=RC[k];x.lineWidth=3;x.beginPath();m.h.forEach((v,i)=>{const X=i/(EP-1)*(w-8);i?x.lineTo(X,Y(v)):x.moveTo(X,Y(v))});x.stroke();if(m.h.length){x.fillStyle=RC[k];x.beginPath();x.arc((m.h.length-1)/(EP-1)*(w-8),Y(m.h[m.h.length-1]),5,0,7);x.fill()}
+  const v=m.h[m.h.length-1]||.5;$('#ma'+k).textContent=v.toFixed(2);$('#mb'+k).textContent='best single signal alone: '+m.base.toFixed(2);const ok=v>m.base+.02;$('#mv'+k).className='chip '+(done&&ok?'g':done?'w':'');$('#mv'+k).textContent=done?(ok?'Passed the test':'Not better, stays off'):'Training';
+  $('#mt'+k).innerHTML=done?[...m.w].map((q,j)=>[q,j<SG.length?SG[j][0]:CB[j-SG.length][0]+' (all three)']).sort((a,b)=>b[0]-a[0]).slice(0,3).map(q=>`<li>${q[1]}</li>`).join(''):'<li>Learning which signals matter</li>'});
+ const st=done?5:ML.e<2?1:ML.e<55?2:3;$$('#proof .con div').forEach((d,i)=>{d.classList.toggle('ok',i<st);d.classList.toggle('go',i==st)});$('#mg').textContent=done?'Train again on new data':'Learning from '+seen(ML.e).toLocaleString('en')+' shipments';$('#mg').disabled=!done}
+function matrix(){const c=$('#mx');if(!c)return;const[x,w]=fit(c,300),R=20,o=66,cw=(w-o)/SG.length,ch=278/R;for(let r=0;r<R;r++){for(let j=0;j<SG.length;j++){x.fillStyle=ML.X[r][j]?FM[SG[j][1]][1]:'#EFEDF8';x.fillRect(j*cw+1,r*ch+1,cw-3,ch-3)}for(let k=0;k<3;k++){x.fillStyle=ML.Y[k][r]?RC[k]:'#E4E1F0';x.beginPath();x.arc(w-o+17+k*17,r*ch+ch/2,5.5,0,7);x.fill()}}x.fillStyle='#5A607C';x.font='13px Inter,Arial';x.fillText('15 signals per shipment',2,296);x.textAlign='right';x.fillText('outcome',w,296)}
+function train(){ML=make();const id=++mrun;matrix();curves();const go=()=>{if(id!=mrun||day!=1||view!='proof')return;epoch();curves();if(ML.e<EP)setTimeout(go,60)};setTimeout(go,900)}
+function learn(){$('#ph').textContent='How KINLU builds the prediction models';$('#ps').textContent='KINLU learns from past shipments where the outcome is known, then has to pass a test on shipments it has never seen. The training below is real, with small models running in your browser on 5,000 made-up shipments.';
+ $('#proof').innerHTML=`<div class="card" style="margin-bottom:16px"><div class="con">${[['Past shipments','5,000, with names removed'],['Known outcomes','disputed, turned away, late or fine'],['Train','4,000 shipments teach three models'],['Test','1,000 it has never seen'],['Go live','only if it beats the best single signal']].map(t=>`<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join('')}</div><div class="back"><span>new outcomes come back, and the models retrain</span></div></div>
+ <div class="mods">${RN.map((n,k)=>`<div class="card"><h2>${n} model <span class="chip" id="mv${k}"></span></h2><div class="big" id="ma${k}"></div><small>test score, where 0.50 is guessing and 1.00 is perfect; <span id="mb${k}"></span></small><canvas id="mc${k}" role="img" aria-label="Accuracy improving during training"></canvas><small style="display:flex;justify-content:space-between;margin-bottom:12px"><span>12 shipments seen</span><span>4,000 seen</span></small><b>What it learned to watch</b><ol id="mt${k}"></ol><small>Needs from you: ${NEED[k]}</small></div>`).join('')}</div>
+ <div class="card" style="margin-bottom:16px"><h2>What the models learn from <small>20 of the 5,000 made-up shipments, one per row</small></h2><canvas id="mx" role="img" aria-label="Rows of shipments with signals on the left and outcomes on the right"></canvas><div class="act"><button id="mg"></button></div></div>`;$('#mg').onclick=train;train()}
+// proof
+function field(){const e=$('#field');if(!e)return;const w=e.clientWidth,d=devicePixelRatio||1,H=330;if(!w)return;e.width=w*d;e.height=H*d;const c=e.getContext('2d');c.scale(d,d);const cw=Math.sqrt(w*H/1000)*.96,cols=Math.floor(w/cw),R=cw*.33;
+ const o=[...Array(1000).keys()];let z=7;for(let i=999;i;i--){z=(z*9301+49297)%233280;const k=Math.floor(z/233280*(i+1));[o[i],o[k]]=[o[k],o[i]]}for(let i=0;i<1000;i++){const j=o[i],x=(i%cols+.5)*cw,y=(Math.floor(i/cols)+.5)*cw;const fl=j<100,sent=j>=50&&j<100,bad=j<36||(j>=50&&j<67)||(j>=100&&j<136);c.beginPath();c.arc(x,y,fl?R*1.15:R*.8,0,7);c.fillStyle=bad?'#CF332C':fl?(sent?'#15805E':'#B9ADEE'):'#DAD6EE';c.fill();if(fl){c.strokeStyle='#6B4FD8';c.lineWidth=1.8;c.beginPath();c.arc(x,y,R*1.55,0,7);c.stroke()}}}
+function proof(){$$('#days button').forEach(b=>on(b,b.dataset.d==day));if(day==1){learn();return}
+ $('#ph').textContent='Example: how a 30-day pilot would be judged';$('#ps').textContent='These numbers are invented. In a pilot, half the flagged shipments get a message and half are left alone, so the difference can be measured.';
+ $('#proof').innerHTML=`<div class="pf"><div class="card"><h2>1,000 shipments, one dot each <small>ringed: flagged, green: message worked, red: had a problem</small></h2><canvas id="field" role="img" aria-label="1,000 dots: 100 flagged, 89 with a problem"></canvas></div><div class="card cmp">${[['Flagged, left alone','36 of 50',72,'had a problem. This shows the prediction was right.'],['Flagged, message sent','17 of 50',34,'had a problem. This shows acting helped.'],['Not flagged','36 of 900',4,'had a problem. KINLU missed these.']].map(r=>`<div><small>${r[0]}</small><div class="big">${r[1]}</div><span class="bar" style="margin:8px 0 5px"><i style="width:${r[2]}%;background:var(--r)"></i></span><small>${r[2]}% ${r[3]}</small></div>`).join('')}</div></div>`;field()}
+// routing
+const V={desk:()=>{deskTiles();live()},signals:0,combos,map:0,queue,cause:act,proof},post=m=>{try{$('#sig').contentWindow.postMessage({kinlu:1,...m},'*')}catch(e){}};
+function show(v){if(!(v in V))v='desk';view=v;const id=v=='signals'||v=='map'?'sig':v;$$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+id));$$('#nav a').forEach(a=>{const o=a.hash=='#'+v;a.classList.toggle('on',o);if(o){a.setAttribute('aria-current','page');const n=$('#nav');n.scrollLeft=a.offsetLeft-n.offsetLeft-20}else a.removeAttribute('aria-current')});if(id=='sig')post({type:'mode',m:v=='map'?'map':'globe'});else V[v]();scrollTo(0,0)}
+$('#sig').addEventListener('load',()=>{if(view=='map')post({type:'mode',m:'map'})});
+const go=v=>{if(location.hash=='#'+v)show(v);else location.hash=v};
+const D=[['desk','Listen','Your customers already say what is going wrong, on chat and on the phone. KINLU follows both as one conversation.',()=>{Object.assign(seats[0],{t:2,n:2,w:0,id:'S-'+(sid+=7)});seat=0;tl=0}],
+['signals','Learn','15 cargo signals from chats, calls and records. KINLU searches for the set that best predicts a problem.',()=>setTimeout(()=>post({type:'run'}),500)],
+['combos','Combine','One signal means little. Three together tell a story. These five are the ones to test first.',()=>{cb=2;auto=true}],
+['map','Locate','Flights land, enquiries follow. In Karachi, pharma customers are all asking the same thing.',()=>setTimeout(()=>post({type:'pin',i:0}),3500)],
+['queue','Predict','Twelve shipments are likely to go wrong tomorrow. You can see when, and why.',()=>{filt='all';sel='S-2041';done={}}],
+['cause','Connect','Seven of the twelve come from one cause. That is the thing to fix.',()=>{cause='free';done={}}],
+['cause','Act','One message, approved by a person. Seven problems get an action.',()=>{cause='free';done={free:1}}],
+['proof','Train','Watch three models learn as they see more past shipments. Each must pass a test on shipments it has never seen.',()=>{day=1}],
+['proof','Prove','Measure it, including the misses. Then ask what we got wrong.',()=>{day=30}]];
+function demo(i){step=i;$('#dbar').hidden=i<0;if(i<0)return;const d=D[i];d[3]();$('#dn').textContent=`Step ${i+1} of ${D.length}`;$('#dt').textContent=d[1];$('#dx').textContent=d[2];$('#dback').disabled=!i;$('#dnext').textContent=i==D.length-1?'Finish':'Next';go(d[0])}
+const pickS=id=>{sel=id;queue()},pickC=c=>{cause=c;view=='cause'?act():go('cause')};
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(b=q('[data-cb]')){cb=+b.dataset.cb;auto=false;combos()}else if(b=q('[data-i]')){seat=+b.dataset.i;deskTiles();live()}else if(b=q('[data-t]')){tl=+b.dataset.t;live()}else if(b=q('[data-f]')){filt=b.dataset.f;queue()}else if(b=q('[data-s]'))pickS(b.dataset.s);else if(b=q('[data-cause]'))pickC(b.dataset.cause);else if(b=q('[data-l]')){lang=b.dataset.l;act()}else if(b=q('[data-d]')){day=+b.dataset.d;proof()}});
+document.addEventListener('keydown',e=>{if(e.key!='Enter'&&e.key!=' ')return;const g=e.target.closest&&e.target.closest('g[data-s],g[data-cause],g[data-cb]');if(g){e.preventDefault();if(g.dataset.cb){cb=+g.dataset.cb;auto=false;combos();return}g.dataset.s?pickS(g.dataset.s):pickC(g.dataset.cause)}});
+$('#draft').oninput=e=>drafts[cause+lang]=e.target.value;$('#send').onclick=()=>{done[cause]?delete done[cause]:done[cause]=1;act()};
+$('#start').onclick=()=>demo(0);$('#dnext').onclick=()=>demo(step==D.length-1?-1:step+1);$('#dback').onclick=()=>demo(step-1);$('#dend').onclick=()=>demo(-1);
+const N=$('#notes');try{N.value=localStorage.getItem('kinluCargoNotes')||''}catch(e){}N.oninput=()=>{try{localStorage.setItem('kinluCargoNotes',N.value)}catch(e){}};
+$('#copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(N.value)}catch(e){ok=0;N.select()}$('#copy').textContent=ok?'Copied':'Selected, copy it now';setTimeout(()=>$('#copy').textContent='Copy notes',1800)};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));addEventListener('resize',()=>({combos:wheel,queue:drawTL,cause:flow,proof:()=>day==1?(matrix(),curves()):field()})[view]?.());
+const boot=d=>{if(d&&d.done){done=d.done;drafts=d.drafts||{}}show(location.hash.slice(1))},hot=window.claude?.hot;hot?.snapshot?.(()=>({done,drafts}));hot?.ready?hot.ready(boot):boot();
+setInterval(deskStep,1500);requestAnimationFrame(net);
+}
+</script>
+</body>
+</html>
