@@ -19,15 +19,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--v2);outline-offset:
 </head>
 <body><script>try{if(localStorage.getItem("kinluTheme")=="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:nowrap;align-items:center;gap:12px 22px;padding:12px 24px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:9;height:60px;background:var(--panel);display:flex;flex-wrap:nowrap;align-items:center;gap:12px;padding:0 max(16px,1.8vw);border-bottom:1px solid var(--line)}
 .logo{font-weight:700;font-size:22px;letter-spacing:-.02em}.logo b{color:var(--v2)}
 .prod{font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:16px}
-nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 auto;min-width:0;scrollbar-width:none}
-.st{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:1px;letter-spacing:.02em}.st.p{background:rgba(47,185,138,.18);color:var(--t)}.st.r{background:rgba(232,181,74,.22);color:var(--y)}nav a.on .st{background:rgba(255,255,255,.25);color:#fff}nav a{padding:8px 11px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}nav a.on{background:var(--v);color:#fff}
+
+.st{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:1px;letter-spacing:.02em}.st.p{background:rgba(47,185,138,.18);color:var(--t)}.st.r{background:rgba(232,181,74,.22);color:var(--y)}nav a.on .st{background:rgba(255,255,255,.25);color:#fff}
 .right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
-@media(max-width:1520px){.prod{display:none}}
-@media(max-width:1480px){header .live{display:none!important}#scn{max-width:130px}}
-@media(max-width:800px){header{flex-wrap:wrap}.right{margin-left:0}}
+@media(max-width:900px){header .live{display:none!important}#scn{max-width:130px}}
+@media(max-width:620px){header{height:auto;flex-wrap:wrap;padding:8px}.cr{flex-basis:calc(100% - 60px)}.right{margin-left:0;flex-wrap:wrap}}
 .live{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mute)}.live i{width:8px;height:8px;border-radius:50%;background:var(--t);animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.3}}
 select{font:500 14px Inter,Arial;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px}
 .view{display:none;padding:20px 24px 30px;max-width:1500px;margin:0 auto}.view.on{display:block}
@@ -38,9 +37,23 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600;display:flex;justify-content:s
 .note{font-size:12px;color:var(--mute);margin-top:18px}
 .ok{color:var(--t)}.bad{color:var(--r)}.warn{color:var(--y)}
 </style>
-<header>
-<div class="logo">nyrix<b>.</b></div><div class="prod">KINLU for Banking · live simulator</div>
-<nav id="nav"><a href="#floor">Contact centre</a><a href="#queue">Risk queue</a><a href="#customers">Customer outlook</a><a href="#signals">Signals and model</a><a href="#proof">Proof pack</a><a href="#cmd" class="lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-1px;margin-right:5px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Command centre</a></nav>
+<style>
+:root{--sw:236px}html.min{--sw:68px}
+body{padding-left:var(--sw)}
+.side{position:fixed;inset:0 auto 0 0;width:var(--sw);background:var(--panel);border-right:1px solid var(--line);z-index:15;display:flex;flex-direction:column;overflow:hidden auto}
+.brand{height:60px;flex:none;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--line);font-weight:700;font-size:17px;white-space:nowrap}.brand i{font-style:normal;color:var(--v2);margin:0 .3em}.brand em{font-style:normal;color:var(--v2)}
+#nav{padding:14px 12px;display:grid;gap:18px;align-content:start;flex:1}.gp{display:grid;gap:2px}.gl{font-size:13px;color:var(--mute);padding:0 10px 4px;white-space:nowrap}
+#nav a{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}#nav a:hover{background:var(--bg)}#nav a.on{background:var(--p2);color:var(--v2);font-weight:600}
+#nav svg,.ib svg,#fold svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#nav a:not(.on) svg{color:var(--mute)}
+.sf{flex:none;padding:12px;border-top:1px solid var(--line)}#fold{width:100%;min-height:42px;border:0;background:none;display:flex;align-items:center;gap:12px;padding:0 10px;color:var(--mute);white-space:nowrap;font:500 14px Inter,Arial;cursor:pointer;border-radius:8px}#fold:hover{background:var(--bg)}
+.min .brand{justify-content:center;padding:0}.min .brand span,.min #nav a span,.min #fold span{display:none}.min .gl{visibility:hidden;height:0;padding:0;margin-top:-6px;border-top:1px solid var(--line);overflow:hidden}.min .gp:not(:first-child) .gl{visibility:visible;font-size:0;margin:0 6px 8px}.min #nav a,.min #fold{justify-content:center;padding:0}.min #fold svg{transform:scaleX(-1)}
+.cr{flex:1;min-width:0;font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr b{color:var(--ink);font-weight:600}.cr i{font-style:normal;margin:0 8px}
+.ib{display:none;width:44px;min-height:40px;padding:0;place-items:center}.veil{display:none}
+#dbar{left:calc(50% + var(--sw)/2)!important;width:min(820px,calc(94vw - var(--sw)))!important}
+@media(max-width:1180px){:root,html.min{--sw:0px}.side{width:264px;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s}.open .side{transform:none;visibility:visible}.open .veil{display:block;position:fixed;inset:0;background:rgba(20,27,58,.35);z-index:14}.ib{display:grid}.sf{display:none}.min .brand{justify-content:flex-start;padding:0 20px}.min .brand span,.min #nav a span{display:inline}.min #nav a{justify-content:flex-start;padding:0 10px}.min .gl{visibility:visible;height:auto;padding:0 10px 4px;margin:0;border:0;font-size:13px}}
+</style>
+<aside class="side" id="side"><div class="brand">K<span>INLU<i>|</i><em>BANKING</em></span></div><nav id="nav" aria-label="Screens"><div class="gp" role="group" aria-label="Today"><span class="gl">Today</span><a href="#floor" title="Contact centre" data-g="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 2-2 2.5-5 2.5"/></svg><span>Contact centre</span></a><a href="#queue" title="Risk queue" data-g="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg><span>Risk queue</span></a><a href="#customers" title="Customer outlook" data-g="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg><span>Customer outlook</span></a></div><div class="gp" role="group" aria-label="Investigate"><span class="gl">Investigate</span><a href="#signals" title="Signals and model" data-g="Investigate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><span>Signals and model</span></a></div><div class="gp" role="group" aria-label="Results"><span class="gl">Results</span><a href="#proof" title="Proof pack" data-g="Results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></svg><span>Proof pack</span></a></div><div class="gp" role="group" aria-label="Manage"><span class="gl">Manage</span><a href="#cmd" title="Command centre" data-g="Manage" class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Command centre</span></a></div></nav><div class="sf"><button id="fold" aria-expanded="true" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l-6 6 6 6M19 6l-6 6 6 6"/></svg><span>Collapse menu</span></button></div></aside><div class="veil" id="veil"></div>
+<header><button class="ib" id="mb" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="cr" id="cr"></div>
 <div class="right"><span class="live"><i></i><span id="clock">Live</span></span>
 <select id="scn" aria-label="Scenario"><option value="normal">Normal day</option><option value="atm">ATM outage surge</option><option value="fee">New fee announced</option></select>
 <button id="demo">Start demo</button><button id="theme">Dark</button><button id="pause">Pause</button></div>
@@ -172,7 +185,7 @@ td button{min-height:32px;padding:0 10px;font-size:12px}
 
 <style>
 #v-signals.on{padding:0;max-width:none}
-#v-signals iframe{display:block;width:100%;height:calc(100vh - 66px);border:0}
+#v-signals iframe{display:block;width:100%;height:calc(100vh - 60px);border:0}
 </style>
 <section class="view" id="v-signals"><iframe id="sigf" title="Signal search and live model" loading="lazy"></iframe></section>
 
@@ -554,6 +567,16 @@ q('#bmg').onclick=train;
 const chk=()=>{if(location.hash=='#proof')train();else run++};addEventListener('hashchange',chk);if(location.hash=='#proof')setTimeout(train,300);
 new MutationObserver(()=>{if(M)curves(),matrix()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 }
+
+// classic layout: side menu
+(()=>{const q=x=>document.querySelector(x),H=document.documentElement,mb=q('#mb'),fo=q('#fold');
+const cr=()=>{const a=q('#nav a.on');if(a)q('#cr').innerHTML='<span>'+a.dataset.g+'<i>/</i></span><b>'+a.textContent+'</b>'};
+const op=o=>{H.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>{op(true);q('#nav a.on')?.focus()};q('#veil').onclick=()=>op(false);addEventListener('keydown',e=>{if(e.key=='Escape'&&H.classList.contains('open')){op(false);mb.focus()}});
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>op(false)));new MutationObserver(cr).observe(q('#nav'),{subtree:true,attributes:true,attributeFilter:['class']});cr();
+const setMin=m=>{H.classList.toggle('min',m);fo.setAttribute('aria-expanded',!m);fo.setAttribute('aria-label',m?'Expand menu':'Collapse menu');fo.querySelector('span').textContent=m?'Expand menu':'Collapse menu';try{localStorage.setItem('kinluMin',m?'1':'0')}catch(e){}dispatchEvent(new Event('resize'))};
+try{if(localStorage.getItem('kinluMin')=='1')setMin(true)}catch(e){}
+fo.onclick=()=>setMin(!H.classList.contains('min'))})();
 </script>
 </body>
 </html>
